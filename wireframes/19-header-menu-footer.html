@@ -18,9 +18,7 @@
     <section class="block" style="border-top:0;padding-top:20px">
       <span class="block-id">L'HEADER QUI SOPRA È QUELLO REALE</span>
       <h1>Header, menu e piè di pagina</h1>
-      <p class="lede">L'header in cima a questa pagina è lo stesso componente montato su tutti i diciannove
-        template. Qui sotto è documentato voce per voce. <b>Il menu non è stato reinterpretato</b>:
-        è quello definito in Fase 4.</p>
+      <p class="lede">L'header è lo stesso componente montato su tutti i template. <b>Il menu non è stato reinterpretato</b>: è quello definito in Fase 4, aggiornato con il feedback del cliente (REWORK SITO 3).</p>
       <div class="notice">
         <p class="mb0 small"><b>Il menu non è l'alberatura.</b> L'alberatura descrive come sono organizzate
         tutte le pagine e i loro indirizzi. Il menu mostra solo le strade principali: diverse pagine importanti
@@ -54,7 +52,7 @@
           <tbody>
             <tr><th>Pronto intervento</th><td style="white-space:normal"><code>/servizi/pronto-intervento/</code></td></tr>
             <tr><th>Approfondimenti</th><td style="white-space:normal"><code>/news/</code> — nome nuovo, indirizzo invariato</td></tr>
-            <tr><th>Cerca</th><td style="white-space:normal"><code>/?s=</code> — a destra, separata dalle altre due</td></tr>
+            <tr><th>Cerca</th><td style="white-space:normal"><code>/?s=</code> — icona nella barra principale</td></tr>
           </tbody>
         </table>
       </div>
@@ -83,12 +81,12 @@
         <table class="specs">
           <thead><tr><th style="width:24%">Voce</th><th style="white-space:normal;width:26%">Comportamento</th><th style="white-space:normal">Contenuto</th></tr></thead>
           <tbody>
-            <tr><th>Macchine</th><td style="white-space:normal">Tendina, nessuna pagina propria</td><td style="white-space:normal">Le nove famiglie</td></tr>
+            <tr><th>Macchine</th><td style="white-space:normal">Tendina, nessuna pagina propria</td><td style="white-space:normal">Le famiglie</td></tr>
             <tr><th>Noleggio</th><td style="white-space:normal"><b>Voce semplice</b></td><td style="white-space:normal"><code>/noleggio/</code></td></tr>
-            <tr><th>Settori</th><td style="white-space:normal">Tendina, nessuna pagina nel menu</td><td style="white-space:normal">I sette settori in ordine alfabetico; Officine e metalmeccanica ed Edilizia e cantieri annidati sotto Industria</td></tr>
+            <tr><th>Settori</th><td style="white-space:normal">Tendina, nessuna pagina nel menu</td><td style="white-space:normal">I sette settori in ordine alfabetico</td></tr>
             <tr><th>Detergenti, attrezzature e consumabili</th><td style="white-space:normal"><b>Voce semplice</b></td><td style="white-space:normal"><code>/prodotti-per-la-pulizia/</code></td></tr>
             <tr><th>Servizi</th><td style="white-space:normal">Tendina, nessuna pagina propria</td><td style="white-space:normal">Pronto intervento, consulenza tecnica, soluzioni finanziarie, usato, supervalutazione</td></tr>
-            <tr><th>Azienda</th><td style="white-space:normal">Tendina, nessuna pagina propria</td><td style="white-space:normal">Chi siamo, innovazione, impegno, referenze, certificazioni, lavora con noi, contatti</td></tr>
+            <tr><th>Azienda</th><td style="white-space:normal">Tendina, nessuna pagina propria</td><td style="white-space:normal">Chi siamo, innovazione, impegno, certificazioni, lavora con noi, contatti</td></tr>
           </tbody>
         </table>
       </div>
@@ -100,12 +98,12 @@
         <table class="specs">
           <thead><tr><th style="width:26%">Voce</th><th style="white-space:normal">La gente cerca questo?</th></tr></thead>
           <tbody>
-            <tr><th>Macchine</th><td style="white-space:normal">No — si cerca la lavapavimenti, non « macchine » in astratto</td></tr>
+            <tr><th>Macchine</th><td style="white-space:normal">No — si cerca il nome della famiglia, come «lavapavimenti»</td></tr>
             <tr><th>Settori</th><td style="white-space:normal">No — chi cerca sa già se ha un capannone o un hotel</td></tr>
             <tr><th>Servizi</th><td style="white-space:normal">No — si cerca l'assistenza o il finanziamento</td></tr>
             <tr><th>Azienda</th><td style="white-space:normal">No — si cerca Socaf per nome, e si arriva in home</td></tr>
-            <tr><th>Noleggio</th><td style="white-space:normal"><b>Sì</b> — circa 460 ricerche/mese sulle formule generiche</td></tr>
-            <tr><th>Detergenti, attrezzature e consumabili</th><td style="white-space:normal"><b>Sì</b> — circa 4.500 ricerche/mese</td></tr>
+            <tr><th>Noleggio</th><td style="white-space:normal"><b>Sì</b> — 460 ricerche/mese stimate sulle formule generiche</td></tr>
+            <tr><th>Detergenti, attrezzature e consumabili</th><td style="white-space:normal"><b>Sì</b> — 4.500 ricerche/mese stimate</td></tr>
           </tbody>
         </table>
       </div>
@@ -168,11 +166,10 @@
       <p>Riduci la finestra sotto i 1024px e apri il menu con il pulsante « Menu » in alto:
         il pannello è quello reale.</p>
       <ul>
-        <li><b>Fisarmonica</b>: ogni voce con tendina si apre in verticale. Nessun pannello a colonne:
-          su schermo stretto un elenco lungo si scorre, un pannello a colonne no.</li>
-        <li><b>Noleggio e numero verde restano fissi in alto</b> nel pannello, sopra tutte le altre voci.</li>
-        <li><b>Il numero verde resta anche in barra</b>, sempre visibile senza aprire il menu.</li>
-        <li>Dentro Macchine le nove famiglie. Dentro Settori i sette ambienti in ordine alfabetico, con Officine ed Edilizia sotto Industria.</li>
+        <li><b>Fisarmonica: ogni voce con tendina si apre in verticale.</b>Nessun pannello a colonne: su schermo stretto le voci si scorrono in un elenco.</li>
+        <li><b>Il pannello non ripete il numero verde e mostra Noleggio una sola volta, tra le altre voci.</b> </li>
+        <li><b>Il numero verde resta in barra</b>, sempre visibile senza aprire il menu.</li>
+        <li>Dentro Macchine le famiglie. Dentro Settori i sette ambienti in ordine alfabetico.</li>
         <li>In fondo al pannello: Pronto intervento, Approfondimenti, Cerca.</li>
       </ul>
       <div class="notice" style="margin-top:18px">
@@ -204,9 +201,9 @@
         <div class="promo" style="border-left-color:var(--grey)"><h4>Gli approfondimenti</h4>
           <p class="mb0 small">Nella riga di servizio e dentro le pagine settore e famiglia, dove sono pertinenti.</p></div>
         <div class="promo" style="border-left-color:var(--grey)"><h4>La pagina che raccoglie i settori</h4>
-          <p class="mb0 small">Esiste ma non si raggiunge né dal menu né dalla home: atterraggio esterno e destinazione dei breadcrumbs.</p></div>
+          <p class="mb0 small">Non è nel menu né nei contenuti della home: si raggiunge dal piè di pagina, dai breadcrumbs e da link esterni.</p></div>
         <div class="promo" style="border-left-color:var(--grey)"><h4>Le sottocategorie e le schede macchina</h4>
-          <p class="mb0 small">147 pagine. Si raggiungono dalla pagina di famiglia, dalle pagine settore e dal noleggio.</p></div>
+          <p class="mb0 small">176 pagine. Si raggiungono dalla pagina di famiglia, dalle pagine settore e dal noleggio.</p></div>
         <div class="promo" style="border-left-color:var(--grey)"><h4>Le schede sede</h4>
           <p class="mb0 small">Si raggiungono da Contatti e dal piè di pagina.</p></div>
         <div class="promo" style="border-left-color:var(--grey)"><h4>Riscaldamento e raffrescamento</h4>
@@ -229,9 +226,9 @@
     <section class="block">
       <span class="block-id">PIÈ DI PAGINA · quello qui sotto è reale</span>
       <h2>Il piè di pagina</h2>
-      <p>Il footer in fondo a questa pagina è il componente reale, montato su tutti i template. Contiene:</p>
+      <p>Il footer è il componente reale, montato su tutti i template. Contiene:</p>
       <ul>
-        <li><b>Le cinque sedi</b>, con Osio Sotto marcata come principale</li>
+        <li><b>Le cinque sedi</b></li>
         <li><b>I collegamenti ad Aquarial e Caldofacile</b>, diretti ai loro siti</li>
         <li><b>Le pagine legali</b>: privacy, cookie, whistleblowing, politica per la qualità</li>
         <li><b>I recapiti</b>, numero verde compreso</li>
