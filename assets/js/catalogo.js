@@ -63,7 +63,8 @@
       intro: 'Lavabicchieri, lavapiatti, lavaoggetti, lavastoviglie a traino e sistemi per il trattamento acqua. [DA FORNIRE: testo introduttivo]',
       plur: 'lavastoviglie',
       titoli: { tip: 'Le tipologie di lavastoviglie', top: 'Le lavastoviglie più richieste', altre: 'Le altre lavastoviglie', scegli: 'Caratteristiche delle lavastoviglie professionali' },
-      schede: 17, noleggio: false, usato: false, testoLungo: false, nuova: true
+      /* 10/12/2026 (Sara): noleggio (punto 8.4) e usato come le altre famiglie */
+      schede: 17, noleggio: true, usato: 'lavastoviglie-usate', testoLungo: false, nuova: true
     },
     /* 10/12/2026 (punti 2 e 7): « Macchine del ghiaccio » non è più una famiglia: è una sottocategoria di Altri macchinari */
     'lavatrici': {
@@ -73,7 +74,8 @@
       intro: 'Lavatrici, lavacentrifughe ed essiccatoi professionali, anche della linea Small Pro. [DA FORNIRE: testo introduttivo]',
       plur: 'lavatrici',
       titoli: { tip: 'Le tipologie di lavatrici', top: 'Le lavatrici più richieste', altre: 'Le altre lavatrici', scegli: 'Caratteristiche delle lavatrici professionali' },
-      schede: 10, noleggio: false, usato: false, testoLungo: false, nuova: true
+      /* 10/12/2026 (Sara): noleggio (punto 8.4) e usato come le altre famiglie */
+      schede: 10, noleggio: true, usato: 'lavatrici-usate', testoLungo: false, nuova: true
     },
     'altri-macchinari': {
       nome: 'Altri macchinari',

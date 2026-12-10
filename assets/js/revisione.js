@@ -75,7 +75,9 @@
   };
   window.SOCAF_MODIFICHE = MOD;
 
-  var K_STATO = 'socaf-rev-stato', K_COMM = 'socaf-rev-commenti', K_TESTI = 'socaf-rev-testi', K_UI = 'socaf-rev-ui', K_NOME = 'socaf-rev-nome';
+  var PROG = String(window.REV_PROGETTO || 'socaf').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 60);
+  /* la copia locale è separata per progetto (Socaf mantiene i nomi di sempre: socaf-rev-…) */
+  var K_STATO = PROG + '-rev-stato', K_COMM = PROG + '-rev-commenti', K_TESTI = PROG + '-rev-testi', K_UI = PROG + '-rev-ui', K_NOME = 'socaf-rev-nome';
   function leggi(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   /* scrive la copia locale; per stati, commenti e testi invia all'archivio online solo ciò che è cambiato */
   function scrivi(k, v) {
@@ -251,18 +253,35 @@
   function modoCommenta(on) { document.body.classList.toggle('rev-commenta', on); premi('rev-b-comm', on); }
 
   /* ----------------------------------------------------------------- pennino --- */
-  var EDIT_SEL = 'main h1,main h2,main h3,main h4,main p,main li,main summary,main dd,main td,main th,main .card-name,main .card-desc,main .kicker,main .lede,main figcaption,' +
-    '.wrap h1,.wrap h2,.wrap h3,.wrap h4,.wrap p,.wrap li,.wrap summary,.wrap td,.wrap th,.wrap .card-name,.wrap .card-desc,.wrap .kicker,.wrap .formula-p,.wrap .formula-h,[data-da-scrivere],[data-testo],[data-tp]';
-  var ESCLUDI = '.devnote,.dn-drawer,#rev-bar,#rev-panel,#rev-filo,.block-id,[data-devbar],nav,header,footer,.mobile-panel,.dropdown,script,style';
+  /* 10/12/2026 (Sara: « ogni testo, qualsiasi testo può essere modificato con il pennino »).
+     Unità modificabile = l'elemento più esterno che ha testo proprio (non solo figli): un paragrafo con un link dentro è un'unità,
+     il testo di una card, di un pulsante, del menu o del footer è un'unità. I contenitori di sezione non lo diventano mai. */
+  var ESCLUDI = '.devnote,.dn-drawer,#rev-bar,#rev-panel,#rev-filo,.block-id,[data-devbar],.rev-tag,.rev-pin,script,style,noscript,svg,template,select,option,textarea';
+  var CONTENITORI = /^(HTML|BODY|MAIN|SECTION|ARTICLE|ASIDE|HEADER|FOOTER|NAV|FORM|UL|OL|DL|TABLE|THEAD|TBODY|TFOOT|TR|DETAILS|FIELDSET|FIGURE)$/;
+  function haTesto(el) { for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
+  function unita(el) {
+    var u = null;
+    for (var x = el; x && x.nodeType === 1 && x !== document.body; x = x.parentElement) {
+      if (x.closest(ESCLUDI)) return null;
+      if (!CONTENITORI.test(x.tagName) && !/(^| )(row|block|wrap|grid|tiles)( |$)/.test(x.className || '') && haTesto(x)) u = x;
+    }
+    return u;
+  }
+  function rendiModificabile(el) {
+    el.setAttribute('contenteditable', 'true'); el.setAttribute('spellcheck', 'false'); el.classList.add('rev-editabile');
+    if (!el.hasAttribute('data-rev-prima')) el.setAttribute('data-rev-prima', testoPulito(el));
+  }
+  function tutteLeUnita() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /\S/.test(n.nodeValue) ? 1 : 3; } }), set = [];
+    for (var n; (n = w.nextNode());) { var u = n.parentElement && unita(n.parentElement); if (u && set.indexOf(u) < 0) set.push(u); }
+    return set;
+  }
   function nomeTesto(el) { var n = el.closest('[data-tp],[data-testo],[data-da-scrivere]'); return n ? (n.getAttribute('data-tp') || n.getAttribute('data-testo') || n.getAttribute('data-da-scrivere')) : null; }
-  function testoPulito(el) { var c = el.cloneNode(true); c.querySelectorAll('.rev-tag,.todo').forEach(function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
+  function testoPulito(el) { var c = el.cloneNode(true); c.querySelectorAll('.rev-tag,.todo,svg,script,style').forEach(function (x) { x.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
   function modoPenna(on) {
     document.body.classList.toggle('rev-penna', on); premi('rev-b-penna', on);
-    document.querySelectorAll(EDIT_SEL).forEach(function (el) {
-      if (el.closest(ESCLUDI) || el.querySelector('input,select,textarea,img,svg,iframe')) return;
-      if (on) { el.setAttribute('contenteditable', 'true'); el.classList.add('rev-editabile'); if (!el.hasAttribute('data-rev-prima')) el.setAttribute('data-rev-prima', testoPulito(el)); }
-      else { el.removeAttribute('contenteditable'); el.classList.remove('rev-editabile'); }
-    });
+    if (on) tutteLeUnita().forEach(rendiModificabile);
+    else document.querySelectorAll('.rev-editabile').forEach(function (el) { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); el.classList.remove('rev-editabile'); });
     document.querySelectorAll('[data-da-scrivere],.need-info,[title="DA SOCAF"]').forEach(function (el) { if (!el.closest(ESCLUDI)) el.classList.toggle('rev-scrivere', on); });
   }
   function salvaTesto(el) {
@@ -273,13 +292,35 @@
     tutti[pagina()] = t; scrivi(K_TESTI, tutti);
     el.classList.toggle('rev-cambiato', dopo !== prima);
   }
+  /* nodi di testo dell'elemento (senza etichette di revisione e svg), con l'indice « a spazi compressi » di ogni carattere */
+  function nodiTesto(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest('.rev-tag,.todo,svg,script,style') ? 2 : 1; } }), out = [];
+    for (var n; (n = w.nextNode());) out.push(n);
+    return out;
+  }
+  function applicaUno(el, prima, dopo) {
+    var nodi = nodiTesto(el);
+    if (!nodi.length) { el.insertBefore(document.createTextNode(dopo), el.firstChild); return; }
+    /* posizioni nel testo compresso (come testoPulito) → nodo e posizione reale */
+    var mappa = [], spazio = true;
+    nodi.forEach(function (n) { for (var i = 0; i < n.nodeValue.length; i++) { var sp = /\s/.test(n.nodeValue[i]); if (sp && spazio) continue; mappa.push([n, i]); spazio = sp; } });
+    while (mappa.length && /\s/.test(mappa[mappa.length - 1][0].nodeValue[mappa[mappa.length - 1][1]])) mappa.pop();
+    var p = 0; while (p < prima.length && p < dopo.length && prima[p] === dopo[p]) p++;
+    var q = 0; while (q < prima.length - p && q < dopo.length - p && prima[prima.length - 1 - q] === dopo[dopo.length - 1 - q]) q++;
+    var nuovo = dopo.slice(p, dopo.length - q), da = mappa[p], a = mappa[prima.length - q - 1];
+    if (!da) { var u = mappa[mappa.length - 1]; u[0].nodeValue = u[0].nodeValue.slice(0, u[1] + 1) + nuovo + u[0].nodeValue.slice(u[1] + 1); return; }
+    if (!a || prima.length - q - 1 < p) { da[0].nodeValue = da[0].nodeValue.slice(0, da[1]) + nuovo + da[0].nodeValue.slice(da[1]); return; }
+    if (da[0] === a[0]) { da[0].nodeValue = da[0].nodeValue.slice(0, da[1]) + nuovo + da[0].nodeValue.slice(a[1] + 1); return; }
+    da[0].nodeValue = da[0].nodeValue.slice(0, da[1]) + nuovo;
+    a[0].nodeValue = a[0].nodeValue.slice(a[1] + 1);
+    for (var i = nodi.indexOf(da[0]) + 1; i < nodi.indexOf(a[0]); i++) nodi[i].nodeValue = '';
+  }
   function applicaTesti() {
     var t = leggi(K_TESTI, {})[pagina()] || {};
     Object.keys(t).forEach(function (k) {
       var el = trova(k); if (!el || testoPulito(el) !== t[k].prima) return;
       el.setAttribute('data-rev-prima', t[k].prima);
-      var tags = [].slice.call(el.querySelectorAll(':scope > .rev-tag'));
-      el.textContent = t[k].dopo; tags.forEach(function (x) { el.appendChild(x); });
+      applicaUno(el, t[k].prima, t[k].dopo);
       el.classList.add('rev-cambiato');
     });
   }
@@ -289,7 +330,7 @@
     var dati = { generato: new Date().toISOString(), da: leggi(K_NOME, ''), stati: leggi(K_STATO, {}), commenti: leggi(K_COMM, {}), testi: leggi(K_TESTI, {}) };
     var b = new Blob([JSON.stringify(dati, null, 2)], { type: 'application/json' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(b);
-    a.download = 'socaf-revisione-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+    a.download = PROG + '-revisione-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
   function importa() {
@@ -312,7 +353,10 @@
      così compaiono a chiunque apra il link del mockup (GitHub Pages). La chiave qui sotto è quella pubblicabile:
      non è segreta, serve proprio alle pagine pubbliche. Le tabelle accettano solo i campi previsti, con limiti di lunghezza.
      localStorage resta come copia locale: se l'archivio non risponde, si lavora come prima e il pannello lo dice. */
+  /* 10/12/2026 (Sara: usarlo anche in altri progetti): un solo archivio per tutti i mockup, ogni riga ha il suo « progetto ».
+     In un altro mockup basta mettere prima di revisione.js: <script>window.REV_PROGETTO = 'nome-progetto';</script> */
   var SB = { url: 'https://diukmslgenckoybdzmir.supabase.co/rest/v1/', key: 'sb_publishable_CIQpwKDXjwTGvGcvNuZ66A_TO5WjvMk' };
+  var DEL_PROG = 'progetto=' + 'eq.' + encodeURIComponent(PROG);
   var archivio = { ok: false, errore: false, quando: null, inCorso: 0 };
   function noop() {}
   function idComm() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -333,33 +377,33 @@
   function invia(k, prima, dopo) {
     var p = [];
     if (k === K_STATO) {
-      var righe = diversi(prima, dopo).map(function (x) { return { punto: x, s: dopo[x].s, chi: dopo[x].chi || null, quando: dopo[x].quando || new Date().toISOString() }; });
-      if (righe.length) p.push(sb('POST', 'rev_stati?on_conflict=punto', righe, 'resolution=merge-duplicates,return=minimal'));
+      var righe = diversi(prima, dopo).map(function (x) { return { progetto: PROG, punto: x, s: dopo[x].s, chi: dopo[x].chi || null, quando: dopo[x].quando || new Date().toISOString() }; });
+      if (righe.length) p.push(sb('POST', 'rev_stati?on_conflict=progetto,punto', righe, 'resolution=merge-duplicates,return=minimal'));
     }
     if (k === K_COMM) {
       Object.keys(Object.assign({}, prima, dopo)).forEach(function (pg) {
         var a = {}, b = {};
         (prima[pg] || []).forEach(function (c) { if (c.id) a[c.id] = c; });
         (dopo[pg] || []).forEach(function (c) { if (c.id) b[c.id] = c; });
-        var su = diversi(a, b).map(function (id) { var c = b[id]; return { id: id, pagina: pg, sel: c.sel, x: c.x || 0, y: c.y || 0, risolto: !!c.risolto, msg: c.msg || [], aggiornato: new Date().toISOString() }; });
+        var su = diversi(a, b).map(function (id) { var c = b[id]; return { progetto: PROG, id: id, pagina: pg, sel: c.sel, x: c.x || 0, y: c.y || 0, risolto: !!c.risolto, msg: c.msg || [], aggiornato: new Date().toISOString() }; });
         if (su.length) p.push(sb('POST', 'rev_commenti?on_conflict=id', su, 'resolution=merge-duplicates,return=minimal'));
         var via = mancanti(a, b);
-        if (via.length) p.push(sb('DELETE', 'rev_commenti?id=' + lista(via)));
+        if (via.length) p.push(sb('DELETE', 'rev_commenti?' + DEL_PROG + '&id=' + lista(via)));
       });
     }
     if (k === K_TESTI) {
       Object.keys(Object.assign({}, prima, dopo)).forEach(function (pg) {
         var a = prima[pg] || {}, b = dopo[pg] || {};
-        var su = diversi(a, b).map(function (ch) { var t = b[ch]; return { pagina: pg, chiave: ch, prima: t.prima, dopo: t.dopo, nome: t.nome || null, indirizzo: t.indirizzo || null, chi: t.chi || null, quando: t.quando || new Date().toISOString() }; });
-        if (su.length) p.push(sb('POST', 'rev_testi?on_conflict=pagina,chiave', su, 'resolution=merge-duplicates,return=minimal'));
-        mancanti(a, b).forEach(function (ch) { p.push(sb('DELETE', 'rev_testi?pagina=' + eq(pg) + '&chiave=' + eq(ch))); });
+        var su = diversi(a, b).map(function (ch) { var t = b[ch]; return { progetto: PROG, pagina: pg, chiave: ch, prima: t.prima, dopo: t.dopo, nome: t.nome || null, indirizzo: t.indirizzo || null, chi: t.chi || null, quando: t.quando || new Date().toISOString() }; });
+        if (su.length) p.push(sb('POST', 'rev_testi?on_conflict=progetto,pagina,chiave', su, 'resolution=merge-duplicates,return=minimal'));
+        mancanti(a, b).forEach(function (ch) { p.push(sb('DELETE', 'rev_testi?' + DEL_PROG + '&pagina=' + eq(pg) + '&chiave=' + eq(ch))); });
       });
     }
     return Promise.all(p.map(function (x) { return x.catch(noop); }));
   }
   /* legge tutto dall'archivio e lo mette nella copia locale; risponde true se qualcosa è cambiato */
   function scarica() {
-    return Promise.all([sb('GET', 'rev_stati?select=*'), sb('GET', 'rev_commenti?select=*&order=id.asc'), sb('GET', 'rev_testi?select=*')]).then(function (r) {
+    return Promise.all([sb('GET', 'rev_stati?select=*&' + DEL_PROG), sb('GET', 'rev_commenti?select=*&order=id.asc&' + DEL_PROG), sb('GET', 'rev_testi?select=*&' + DEL_PROG)]).then(function (r) {
       var st = {}, cm = {}, tx = {};
       r[0].forEach(function (x) { st[x.punto] = { s: x.s, quando: x.quando, chi: x.chi || '' }; });
       r[1].forEach(function (x) { (cm[x.pagina] = cm[x.pagina] || []).push({ id: x.id, sel: x.sel, x: x.x, y: x.y, risolto: x.risolto, msg: x.msg || [], pagina: x.pagina }); });
@@ -372,10 +416,10 @@
   }
   /* la prima volta, quello che questo browser aveva già salvato in locale sale nell'archivio */
   function primoInvio() {
-    if (localStorage.getItem('socaf-rev-online')) return Promise.resolve();
+    if (localStorage.getItem(PROG + '-rev-online')) return Promise.resolve();
     scrivi.quieto = true; scrivi(K_COMM, leggi(K_COMM, {})); scrivi.quieto = false;   /* dà un id ai commenti che non l'hanno */
     return Promise.all([invia(K_STATO, {}, leggi(K_STATO, {})), invia(K_COMM, {}, leggi(K_COMM, {})), invia(K_TESTI, {}, leggi(K_TESTI, {}))])
-      .then(function () { if (!archivio.errore) localStorage.setItem('socaf-rev-online', '1'); });
+      .then(function () { if (!archivio.errore) localStorage.setItem(PROG + '-rev-online', '1'); });
   }
   function statoArchivio() {
     if (archivio.ok && !archivio.errore) return 'Stati, commenti e testi sono salvati online e li vede chiunque apra il link (aggiornato alle ' + archivio.quando.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + ').';
@@ -423,7 +467,20 @@
       if (e.key === 'Enter' && !e.shiftKey && e.target.classList && e.target.classList.contains('rev-editabile')) { e.preventDefault(); e.target.blur(); }
     });
     /* nel pennino i collegamenti non portano via dalla pagina */
-    document.addEventListener('click', function (e) { if (document.body.classList.contains('rev-penna') && e.target.closest('.rev-editabile') && e.target.closest('a')) e.preventDefault(); }, true);
+    /* nel pennino nessun collegamento porta via dalla pagina (anche le card intere e i pulsanti-link);
+       un testo comparso dopo (menu aperto, scheda cambiata) diventa modificabile al primo tocco */
+    function inPenna(e) { return document.body.classList.contains('rev-penna') && e.target.closest && !e.target.closest('#rev-bar,#rev-panel,#rev-filo'); }
+    document.addEventListener('pointerdown', function (e) {
+      if (!inPenna(e)) return;
+      var u = unita(e.target); if (u && !u.classList.contains('rev-editabile')) rendiModificabile(u);
+    }, true);
+    document.addEventListener('click', function (e) {
+      if (!inPenna(e)) return;
+      var l = e.target.closest('a[href], [role=link]'); if (l) e.preventDefault();
+      var u = unita(e.target); if (u && document.activeElement !== u && !u.contains(document.activeElement)) u.focus();
+    }, true);
+    /* lo spazio dentro un pulsante non lo preme */
+    document.addEventListener('keyup', function (e) { if (e.key === ' ' && e.target.closest && e.target.closest('.rev-editabile') && e.target.closest('button,summary,[role=tab],[role=button]')) e.preventDefault(); }, true);
     window.addEventListener('resize', function () { clearTimeout(avvia.t); avvia.t = setTimeout(disegnaPin, 150); });
     if (leggi(K_UI, {}).penna) modoPenna(true);
   }

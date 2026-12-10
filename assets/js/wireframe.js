@@ -1871,15 +1871,18 @@
       'lavamoquette': { nome: 'Lavamoquette', h1: 'Noleggio lavamoquette e lavatappezzeria', plur: 'lavamoquette', sing: 'una lavamoquette', famcat: 'altri-macchinari', usato: 'altri-macchinari-usati',
         subs: ['altri-macchinari/lavatappezzeria'] },
       /* 10/12/2026 (punto 8.4): pagine nuove, stessa impostazione delle altre famiglie a noleggio; testi da scrivere (copywriter) */
-      'lavatrici': { nome: 'Lavatrici', h1: 'Noleggio lavatrici professionali', plur: 'lavatrici', sing: 'una lavatrice', famcat: 'lavatrici', nuovo: '8.4' },
-      'lavastoviglie': { nome: 'Lavastoviglie', h1: 'Noleggio lavastoviglie professionali', plur: 'lavastoviglie', sing: 'una lavastoviglie', famcat: 'lavastoviglie', nuovo: '8.4' }
+      'lavatrici': { nome: 'Lavatrici', h1: 'Noleggio lavatrici professionali', plur: 'lavatrici', sing: 'una lavatrice', famcat: 'lavatrici', nuovo: '8.4', usato: 'lavatrici-usate' },
+      'lavastoviglie': { nome: 'Lavastoviglie', h1: 'Noleggio lavastoviglie professionali', plur: 'lavastoviglie', sing: 'una lavastoviglie', famcat: 'lavastoviglie', nuovo: '8.4', usato: 'lavastoviglie-usate' }
     }},
     usato: { param: 'u', base: '/usato/', def: 'lavapavimenti-usate', lista: {
       'lavapavimenti-usate': { nome: 'Lavapavimenti usate', h1: 'Lavapavimenti industriali usate e lavasciuga usate', sing: 'una lavapavimenti', famcat: 'lavapavimenti' },
       'idropulitrici-usate': { nome: 'Idropulitrici usate', h1: 'Idropulitrici usate ad acqua calda e fredda', sing: "un'idropulitrice", famcat: 'idropulitrici' },
       'spazzatrici-usate': { nome: 'Spazzatrici usate', h1: 'Spazzatrici usate', sing: 'una spazzatrice', famcat: 'spazzatrici' },
       'aspiratori-usati': { nome: 'Aspiratori usati', h1: 'Aspiratori usati', sing: 'un aspiratore', famcat: 'aspiratori' },
-      'altri-macchinari-usati': { nome: 'Altri macchinari usati', h1: 'Altri macchinari usati', sing: 'una macchina', famcat: 'altri-macchinari' }
+      'altri-macchinari-usati': { nome: 'Altri macchinari usati', h1: 'Altri macchinari usati', sing: 'una macchina', famcat: 'altri-macchinari' },
+      /* 10/12/2026 (Sara: « deve funzionare come le altre »): pagine dell'usato per le due famiglie nuove (punto 8.4), testi da scrivere */
+      'lavatrici-usate': { nome: 'Lavatrici usate', h1: 'Lavatrici industriali usate', sing: 'una lavatrice', famcat: 'lavatrici', nuovo: '8.4' },
+      'lavastoviglie-usate': { nome: 'Lavastoviglie usate', h1: 'Lavastoviglie professionali usate', sing: 'una lavastoviglie', famcat: 'lavastoviglie', nuovo: '8.4' }
     }},
     categoria: { param: 'c', base: '/prodotti-per-la-pulizia/', def: 'detergenti-pavimenti-parquet', lista: {
       /* 10/12/2026 (punto 10): Ecolabel per prima; via « Detergenti enzimatici »; nuova categoria Ho.Re.Ca. (prodotti oggi solo nelle linee BClean) */
@@ -1961,7 +1964,9 @@
     }
 
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = tpl(e.dataset.t, v); });
-    document.querySelectorAll('[data-url-t]').forEach(function (e) { e.dataset.url = tpl(e.dataset.urlT, v); });
+    document.querySelectorAll('[data-url-t]').forEach(function (e) {
+      e.dataset.url = tpl(e.dataset.urlT, v);
+    });
     document.querySelectorAll('[data-solo]').forEach(function (e) {
       if (e.dataset.solo !== key) e.outerHTML = riquadro(e.dataset.soloInfo || 'Contenuto da fornire.', e.dataset.soloTesto);
     });
@@ -5119,6 +5124,22 @@
     testiPagina();
     schedeTesti();
     ridisegnoPagine();   /* 10/12/2026: Servizi e Chi siamo ridisegnati (PROPOSTA) */
+    /* 10/12/2026 (Sara): tabella « cosa comprende » del noleggio, su mobile una lista compatta con icone.
+       Icona rossa per ogni servizio, spunta / trattino al posto di Sì / No (il testo resta per lettori di schermo e desktop) */
+    document.querySelectorAll('table.specs-formule').forEach(function (tb) {
+      if (tb.dataset.icone) return; tb.dataset.icone = '1';
+      var ICO = [[/consegna/i, 'furgone'], [/formazione/i, 'formazione'], [/assistenza/i, 'chiave'], [/manutenzione/i, 'ricambi']];
+      tb.querySelectorAll('tbody th').forEach(function (th) {
+        var k = ICO.filter(function (x) { return x[0].test(th.textContent); })[0];
+        th.innerHTML = (k ? icoRd(k[1]) : '') + '<span class="fm-l">' + th.innerHTML + '</span>';
+      });
+      tb.querySelectorAll('tbody td').forEach(function (td) {
+        var si = td.classList.contains('si');
+        td.innerHTML = '<span class="fm-seg" aria-hidden="true"><svg viewBox="0 0 24 24">' + (si ? '<path d="M5 12.5l4.5 4.5L19 7.5"/>' : '<path d="M7 12h10"/>') + '</svg></span><span class="fm-t">' + td.innerHTML + '</span>';
+      });
+      var h = tb.querySelectorAll('thead th');
+      if (h[1]) h[1].setAttribute('data-corto', 'Breve'); if (h[2]) h[2].setAttribute('data-corto', 'Lungo');
+    });
     /* tabelle a tre colonne (es. « Le formule e le durate »): su schermi stretti diventano schede con le etichette sopra ogni valore */
     document.querySelectorAll('table.specs').forEach(function (tb) {
       /* 10/12/2026 (punto 8.3): la tabella dei servizi del noleggio resta tabella anche su mobile (3 colonne strette, si confronta meglio) */
