@@ -10,9 +10,9 @@
       (data-da-scrivere, riquadri « Servono informazioni », gialli DA SOCAF). « Esporta » scarica
       un file con le modifiche, per indirizzo di pagina e nome del testo (testi-pagine.js).
 
-   Stato, commenti e testi restano in QUESTO browser (localStorage): il sito è statico. Per
-   condividerli servono « Esporta » / « Importa », oppure un servizio che li salvi (da decidere).
-   Nessuna chiave o password in questo file.
+   Stato, commenti e testi si salvano online su Supabase (progetto « socaf-revisione », 10/12/2026)
+   e li vede chiunque apra il link; in locale (localStorage) resta una copia. « Esporta » / « Importa »
+   restano come riserva. In questo file c'è solo la chiave pubblicabile, nessuna password.
    ========================================================================== */
 (function () {
   'use strict';
@@ -32,6 +32,7 @@
     '3.2': { t: '« i-mop » diventa « Lavapavimenti verticali »', f: 'CLIENTE', d: 'Nuovo indirizzo /lavapavimenti/lavapavimenti-verticali/, anche per le 4 schede. Redirect 301 da /lavapavimenti/i-mop/.' },
     '3.4': { t: 'Uomo a terra: MAXIMA 55 BT PRO al posto di EMX 50 BT PRO', f: 'CLIENTE', d: 'La MAXIMA 55 BT PRO non è nel catalogo: servono nome, immagine, descrizione e scheda.' },
     '3.6': { t: 'Combinate: MMG, MAGNA e MG PRO anche qui (stessa scheda di « Uomo a bordo »)', f: 'CLIENTE', d: 'Un prodotto in due sottocategorie, un solo indirizzo. « MG PRO COMBINATA » è un nome nuovo: da verificare.' },
+    '5.1': { t: 'Idropulitrici: tipologie come su socaf.it (ordine delle categorie, prodotti, « Alte prestazioni »)', f: 'CLIENTE', d: 'Ordine: fredda, calda, impianti fissi, autonome, alte prestazioni. Prodotti e link identici al sito online.' },
     '6.1': { t: 'Battitappeto passa negli aspiratori (sesta sottocategoria)', f: 'CLIENTE', d: 'Indirizzo nuovo /aspiratori/battitappeti/ (redirect dal vecchio).' },
     '7.1': { t: 'Altri macchinari: sottocategorie aggiornate (via purificatori e battitappeto, dentro macchine del ghiaccio)', f: 'CLIENTE' },
     '7.3': { t: 'Generatori di vapore: tolti METIS e KOLUMBO', f: 'CLIENTE' },
@@ -52,18 +53,20 @@
     '10.2': { t: 'Detergenti: via « Detergenti enzimatici »', f: 'CLIENTE' },
     '10.3': { t: 'Detergenti: categoria nuova Ho.Re.Ca., immagine in attesa', f: 'CLIENTE' },
     '10.4': { t: 'Detergenti: elemento per scaricare il nuovo catalogo PDF (file in attesa)', f: 'CLIENTE' },
-    '11.1': { t: 'Servizi: pagine arricchite con immagini e icone', f: 'CLIENTE', d: 'Impostazione PROPOSTA: da approvare.' },
-    '11.2': { t: 'Pronto intervento: anche lavatrici e lavastoviglie tra le macchine', f: 'CLIENTE' },
-    '11.3': { t: 'Consulenza tecnica: contenuti riorganizzati in passaggi', f: 'CLIENTE', d: 'Impostazione PROPOSTA: da approvare.' },
+    '11.1': { t: 'Pronto intervento: pagina ridisegnata (foto, punti con icone, tappe dell’assistenza, manutenzione in quattro tappe)', f: 'CLIENTE', d: 'Impostazione PROPOSTA (10/12/2026): stessi testi del copywriter, al posto delle linguette. Titoletti brevi delle tappe e delle icone: PROPOSTA, presi dalle parole del testo. Foto: scatti Socaf già nel progetto.' },
+    '11.2': { t: 'Macchine dei servizi: card con icona per ogni tipologia, anche lavastoviglie, lavabicchieri, lavapentole e lavatrici', f: 'CLIENTE', d: 'Al posto della striscia di icone. Tipologie prese dal testo del copywriter. Lavapentole porta alla sottocategoria Lavaoggetti (INFERENZA). Icone illustrate del sito: le foto di lavastoviglie, lavatrici e robot nel materiale mostrano altro.' },
+    '11.3': { t: 'Consulenza tecnica: gerarchia rivista (consulenza e percorso, analisi in quattro tappe, piano di lavoro, test in loco, famiglie di macchine)', f: 'CLIENTE', d: 'Impostazione PROPOSTA (10/12/2026): stessi testi del copywriter, al posto delle linguette.' },
     '11.4': { t: 'Soluzioni di finanziamento: blocco Grenke (informazioni in attesa di Socaf)', f: 'CLIENTE' },
+    '11.5': { t: 'Soluzioni di finanziamento: formule in evidenza e in schede con icone, gamma con foto', f: 'CLIENTE', d: 'Impostazione PROPOSTA (10/12/2026): stessi testi del copywriter, al posto delle linguette. Titoli delle schede: PROPOSTA.' },
     '12.1': { t: 'Chi siamo: via il blocco referenze, layout riorganizzato', f: 'CLIENTE', d: 'Nuovo ordine (PROPOSTA): numeri e tappe, fusione, che cosa cambia, punti di forza e storia, persone, sedi, modulo.' },
     '12.4': { t: 'Chi siamo: la sezione a schede scende dopo la fusione e ha un titolo suo (prima ripeteva « Chi siamo »)', f: 'PROPOSTA', d: 'Titolo proposto: « Punti di forza e storia delle tre aziende ». Revisione chiesta al punto 12.' },
     '12.2': { t: 'Chi siamo: i numeri dell’azienda, gli stessi della home', f: 'PROPOSTA', d: 'Revisione strutturale chiesta al punto 12.' },
-    '12.3': { t: 'Chi siamo: le tappe, dal 1982 alla fusione del 2027', f: 'PROPOSTA', d: 'Anni 1983 e 1992: a quale azienda corrispondono va confermato da Socaf.' },
+    '12.3': { t: 'Chi siamo: « Tre storie, un’unica azienda », linea del tempo 1982 · 1983 · 1992 · 2027 con le tre aziende', f: 'PROPOSTA', d: 'Al posto delle tappe e delle linguette Socaf, Bottoni, Tecno Clean (stessi testi). Anni di Bottoni e Tecno Clean da confermare con Socaf.' },
+    '12.5': { t: 'Chi siamo: « Che cosa facciamo » con foto e numeri, punti di forza in dodici schede con icona', f: 'PROPOSTA', d: 'Revisione grafica e strutturale chiesta il 10/12/2026. Ordine: fusione, che cosa cambia, tre storie, che cosa facciamo, punti di forza, persone, sedi, modulo. Numeri: aggiunto « +130 collaboratori » dal testo del copywriter.' },
     '13.1': { t: 'Contatti: mappa più vicina, inquadrata sulle cinque sedi', f: 'CLIENTE', d: 'Zoom 8 su desktop e laptop (prima 7), 7 su tablet, 6 su mobile: il più vicino in cui le cinque sedi stanno nel riquadro.' },
     '13.3': { t: 'Contatti: sedi e mappa in una sola sezione, schede da ovest a est come i marcatori; scheda e marcatore si accendono insieme', f: 'PROPOSTA', d: 'Revisione chiesta al punto 13. Prima erano due sezioni separate (Le nostre sedi, Dove siamo).' },
-    '13.2': { t: 'Contatti: al posto della scheda « Sede principale », i recapiti diretti (numero verde, e-mail, WhatsApp, pronto intervento, lavora con noi)', f: 'PROPOSTA', d: 'Revisione strutturale chiesta al punto 13. Numero WhatsApp da Socaf.' },
-    'C.1': { t: 'Consegna del copywriter: tolto « Oltre » davanti a 50.000 clienti', f: 'COPYWRITER' },
+    '13.2': { t: 'Contatti: al posto della scheda « Sede principale », i recapiti diretti con icone (numero verde in evidenza, e-mail, WhatsApp)', f: 'PROPOSTA', d: 'Revisione strutturale chiesta al punto 13. Numero WhatsApp da Socaf.' },
+    '13.4': { t: 'Contatti: pagina ridisegnata (foto al vivo nello sfondo della testata con i tre canali, poi il modulo, poi sedi e mappa)', f: 'PROPOSTA', d: 'Revisione grafica e strutturale chiesta il 10/12/2026. Foto segnaposto: scatto Socaf da scegliere.' },
     'C.2': { t: 'Consegna del copywriter: tolte le certificazioni ISO 14001 e ISO 45001', f: 'COPYWRITER' },
     'C.3': { t: 'Consegna del copywriter: tolta la ragione sociale e « sede principale » da schede, footer e mappa', f: 'COPYWRITER' },
     'C.4': { t: 'Consegna del copywriter: Settori, tolto il testo di socaf.it doppione', f: 'COPYWRITER' },
@@ -74,7 +77,13 @@
 
   var K_STATO = 'socaf-rev-stato', K_COMM = 'socaf-rev-commenti', K_TESTI = 'socaf-rev-testi', K_UI = 'socaf-rev-ui', K_NOME = 'socaf-rev-nome';
   function leggi(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
-  function scrivi(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  /* scrive la copia locale; per stati, commenti e testi invia all'archivio online solo ciò che è cambiato */
+  function scrivi(k, v) {
+    var condiviso = k === K_STATO || k === K_COMM || k === K_TESTI, prima = condiviso && !scrivi.quieto ? leggi(k, {}) : null;
+    if (k === K_COMM) Object.keys(v || {}).forEach(function (p) { (v[p] || []).forEach(function (c) { if (!c.id) c.id = idComm(); }); });
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    if (prima) invia(k, prima, v);
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function pagina() { return location.pathname.replace(/^.*\/(wireframes\/)?/, '') + location.search; }
   var STATI = { da: 'Da approvare', ok: 'Approvata', rivedi: 'Da rivedere' };
@@ -163,7 +172,7 @@
     }).join('') + '</ol>' : '<p>Nessuna modifica di struttura su questa pagina.</p>';
     var nc = (leggi(K_COMM, {})[pagina()] || []).filter(function (c) { return !c.risolto; }).length;
     var nt = Object.keys(leggi(K_TESTI, {})[pagina()] || {}).length;
-    h += '<p class="f" style="margin-top:10px">Commenti aperti: ' + nc + ' · Testi cambiati con il pennino: ' + nt + '<br>Stato, commenti e testi restano in questo browser: per condividerli usa « Esporta ».</p>';
+    h += '<p class="f" style="margin-top:10px">Commenti aperti: ' + nc + ' · Testi cambiati con il pennino: ' + nt + '<br>' + statoArchivio() + '</p>';
     h += '<div class="azioni"><button data-a="esporta">Esporta tutto (.json)</button><button data-a="importa">Importa</button><button data-a="nascondi">' + (document.body.classList.contains('rev-off') ? 'Mostra i segni' : 'Nascondi i segni') + '</button></div>';
     panel.innerHTML = h;
     document.body.appendChild(panel); premi('rev-b-mod', true);
@@ -298,6 +307,92 @@
     i.click();
   }
 
+  /* --------------------------------------------------------- archivio online --- */
+  /* 10/12/2026 (Sara): stati, commenti e testi del pennino condivisi su Supabase (progetto « socaf-revisione »),
+     così compaiono a chiunque apra il link del mockup (GitHub Pages). La chiave qui sotto è quella pubblicabile:
+     non è segreta, serve proprio alle pagine pubbliche. Le tabelle accettano solo i campi previsti, con limiti di lunghezza.
+     localStorage resta come copia locale: se l'archivio non risponde, si lavora come prima e il pannello lo dice. */
+  var SB = { url: 'https://diukmslgenckoybdzmir.supabase.co/rest/v1/', key: 'sb_publishable_CIQpwKDXjwTGvGcvNuZ66A_TO5WjvMk' };
+  var archivio = { ok: false, errore: false, quando: null, inCorso: 0 };
+  function noop() {}
+  function idComm() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function sb(metodo, via, corpo, prefer) {
+    var h = { apikey: SB.key, 'Content-Type': 'application/json' };
+    if (prefer) h.Prefer = prefer;
+    archivio.inCorso++;
+    return fetch(SB.url + via, { method: metodo, headers: h, body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('archivio ' + r.status); archivio.errore = false; return metodo === 'GET' ? r.json() : null; })
+      .catch(function (e) { archivio.errore = true; throw e; })
+      .finally(function () { archivio.inCorso--; });
+  }
+  function eq(v) { return 'eq.' + encodeURIComponent(v); }
+  function lista(v) { return 'in.(' + v.map(function (x) { return encodeURIComponent('"' + String(x).replace(/"/g, '\\"') + '"'); }).join(',') + ')'; }
+  function diversi(a, b) { a = a || {}; b = b || {}; return Object.keys(b).filter(function (k) { return JSON.stringify(a[k]) !== JSON.stringify(b[k]); }); }
+  function mancanti(a, b) { a = a || {}; b = b || {}; return Object.keys(a).filter(function (k) { return !(k in b); }); }
+  /* confronta la copia di prima con la nuova e manda solo le differenze (chi lavora in parallelo non si sovrascrive) */
+  function invia(k, prima, dopo) {
+    var p = [];
+    if (k === K_STATO) {
+      var righe = diversi(prima, dopo).map(function (x) { return { punto: x, s: dopo[x].s, chi: dopo[x].chi || null, quando: dopo[x].quando || new Date().toISOString() }; });
+      if (righe.length) p.push(sb('POST', 'rev_stati?on_conflict=punto', righe, 'resolution=merge-duplicates,return=minimal'));
+    }
+    if (k === K_COMM) {
+      Object.keys(Object.assign({}, prima, dopo)).forEach(function (pg) {
+        var a = {}, b = {};
+        (prima[pg] || []).forEach(function (c) { if (c.id) a[c.id] = c; });
+        (dopo[pg] || []).forEach(function (c) { if (c.id) b[c.id] = c; });
+        var su = diversi(a, b).map(function (id) { var c = b[id]; return { id: id, pagina: pg, sel: c.sel, x: c.x || 0, y: c.y || 0, risolto: !!c.risolto, msg: c.msg || [], aggiornato: new Date().toISOString() }; });
+        if (su.length) p.push(sb('POST', 'rev_commenti?on_conflict=id', su, 'resolution=merge-duplicates,return=minimal'));
+        var via = mancanti(a, b);
+        if (via.length) p.push(sb('DELETE', 'rev_commenti?id=' + lista(via)));
+      });
+    }
+    if (k === K_TESTI) {
+      Object.keys(Object.assign({}, prima, dopo)).forEach(function (pg) {
+        var a = prima[pg] || {}, b = dopo[pg] || {};
+        var su = diversi(a, b).map(function (ch) { var t = b[ch]; return { pagina: pg, chiave: ch, prima: t.prima, dopo: t.dopo, nome: t.nome || null, indirizzo: t.indirizzo || null, chi: t.chi || null, quando: t.quando || new Date().toISOString() }; });
+        if (su.length) p.push(sb('POST', 'rev_testi?on_conflict=pagina,chiave', su, 'resolution=merge-duplicates,return=minimal'));
+        mancanti(a, b).forEach(function (ch) { p.push(sb('DELETE', 'rev_testi?pagina=' + eq(pg) + '&chiave=' + eq(ch))); });
+      });
+    }
+    return Promise.all(p.map(function (x) { return x.catch(noop); }));
+  }
+  /* legge tutto dall'archivio e lo mette nella copia locale; risponde true se qualcosa è cambiato */
+  function scarica() {
+    return Promise.all([sb('GET', 'rev_stati?select=*'), sb('GET', 'rev_commenti?select=*&order=id.asc'), sb('GET', 'rev_testi?select=*')]).then(function (r) {
+      var st = {}, cm = {}, tx = {};
+      r[0].forEach(function (x) { st[x.punto] = { s: x.s, quando: x.quando, chi: x.chi || '' }; });
+      r[1].forEach(function (x) { (cm[x.pagina] = cm[x.pagina] || []).push({ id: x.id, sel: x.sel, x: x.x, y: x.y, risolto: x.risolto, msg: x.msg || [], pagina: x.pagina }); });
+      r[2].forEach(function (x) { (tx[x.pagina] = tx[x.pagina] || {})[x.chiave] = { prima: x.prima, dopo: x.dopo, nome: x.nome, indirizzo: x.indirizzo, chi: x.chi, quando: x.quando }; });
+      var prima = JSON.stringify([leggi(K_STATO, {}), leggi(K_COMM, {}), leggi(K_TESTI, {})]);
+      scrivi.quieto = true; scrivi(K_STATO, st); scrivi(K_COMM, cm); scrivi(K_TESTI, tx); scrivi.quieto = false;
+      archivio.ok = true; archivio.quando = new Date();
+      return prima !== JSON.stringify([st, cm, tx]);
+    });
+  }
+  /* la prima volta, quello che questo browser aveva già salvato in locale sale nell'archivio */
+  function primoInvio() {
+    if (localStorage.getItem('socaf-rev-online')) return Promise.resolve();
+    scrivi.quieto = true; scrivi(K_COMM, leggi(K_COMM, {})); scrivi.quieto = false;   /* dà un id ai commenti che non l'hanno */
+    return Promise.all([invia(K_STATO, {}, leggi(K_STATO, {})), invia(K_COMM, {}, leggi(K_COMM, {})), invia(K_TESTI, {}, leggi(K_TESTI, {}))])
+      .then(function () { if (!archivio.errore) localStorage.setItem('socaf-rev-online', '1'); });
+  }
+  function statoArchivio() {
+    if (archivio.ok && !archivio.errore) return 'Stati, commenti e testi sono salvati online e li vede chiunque apra il link (aggiornato alle ' + archivio.quando.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + ').';
+    return 'Archivio online non raggiungibile: per ora stati, commenti e testi restano in questo browser (« Esporta » per condividerli).';
+  }
+  /* novità arrivate da altri: si ridisegnano segni, segnaposti dei commenti e testi, senza disturbare chi sta scrivendo */
+  function ridisegna() {
+    if (filo || (document.activeElement && document.activeElement.isContentEditable)) return;
+    document.querySelectorAll('.rev-tag').forEach(function (t) { t.remove(); }); segnaModifiche();
+    disegnaPin(); applicaTesti();
+    if (panel) apriPannello(true);
+  }
+  function aggiorna() {
+    if (document.hidden || archivio.inCorso) return;
+    scarica().then(function (c) { if (c) ridisegna(); }).catch(noop);
+  }
+
   /* ------------------------------------------------------------------ barra --- */
   function premi(id, on) { var b = document.getElementById(id); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   function barra() {
@@ -333,8 +428,16 @@
     if (leggi(K_UI, {}).penna) modoPenna(true);
   }
   /* parte dopo wireframe.js, che monta la pagina (classe wf-pronto sul body) */
+  /* prima si legge l'archivio online (al massimo 2,5 secondi di attesa), poi si disegna; ogni 15 secondi e al ritorno sulla scheda si riprendono le novità */
+  function avviaConArchivio() {
+    var fatto = false, via = function () { if (!fatto) { fatto = true; avvia(); } };
+    setTimeout(via, 2500);
+    primoInvio().then(scarica).then(function (c) { if (fatto) { if (c) ridisegna(); } else via(); }).catch(via);
+    setInterval(aggiorna, 15000);
+    window.addEventListener('focus', aggiorna);
+  }
   function quandoPronto() {
-    if (document.body && document.body.classList.contains('wf-pronto')) return setTimeout(avvia, 50);
+    if (document.body && document.body.classList.contains('wf-pronto')) return setTimeout(avviaConArchivio, 50);
     setTimeout(quandoPronto, 60);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', quandoPronto); else quandoPronto();

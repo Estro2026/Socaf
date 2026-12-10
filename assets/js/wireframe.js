@@ -218,7 +218,9 @@
      m.per = { D2: { desc: '…' }, 'D1:<scheda>': { … }, scheda: { … } }; null = senza descrizione; gialli = testi DA SOCAF */
   var GIALLO = 'background:#fff176;outline:2px solid #f9a825';
   /* 10/12/2026: segno di una parte TOLTA dalle modifiche di struttura (si vede solo con i segni di revisione accesi) */
-  function tolto(punto, testo) { return '<p class="rev-tolto" data-modifica="' + punto + '">Tolto: ' + esc(testo) + '</p>'; }
+  /* 10/12/2026 (Sara): parti tolte già approvate, senza segno: tutto nei settori (referenze, linguette, domande, specializzazioni), la linguetta « Vasche lavapezzi » */
+  function toltoApprovato(testo) { return /09-settore/.test(location.pathname) || /linguetta « Vasche lavapezzi »/.test(testo); }
+  function tolto(punto, testo) { return toltoApprovato(testo) ? '' : '<p class="rev-tolto" data-modifica="' + punto + '">Tolto: ' + esc(testo) + '</p>'; }
   function perM(m, d) {
     var b = document.querySelector('[data-devbar]'), c = d || (b ? b.getAttribute('data-code') : '');
     var q = decodeURIComponent((location.search.match(/=([^&]*)/) || [])[1] || '');
@@ -655,8 +657,7 @@
       '<span class="fc fc-3"><img src="' + BASE + 'assets/logo/tecnoclean-bianco.svg" alt=""></span>' +
       '<span class="fc-core"><b>1</b><small>azienda dal<br>1° gennaio 2027</small></span></div>' +
       '<div class="fusione-dati">' +
-      /* 10/12/2026: « Oltre » tolto come nella consegna del copywriter (C.1) */
-      '<p class="dato" data-modifica="C.1"><b data-count="50000">50.000</b><span>clienti attivi</span></p>' +
+      '<p class="dato"><b data-count="50000">50.000</b><span>clienti attivi</span></p>' +
       '<p class="dato"><b data-count="5">5</b><span>sedi tra Lombardia,<br>Veneto e Friuli</span></p>' +
       '<p class="dato"><b data-count="3">3</b><span>' + (home ? 'storie: 1982, 1983, 1992' : 'storie, un\'unica azienda') + '</span></p>' +
       (home ? '<p class="dato-nota"><span class="todo"></span></p>' : '') + '</div>' +
@@ -859,9 +860,10 @@
     lavapavimenti: {
       title: 'Lavapavimenti professionali e lavasciuga industriali | Socaf',
       meta: 'Lavapavimenti professionali e lavasciuga pavimenti industriali: piccole, uomo a terra, uomo a bordo, combinate e i-mop. Nuove, a noleggio o usate.',
-      intro: 'Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Socaf offre inoltre un servizio di consulenza che consente di identificare la lavasciuga pavimenti professionale adatta a ogni cliente.',
+      intro: 'Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Con Socaf non scegli mai da solo: un consulente valuta con te la lavapavimenti giusta per la tua attività e per le tue esigenze.',
       h2Sub: 'Tipi di lavasciuga pavimenti',
       h2Approf: 'Qual è la miglior lavapavimenti?',
+      ordine: [0, 5, 1, 2, 3, 4],   /* Cinque tipologie, Verticali, Piccole, Uomo a terra, Uomo a bordo, Combinate: come le card */
       alt: { 'lavapavimenti/lavapavimenti-combinate': 'Lavapavimenti combinate', 'lavapavimenti/lavapavimenti-verticali': 'Lavasciuga i-mop Socaf' },
       schede: [
         { h: 'Cinque tipologie', b: ['La lavapavimenti giusta dipende dalla superficie e dall\'ambiente da pulire. Socaf propone cinque tipologie: piccole e verticali per gli spazi ristretti, uomo a terra e uomo a bordo per le grandi superfici, combinate per spazzare e lavare nello stesso passaggio.'] },
@@ -999,6 +1001,8 @@
       if (sc.h) T.s[i].h = sc.h;
       if (sc.b) T.s[i].b = sc.b;
     });
+    /* 10/12/2026 (Sara): schede « Qual è la miglior … » nello stesso ordine delle card « Tipi di … » (Verticali prima, punto 3.2) */
+    if (T && T.s && C.ordine) { var testa = C.ordine.map(function (i) { return T.s[i]; }); T.s.splice.apply(T.s, [0, testa.length].concat(testa)); }
     /* SEO: nel codice (head) e nelle note DEV */
     var hd = document.head;
     [['title', C.title], ['description', C.meta]].forEach(function (m) {
@@ -1037,6 +1041,8 @@
         '<span class="card-meta">' + (n ? n + (n === 1 ? ' macchina' : ' macchine') : 'Prodotti da definire') + '</span>' +
         '<a class="card-link" href="' + route('/' + sk + '/') + '" data-url="/' + sk + '/">Vedi tutte</a></div></article>';
     }).join(''));
+    /* 10/12/2026 (Sara): Idropulitrici, tipologie come su socaf.it — da approvare (5.1) */
+    if (keyOf(f) === 'idropulitrici') { var gi = document.querySelector('[data-fam-subs]'); if (gi) gi.setAttribute('data-modifica', '5.1'); }
     /* famiglia senza prodotti (es. macchine del ghiaccio): stato vuoto dichiarato, niente elenco « più richieste » */
     if (!subs.length) {
       var gs = document.querySelector('[data-fam-subs]');
@@ -1194,7 +1200,9 @@
     if (f.noleggio) {
       h += '<div class="formula formula-nol"><span class="formula-art foto"><img src="' + BASE + 'assets/images/categorie/formula-noleggio.jpg" alt="' + esc(X.nolAlt || 'Consegna di una macchina Socaf a noleggio') + '" loading="lazy"></span><span class="formula-body">' +
         '<span class="kicker">' + (P ? P.nolKicker : 'Breve o lungo termine') + '</span><span class="formula-h">' + (P ? P.nolH : 'Anche a noleggio') + '</span>' +
-        '<span class="formula-p">' + (P ? P.nolP : 'A breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all\'uso e assistenza tecnica incluse in entrambe le formule.') + '</span>' +
+        /* 10/12/2026 (Sara): in tutti i blocchi noleggio le due formule sono due riquadri distinti, come in home (2.5); testo invariato */
+        '<span class="formula-due"><span class="fd fd-breve"><b>A breve termine</b> <i>(da 1 giorno a 6 mesi)</i></span><span class="fd fd-lungo"><b>o a lungo termine</b> <i>(da 24 a 60 mesi).</i></span></span>' +
+        '<span class="formula-p">' + esc((P ? P.nolP : 'A breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all\'uso e assistenza tecnica incluse in entrambe le formule.').replace(/^A breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi\.\s*/, '')) + '</span>' +
         a('/noleggio/' + keyOf(f) + '/', 'Noleggio ' + f.nome.toLowerCase(), 'formula-go') + '</span></div>';
     }
     if (f.usato) {
@@ -1473,7 +1481,45 @@
     var sx = document.querySelector('[data-articoli]');
     if (!sx) { console.warn('[testi-pagine] ' + TP_IND + ' · « articoli »: la pagina non ha la sezione Approfondimenti'); return; }
     var cc = [].slice.call(sx.querySelectorAll('.card-name'));
-    aa.forEach(function (t, i) { if (cc[i]) cc[i].textContent = t; });
+    /* 10/12/2026 (Sara): Idropulitrici, l'articolo sul noleggio al posto di quello senza indirizzo sul sito online */
+    if (TP_IND === '/idropulitrici/') aa = aa.map(function (t) { return /^Come fare manutenzione a un.idropulitrice/.test(t) ? 'Noleggio idropulitrice: il meglio in pulizia per il tuo ambiente di lavoro' : t; });
+    aa.forEach(function (t, i) { if (cc[i]) { cc[i].textContent = t; linkArticolo(cc[i], t); } });
+  }
+  /* 10/12/2026 (Sara): il link della card segue il titolo. Indirizzi controllati su socaf.it il 10/12/2026;
+     un titolo senza indirizzo trovato resta senza link e con l'avviso « indirizzo da trovare ». */
+  var URL_ARTICOLI = {
+    'Come funziona una macchina lavapavimenti?': 'come-funziona-macchina-lavapavimenti',
+    "Le 10 regole d'oro per la manutenzione della tua lavapavimenti": '10-regole-oro-manutenzione-lavapavimenti',
+    'Scegli le lavapavimenti usate: più risparmio, maggiore convenienza': 'scegli-le-lavapavimenti-usate-piu-risparmio-maggiore-convenienza',
+    'Sei proprio sicuro di sapere tutto quel che serve sulle lavasciuga pavimenti?': 'tutto-quel-che-serve-sulle-lavasciuga-pavimenti',
+    'Come scegliere una idropulitrice: 5 caratteristiche che fanno la differenza': 'come-scegliere-idropulitrice-5-caratteristiche-fanno-differenza',
+    'Idropulitrici ad alta pressione: perché sceglierle': 'perche-scegliere-idropulitrici-ad-alta-pressione',
+    'Idropulitrice ad acqua calda: pulizia a vapore': 'idropulitrice-acqua-calda-pulizia-vapore',
+    'Idropulitrice o pulivapor professionale? Il risultato non cambia': 'idropulitrice-o-pulivapor-professionale-il-risultato-non-cambia',
+    'Idropulitrice a scoppio: pulire grandi superfici senza fatica': 'idropulitrice-scoppio-pulire-grandi-superfici-senza-fatica',
+    'Noleggio idropulitrice: il meglio in pulizia per il tuo ambiente di lavoro': 'noleggio-idropulitrici-pulizia-ambiente-lavoro',
+    'Come scegliere una spazzatrice industriale: caratteristiche principali': 'come-scegliere-spazzatrice-industriale',
+    'Manutenzione delle spazzatrici in 10 regole d’oro': 'manutenzione-spazzatrici-10-regole-d-oro',
+    'Una spazzatrice per ogni ambiente: sfida accettata': 'una-spazzatrice-per-ogni-ambiente-sfida-accettata',
+    'Motoscopa industriale: guida completa': 'motoscopa-industriale-guida-completa',
+    'Motoscope manuali e uomo a bordo: qual è la differenza?': 'motoscopa-manuali-e-uomo-bordo-qual-e-la-differenza',
+    'Spazzatrici stradali MACRO M40: la risposta in pulizia stradale': 'spazzatrici-stradali-city-ranger-3500-pulizia-stradale',
+    'Come scegliere i migliori aspiratori industriali?': 'come-scegliere-migliori-aspiratori-industriali',
+    'Qual è il miglior aspirapolvere professionale?': 'qual-e-il-miglior-aspirapolvere-professionale',
+    'Il migliore aspirapolvere professionale per edilizia': 'migliore-aspirapolvere-professionale-edilizia',
+    'Aspiratore industriale MISTRAL 202: un gioiello nell’aspirazione': 'aspiratore-industriale-mistral-202',
+    'Aspiratori industriali per il controllo di zone a rischio in ambiente di lavoro': 'aspiratori-industriali-per-controllo-zone-ambiente-lavoro',
+    'Pulire con la monospazzola: cosa sapere, come utilizzarla': 'pulire-monospazzola',
+    'Come scegliere la migliore lavatappezzeria': 'come-scegliere-la-migliore-lavatappezzeria',
+    'Quanto ne sai su lavatappeti e lavatessuti?': 'quanto-ne-sai-lavatappeti-lavatessuti',
+    'Lavamoquette: pulizia da 10 e lode': 'lavamoquette-pulizia-10-lode'
+  };
+  window.SOCAF_LINK_ARTICOLO = function (n, t) { linkArticolo(n, t); };
+  function linkArticolo(nome, t) {
+    var card = nome.closest('.card'), a = card && card.querySelector('.card-link'); if (!a) return;
+    var s = URL_ARTICOLI[t], v = card.querySelector('.art-da-trovare'); if (v) v.remove();
+    if (s) { a.setAttribute('data-url', '/news/' + s + '/'); a.hidden = false; }
+    else { a.removeAttribute('data-url'); a.hidden = true; nome.insertAdjacentHTML('afterend', '<span class="todo art-da-trovare">Indirizzo dell\'articolo da trovare su socaf.it</span>'); }
   }
   /* html del testo della pagina, se c'è, altrimenti quello del modello (già pronto) */
   function tpOppure(nome, html) { var v = tp(nome); return v === undefined ? html : tpGiallo(v) ? '<span style="' + GIALLO + '" title="DA SOCAF">' + esc(v.giallo) + '</span>' : tpHtml(v); }
@@ -1643,7 +1689,7 @@
       var sx = [].slice.call(document.querySelectorAll('section.block')).filter(function (s) { var h = s.querySelector('h2'); return h && /approfondiment/i.test(h.textContent); })[0];
       if (sx && d.approfondimenti !== null) {
         var cc = [].slice.call(sx.querySelectorAll('.card'));
-        d.approfondimenti.forEach(function (t, i) { if (!cc[i]) return; if (t === null) cc[i].remove(); else cc[i].querySelector('.card-name').textContent = t; });
+        d.approfondimenti.forEach(function (t, i) { if (!cc[i]) return; if (t === null) cc[i].remove(); else { cc[i].querySelector('.card-name').textContent = t; linkArticolo(cc[i].querySelector('.card-name'), t); } });
       }
     }
     if (d.info) {
@@ -2067,6 +2113,15 @@
         var mm = (CAT.MACCHINE[sk] || []).slice(0, tipo === 'settore' ? 2 : 1);
         /* 10/12/2026: sottocategoria ancora senza prodotti (es. macchine del ghiaccio) = una card verso la sua pagina */
         if (!mm.length && tipo === 'settore' && CAT.SOTTO[sk]) mm = [{ url: '/' + sk + '/', nome: CAT.SOTTO[sk].nome, desc: 'Prodotti in arrivo: informazioni e materiali da Socaf.', gialli: ['desc'], sub: sk }];
+        /* 10/12/2026 (Sara): nel settore le tipologie nuove (lavastoviglie, lavabicchieri, macchine del ghiaccio) sono card di categoria, non modelli */
+        if (tipo === 'settore' && v.nuoviSubs && v.nuoviSubs.indexOf(sk) > -1 && CAT.SOTTO[sk]) {
+          var fam0 = sk === 'lavastoviglie/lavapiatti';
+          /* descrizioni dai testi del copywriter (meta e intro delle pagine di categoria) */
+          var DESC_NUOVI = { 'lavastoviglie/lavapiatti': 'Lavapiatti, lavabicchieri, lavaoggetti, a traino e trattamento acqua. Installazione e assistenza Socaf.',
+            'lavastoviglie/lavabicchieri': 'Per bar, caffetterie e gelaterie, anche in acciaio inox a doppia parete. Installazione e assistenza Socaf.',
+            'altri-macchinari/macchine-del-ghiaccio': 'Fabbricatori di ghiaccio a cubetti, pieni o vuoti, e a scaglie granulari, in vendita e a noleggio.' };
+          mm = [{ url: fam0 ? '/lavastoviglie/' : '/' + sk + '/', nome: fam0 ? 'Lavastoviglie' : CAT.SOTTO[sk].nome, desc: DESC_NUOVI[sk], sub: sk }];
+        }
         if (v.nuoviSubs && v.nuoviSubs.indexOf(sk) > -1) mm = mm.map(function (m) { return Object.assign({}, m, { daApprovare: '9.5' }); });
         list = list.concat(mm);
       });
@@ -3542,6 +3597,7 @@
         var testi = [].slice.call(b.querySelectorAll(':scope > :is(.lede, p.claim, p:not([class]))'));
         if (!testi.length) return;
         testi.forEach(function (t) { t.style.maxWidth = ''; t.style.width = ''; });
+        if (b.querySelector('.ct-canali')) return;   /* 10/12/2026 (Sara): in Contatti il titolo è corto, il testo prende più spazio (CSS) */
         var rg = document.createRange(); rg.selectNodeContents(h);
         var w = 0; [].forEach.call(rg.getClientRects(), function (r) { w = Math.max(w, r.right - h.getBoundingClientRect().left); });
         if (w > 0) testi.forEach(function (t) { var cs = getComputedStyle(b), disp = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), px = Math.min(Math.max(Math.ceil(w), 380), disp > 0 ? disp : Infinity); /* mai più largo dello spazio utile del contenitore (anche su telefono) */ t.style.setProperty('max-width', 'calc(100vw - 32px)', 'important'); t.style.setProperty('width', px + 'px', 'important'); });
@@ -4160,7 +4216,7 @@
       [/idropulitric/i, 'fam-idropulitrici'], [/aspirator/i, 'fam-aspiratori'],
       [/robot/i, 'fam-robot'], [/altri macchinari/i, 'fam-altri-macchinari'],
       [/lavastoviglie|lavabicchier|lavapiatt|lavaoggett|a traino/i, 'fam-lavastoviglie'], [/ghiaccio/i, 'fam-macchine-del-ghiaccio'],
-      [/trattamento acqua|addolcitor|osmosi|walo|brita/i, 'fam-trattamento-acqua'], [/lavatric|lavacentrifug/i, 'fam-lavatrici'], [/essiccato|small pro/i, 'fam-essiccatoi'],
+      [/trattamento acqua|addolcitor|osmosi|walo|brita/i, 'fam-trattamento-acqua'], [/lavatric|lavacentrifug/i, 'lavatrici.svg'], [/essiccato|small pro/i, 'fam-essiccatoi'],
       [/lavamoquette|lavatappezz|monospazzol|vapore|lavapezzi|generator/i, 'fam-altri-macchinari']
     ];
     /* modelli con foto reale (assets/images/macchine, ricavate da assets/STATICHE) */
@@ -4367,7 +4423,7 @@
        Le regole .orb restano nel CSS ma non hanno più bersaglio. */
     /* Pronto intervento: le icone delle macchine entrano nella testata, sotto titolo e testo */
     if (slugP === '/servizi/pronto-intervento/') {
-      var sI = righe.filter(function (r) { return r.classList.contains('row-striscia'); })[0];
+      var sI = righe.filter(function (r) { return r.classList.contains('row-striscia') && !r.classList.contains('rd-macchine'); })[0];   /* 10/12/2026: la sezione ridisegnata resta nel corpo */
       if (sI && testataB) {
         var tl = sI.querySelector('.tiles-icone'); tl.classList.add('testata-icone');
         var hI = sI.querySelector('h2');
@@ -4377,9 +4433,15 @@
       }
     }
     /* testata con video (come l'hero della home) */
-    if (/^\/azienda\/(chi-siamo|lavora-con-noi)\/$/.test(slugP)) {
+    var contattiT = !!righe[0].querySelector('.ct-canali');   /* 10/12/2026 (Sara): Contatti, foto al vivo nello sfondo della testata */
+    if (/^\/azienda\/(chi-siamo|lavora-con-noi)\/$/.test(slugP) || contattiT) {
       righe[0].classList.add('testata-video');
-      righe[0].insertAdjacentHTML('afterbegin', '<div class="hero-bg hero-vimeo testata-vimeo" aria-hidden="true">' +
+      /* 10/12/2026 (Sara): Chi siamo e Lavora con noi, nello sfondo dell'hero un segnaposto (video o foto da definire) */
+      righe[0].insertAdjacentHTML('afterbegin', contattiT
+        ? '<div class="hero-bg testata-vimeo testata-segnaposto" aria-hidden="true"><span>Sfondo dell’hero: foto Socaf da scegliere</span></div>'
+        : /chi-siamo|lavora-con-noi/.test(slugP)
+        ? '<div class="hero-bg testata-vimeo testata-segnaposto" aria-hidden="true"><span>Sfondo dell\'hero: video o foto da definire</span></div>'
+        : '<div class="hero-bg hero-vimeo testata-vimeo" aria-hidden="true">' +
         '<iframe src="https://player.vimeo.com/video/1231598499?background=1&autoplay=1&loop=1&muted=1&autopause=0&dnt=1" title="" tabindex="-1" allow="autoplay; fullscreen; picture-in-picture" frameborder="0"></iframe></div>');
       /* il video sale fin sotto l'header: la testata si allunga verso l'alto di quanto dista dalla cima della pagina */
       var tv = righe[0], suTv = function () { tv.style.setProperty('--su', Math.max(0, tv.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(tv).marginTop) || 0)) + 'px'); };
@@ -4690,6 +4752,261 @@
   /* ======================================================================
      6 · MONTAGGIO
      ====================================================================== */
+  /* 10/12/2026 (Sara, punti 11 e 12 · PROPOSTA): Servizi e Chi siamo ridisegnati.
+     I testi sono quelli del copywriter, gli stessi paragrafi spostati: cambia solo l'impaginato.
+     Le schede a linguette diventano sezioni con foto, tappe numerate, icone e card delle macchine.
+     I titoletti brevi delle tappe e delle icone sono PROPOSTA (presi dalle parole del testo). */
+  var ICO_RD = {
+    orologio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    modelli: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/>',
+    furgone: '<path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+    ricambi: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    telefono: '<path d="M5 3.5h3.5l2 5-2.3 1.4a11 11 0 0 0 5.4 5.4l1.4-2.3 5 2V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+    centrale: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.2-1 2-2.5 2H13"/>',
+    chiave: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    calendario: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3v3H8z"/>',
+    formazione: '<circle cx="8" cy="7" r="3"/><path d="M3 21v-2.5a5 5 0 0 1 10 0V21"/><path d="M14 4h7v8h-5M16 8h3"/>',
+    rapporto: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 14l2 2 4-4"/>',
+    fulmine: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    area: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 8h3M3 13h3M8 3v3M13 3v3M10 10h7v7h-7z"/>',
+    sporco: '<path d="M12 3s-5 6-5 10a5 5 0 0 0 10 0c0-4-5-10-5-10z"/><path d="M19.5 5h.01M21 9.5h.01M4.5 5.5h.01"/>',
+    tempo: '<path d="M10 2h4M12 2v3"/><circle cx="12" cy="14" r="7"/><path d="M12 10v4l2.5 2"/>',
+    bersaglio: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+    dialogo: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    luogo: '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    prova: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6.5"/>',
+    piano: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h4"/>',
+    dosaggio: '<path d="M9 3h6M10 3v5l-5 9a2.5 2.5 0 0 0 2.2 3.8h9.6A2.5 2.5 0 0 0 19 17l-5-9V3"/><path d="M7.5 14h9"/>',
+    dpi: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    euro: '<path d="M17.5 6.5a7 7 0 1 0 0 11"/><path d="M4 10h9M4 14h9"/>',
+    contratto: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h4"/>',
+    canone: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M15 14.2a2.6 2.6 0 1 0 0 3.6M10.5 15.2h3.5M10.5 16.8h3.5"/>',
+    sconto: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+    scambio: '<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+    noleggio: '<circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8L20 3M16 7l3 3M13.5 9.5l2 2"/>',
+    ricerca: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    stella: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.2 3.2 14.8 0 18M12 3c-3.2 3.2-3.2 14.8 0 18"/>',
+    industria: '<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 17h2M13 17h2M17 10h2"/>',
+    sede: '<path d="M4 21V5l8-3v19M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>',
+    aggiorna: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/>',
+    pagamento: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    persone: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M15 20v-1a4 4 0 0 1 6-3.5"/>'
+  };
+  function icoRd(k) { return '<span class="rd-ico" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICO_RD[k] || '') + '</svg></span>'; }
+  function ridisegnoPagine() {
+    var slug = document.body.dataset.slug || '';
+    /* Contatti (13.4): il modulo sale sotto l'apertura e sta sul bianco a tutta larghezza (apertura rossa, modulo bianco, sedi sul rosso) */
+    if (document.querySelector('.row-ct-scrivi')) setTimeout(function () {
+      var rc = document.querySelector('.row-ct-scrivi');
+      rc.classList.remove('t-vetro', 'vi-band', 'vi-band--frost', 'vi-band--contour', 'vi-band--ribbed');
+      rc.classList.add('t-bianca', 't-piena', 'row-modulo', 'row-vetro', 'row-form');
+      window.dispatchEvent(new Event('resize'));
+    }, 0);
+    var corpo = document.querySelector('[data-p-if="corpo"]');
+    if (!corpo || !/^\/(servizi\/(pronto-intervento|consulenza-tecnica|soluzioni-finanziarie)|azienda\/chi-siamo)\/$/.test(slug)) return;
+    var panes = {};
+    [].slice.call(corpo.querySelectorAll('.t-pane')).forEach(function (p) {
+      var h = p.querySelector('h3'); if (h) panes[h.textContent.replace(/\s+/g, ' ').trim()] = p;
+    });
+    function par(t) { var p = panes[t]; return p ? [].slice.call(p.querySelectorAll('p')).filter(function (x) { return !x.closest('li'); }) : []; }
+    function voci(t) { var p = panes[t]; return p ? [].slice.call(p.querySelectorAll('li')) : []; }
+    function html(el) { return el ? el.outerHTML : ''; }
+    function testo(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+    /* le voci degli elenchi del copywriter, da sole in una card: iniziale maiuscola e punto finale */
+    function voce(el) { var t = testo(el).replace(/[;:.,]\s*$/, ''); return esc(t.charAt(0).toUpperCase() + t.slice(1)) + '.'; }
+    function riga(cls, mod, inner) {
+      return '<div class="row rd-row ' + cls + '"><section class="block"' + (mod ? ' data-modifica="' + mod + '"' : '') + '>' + inner + '</section></div>';
+    }
+    function foto(src, cls, badge) {
+      return '<figure class="rd-foto ' + (cls || '') + '"><img src="' + BASE + 'assets/images/' + src + '" alt="" loading="lazy">' + (badge || '') + '</figure>';
+    }
+    function tappe(lista) {   /* lista: [icona, titoletto, testo html] */
+      return '<ol class="rd-tappe" style="--n:' + lista.length + '">' + lista.map(function (x, i) {
+        return '<li>' + '<span class="rd-tappa-n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' + icoRd(x[0]) + '<h3>' + esc(x[1]) + '</h3>' + (x[2] ? '<p>' + x[2] + '</p>' : '') + '</li>';
+      }).join('') + '</ol>';
+    }
+    function punti(lista, cls) {   /* lista: [icona, testo] */
+      return '<ul class="rd-punti ' + (cls || '') + '">' + lista.map(function (x) { return '<li>' + icoRd(x[0]) + '<span>' + x[1] + '</span></li>'; }).join('') + '</ul>';
+    }
+    function strisciaMac(titolo, intro, lista, dopo) {
+      return '<div class="row rd-row rd-macchine" data-striscia="1"><section class="block" data-modifica="11.2"><h2>' + titolo + '</h2>' + (intro || '') +
+        '<div class="chips">' + lista.map(function (m) { return '<a class="chip" href="' + route(m[1]) + '" data-url="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</div>' + (dopo || '') + '</section></div>';
+    }
+    /* card delle macchine: icona illustrata della famiglia (le foto di lavastoviglie, lavatrici e robot nel materiale mostrano altro) */
+    function cardMac(nome, ico, url, desc, tag) {
+      return '<a class="rd-mac" href="' + route(url) + '" data-url="' + url + '">' +
+        '<span class="rd-mac-ico"><img src="' + BASE + 'assets/images/icone-macchine/rosse/' + ico + '" alt="" loading="lazy"></span>' +
+        (tag ? '<span class="rd-tag">' + esc(tag) + '</span>' : '') + '<b class="rd-mac-nome">' + esc(nome) + '</b>' +
+        (desc ? '<span class="rd-mac-desc">' + desc + '</span>' : '') + '<span class="rd-mac-link">Vedi le macchine</span></a>';
+    }
+    var out = '';
+
+    if (slug === '/servizi/pronto-intervento/' || slug === '/servizi/consulenza-tecnica/') { var strM = document.querySelector('[data-p-if="macchine"]'); if (strM) strM.remove(); }   /* le icone delle macchine diventano card con foto */
+    if (slug === '/servizi/pronto-intervento/') {
+      var pT = par('Intervento tempestivo'), pA = par('Assistenza sul posto'), pM = par('Manutenzione programmata'), vM = voci('Manutenzione programmata');
+      out += riga('rd-split', '11.1', '<div class="rd-testo"><h2>Intervento tempestivo</h2>' + pT.map(html).join('') +
+          punti([['orologio', 'Entro 48 ore dalla chiamata'], ['modelli', 'Per qualsiasi modello'], ['furgone', 'Officine mobili'], ['ricambi', 'Ricambi originali']], 'rd-punti-2') + '</div>' +
+        foto('categorie/sede-3.jpg', '', '<figcaption class="rd-badge"><b>48</b><span>ore dalla chiamata<br>all\'intervento</span></figcaption>'));
+      out += riga('rd-flusso', '11.1', '<h2>Assistenza sul posto</h2>' +
+        tappe([['telefono', 'La chiamata del cliente'], ['centrale', 'La centrale operativa'], ['furgone', 'L\'officina mobile, con i ricambi originali'], ['chiave', 'L\'intervento sul posto']]) +
+        '<div class="rd-split-in">' + foto('categorie/formula-noleggio.jpg', 'rd-foto-basso') + '<div class="rd-testo">' + html(pA[0]) + html(pA[1]) + '</div></div>');
+      /* 10/12/2026 (Sara): stessa striscia a icone di « Le altre macchine Socaf » (componente condiviso, icone generate al montaggio) */
+      var MAC = [['Lavapavimenti', '/lavapavimenti/'], ['Spazzatrici', '/spazzatrici/'], ['Idropulitrici', '/idropulitrici/'], ['Aspiratori', '/aspiratori/'], ['Robot', '/robot/'],
+        ['Lavastoviglie', '/lavastoviglie/'], ['Lavabicchieri', '/lavastoviglie/lavabicchieri/'], ['Lavapentole', '/lavastoviglie/lavaoggetti/'], ['Lavatrici industriali', '/lavatrici/'], ['Altri macchinari', '/altri-macchinari/']];
+      out += strisciaMac('Su quali macchine interveniamo', html(pA[2]), MAC);
+      out += riga('rd-manutenzione', '11.1', '<h2>Manutenzione programmata</h2><div class="rd-testo rd-colonne">' + html(pM[0]) + html(pM[1]) + '</div>' +
+        tappe([['calendario', 'Si fissano gli interventi', vM[0] ? voce(vM[0]) : ''], ['chiave', 'Il tecnico verifica la macchina', vM[1] ? voce(vM[1]) : ''],
+          ['formazione', 'L\'operatore impara la manutenzione', vM[2] ? voce(vM[2]) : ''], ['rapporto', 'Ricevi il rendiconto', vM[3] ? voce(vM[3]) : '']]) +
+        (pM[2] ? '<p class="rd-nota">' + icoRd('fulmine') + '<span>' + pM[2].innerHTML + '</span></p>' : ''));
+    }
+
+    if (slug === '/servizi/consulenza-tecnica/') {
+      var pS = par('Consulenza su misura'), pF = par('Famiglie di macchine'), vF = voci('Famiglie di macchine'),
+        pN = par('Analisi e scelta'), vN = voci('Analisi e scelta'), pL = par('Test in loco');
+      out += riga('rd-split', '11.3', '<div class="rd-testo"><h2>Consulenza su misura</h2>' + pS.map(html).join('') +
+          '<p class="rd-etichetta">Il percorso</p><ol class="rd-percorso2">' + ['Intervista telefonica', 'Sopralluogo', 'Analisi', 'Test in loco', 'Piano di lavoro'].map(function (t, i) {
+            return '<li><span class="rd-p-n">0' + (i + 1) + '</span><span>' + t + '</span></li>'; }).join('') + '</ol></div>' +
+        foto('persone/p3.jpg', 'rd-foto-alta'));
+      /* 10/12/2026 (Sara, scelta fra tre direzioni): « Analisi e scelta » a schede. I quattro passaggi sono linguette numerate:
+         se ne legge uno alla volta (testo + immagine segnaposto). Sotto, il piano di lavoro in una card bianca con icone rosse */
+      var PASSI = [['area', 'L\'area da lavare', 'Area', vN[0]], ['sporco', 'Lo sporco e l\'ambiente', 'Sporco e ambiente', vN[1]],
+        ['tempo', 'Quantità e tempi', 'Quantità e tempi', vN[2]], ['bersaglio', 'La macchina e il processo', 'Macchina e processo', vN[3]]];
+      out += riga('rd-analisi rd-passi', '11.3',
+        '<div class="rd-ps-testa"><h2>Analisi e scelta</h2>' + html(pN[0]) + '</div>' +
+        '<div class="rd-ps" data-rd-passi>' +
+          '<div class="rd-ps-nav" role="tablist" aria-label="Passaggi dell\'analisi">' + PASSI.map(function (x, i) {
+            return '<button type="button" role="tab" id="rd-ps-b' + i + '" aria-controls="rd-ps-p' + i + '" aria-selected="' + (i ? 'false' : 'true') + '"' + (i ? ' tabindex="-1"' : '') + '>' +
+              '<span class="rd-ps-n">' + (i + 1) + '</span><span class="rd-ps-l">' + x[2] + '</span></button>';
+          }).join('') + '</div>' +
+          PASSI.map(function (x, i) {
+            return '<div class="rd-ps-pane" role="tabpanel" id="rd-ps-p' + i + '" aria-labelledby="rd-ps-b' + i + '"' + (i ? ' hidden' : '') + '>' +
+              '<div class="rd-ps-t"><p class="rd-etichetta">Passaggio ' + (i + 1) + ' di 4</p><h3>' + icoRd(x[0]) + x[1] + '</h3>' + (x[3] ? '<p>' + voce(x[3]) + '</p>' : '') +
+              (i < 3 ? '<button type="button" class="rd-ps-dopo" data-vai="' + (i + 1) + '">Passaggio successivo: ' + PASSI[i + 1][2] + ' →</button>' : '') + '</div>' +
+              '<div class="rd-ps-img" aria-hidden="true"><span>Immagine segnaposto: ' + x[2].toLowerCase() + '</span></div></div>';
+          }).join('') +
+        '</div>' +
+        (pN[1] ? '<div class="rd-an-piano"><div class="rd-an-piano-t"><p class="rd-etichetta">Il piano di lavoro</p>' + html(pN[1]) + '</div>' +
+          '<ul class="rd-an-voci">' + [['piano', 'Prodotti per ogni ambiente'], ['dosaggio', 'Dosaggi'], ['calendario', 'Frequenza di utilizzo'], ['dpi', 'DPI richiesti']].map(function (v) {
+            return '<li>' + icoRd(v[0]) + '<span>' + v[1] + '</span></li>'; }).join('') + '</ul></div>' : ''));
+      out += riga('rd-split rd-split-inv', '11.3', foto('categorie/formula-usato.jpg', '') + '<div class="rd-testo"><h2>Test in loco</h2>' + pL.map(html).join('') +
+        '<ul class="rd-pillole"><li>' + icoRd('prova') + 'Gratis</li><li>' + icoRd('contratto') + 'Senza obbligo d\'acquisto</li><li>' + icoRd('furgone') + 'Trasporto a carico di Socaf</li></ul></div>');
+      var FAM = [['Lavapavimenti', '/lavapavimenti/'], ['Spazzatrici', '/spazzatrici/'], ['Idropulitrici', '/idropulitrici/'], ['Aspiratori', '/aspiratori/'], ['Robot', '/robot/'],
+        ['Lavastoviglie', '/lavastoviglie/'], ['Lavabicchieri', '/lavastoviglie/lavabicchieri/'], ['Lavapentole', '/lavastoviglie/lavaoggetti/'], ['Lavatrici industriali', '/lavatrici/']];
+      /* 10/12/2026 (Sara): tolti i paragrafi sotto la striscia (elenco del copywriter per famiglia) */
+      out += strisciaMac('Famiglie di macchine', pF.map(html).join(''), FAM);
+    }
+
+    if (slug === '/servizi/soluzioni-finanziarie/') {
+      var pG = par('Tutta la gamma'), pP = par('Formule di pagamento'), vP = voci('Formule di pagamento');
+      var CARTE = [['sconto', 'Pagamenti a lungo termine o in pronta cassa', vP[0]], ['scambio', 'Supervalutazione dell\'usato', vP[1], '/servizi/supervalutazione-dell-usato/'],
+        ['canone', 'Noleggio operativo a canone fisso', vP[2]], ['noleggio', 'Noleggio a breve e lungo termine', vP[3], '/noleggio/']];
+      out += riga('rd-formule', '11.5', '<h2>Formule di pagamento</h2><div class="rd-testo rd-colonne">' + html(pP[0]) + html(pP[1]) + '</div>' +
+        '<ul class="rd-tris">' + [['euro', 'Finanziamento a lungo termine'], ['contratto', 'Leasing'], ['calendario', 'Finanziamento a canone fisso']].map(function (x) {
+          return '<li>' + icoRd(x[0]) + '<b>' + x[1] + '</b></li>'; }).join('') + '</ul>' +
+        '<div class="rd-carte">' + CARTE.map(function (c) {
+          return '<article class="rd-carta">' + icoRd(c[0]) + '<h3>' + esc(c[1]) + '</h3>' + (c[2] ? '<p>' + c[2].innerHTML + '</p>' : '') +
+            (c[3] ? '<a class="rd-link" href="' + route(c[3]) + '" data-url="' + c[3] + '">Scopri di più</a>' : '') + '</article>';
+        }).join('') + '</div>');
+      out += riga('rd-split rd-split-inv', '11.5', foto('categorie/sede-2.jpg', '') + '<div class="rd-testo"><h2>Tutta la gamma</h2>' + pG.map(html).join('') +
+        '<ul class="rd-pillole">' + ['Lavapavimenti', 'Spazzatrici', 'Idropulitrici', 'Aspiratori', 'Robot', 'Lavastoviglie', 'Lavatrici', 'Detergenti e attrezzature'].map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div>');
+    }
+
+    if (slug === '/azienda/chi-siamo/') {
+      var pPF = par('Punti di forza'), vPF = voci('Punti di forza'), pPS = par('Produttori e servizi'), pU = par('Un\'unica azienda'),
+        pSo = par('Socaf'), pBo = par('Bottoni'), pTe = par('Tecno Clean');
+      /* 10/12/2026 (Sara): nelle card delle tre storie meno testo in vista: la prima frase, il resto si apre con « Leggi tutto » (testo del copywriter intero) */
+      function breve(lista) {
+        var t = lista.map(testo).join(' '), m = t.match(/^(.+?[.!?])\s+(?=[A-ZÀ-Ý])/);
+        if (!m) return '<p>' + esc(t) + '</p>';
+        return '<p>' + esc(m[1]) + '</p><details class="rd-altro"><summary>Leggi tutto</summary><p>' + esc(t.slice(m[0].length)) + '</p></details>';
+      }
+      var nb = document.querySelector('.row-chi-numeri'), numeri = nb ? nb.querySelector('.chi-numeri') : null;
+      if (numeri) numeri.insertAdjacentHTML('beforeend', '<li><b>+130</b><span>collaboratori</span></li>');
+      var storie = '<h2>Tre storie, un\'unica azienda</h2>' +
+        '<p class="rd-giallo" title="DA SOCAF" style="' + GIALLO + '">Anni di fondazione di Bottoni e Tecno Clean da confermare con Socaf.</p>' +
+        '<ol class="rd-storia">' +
+          '<li><span class="rd-anno">1982</span><div class="rd-storia-c"><h3>Socaf</h3><p class="rd-sedi">' + icoRd('luogo') + 'Bergamo · Brescia · Milano</p>' + breve(pSo) + '</div></li>' +
+          '<li><span class="rd-anno">1983</span><div class="rd-storia-c"><h3>Bottoni</h3><p class="rd-sedi">' + icoRd('luogo') + 'Verona</p>' + breve(pBo) + '</div></li>' +
+          '<li><span class="rd-anno">1992</span><div class="rd-storia-c"><h3>Tecno Clean</h3><p class="rd-sedi">' + icoRd('luogo') + 'Pordenone</p>' + breve(pTe) + '</div></li>' +
+          '<li class="rd-storia-fine"><span class="rd-anno">2027</span><div class="rd-storia-c"><h3>Un\'unica azienda</h3><p class="rd-sedi">' + icoRd('sede') + '5 sedi tra Lombardia, Veneto e Friuli</p>' + breve(pU) + '</div></li>' +
+        '</ol>';
+      var ICO_PF = [[/sopralluogh/i, 'luogo'], [/ricerca/i, 'ricerca'], [/consulenza/i, 'dialogo'], [/pagamento/i, 'pagamento'], [/formazione/i, 'formazione'], [/esperienza nel/i, 'stella'],
+        [/produttori/i, 'globo'], [/clienti industriali/i, 'industria'], [/assistenza/i, 'chiave'], [/sedi/i, 'sede'], [/reattivit/i, 'fulmine'], [/aggiornamento/i, 'aggiorna']];
+      var cosa = '<div class="rd-split-in">' + foto('categorie/formula-usato.jpg', '') + '<div class="rd-testo"><h2>Che cosa facciamo</h2>' + pPS.map(html).join('') +
+        '<ul class="rd-pillole">' + ['Vendita', 'Noleggio', 'Usato garantito', 'Supervalutazione dell\'usato', 'Ricambi in pronta consegna'].map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul></div></div>' +
+        (numeri ? numeri.outerHTML : '');
+      var forza = '<h2>Punti di forza</h2><div class="rd-testo rd-colonne">' + pPF.map(html).join('') + '</div>' +
+        '<ul class="rd-forza-lista">' + vPF.map(function (li) { var t = testo(li), k = (ICO_PF.filter(function (x) { return x[0].test(t); })[0] || [0, 'stella'])[1]; return '<li>' + icoRd(k) + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>';
+      var vant = document.querySelector('.row-vantaggi-chi');
+      if (vant) vant.insertAdjacentHTML('afterend', riga('rd-storie', '12.3', storie) + riga('rd-forza', '12.5', forza));
+      out += riga('rd-cosa', '12.5', cosa);
+      if (nb) nb.remove();
+    }
+
+    if (out) { corpo.insertAdjacentHTML('afterend', out); corpo.remove(); }
+    /* sulle sezioni bianche le icone delle macchine passano all'azzurro (regola colore): i toni si assegnano dopo, al montaggio */
+    setTimeout(function () { document.querySelectorAll('.t-bianca .rd-mac-ico img').forEach(function (im) { im.src = im.src.replace('/rosse/', '/azzurre/'); }); }, 0);
+  }
+
+  /* 10/12/2026 (Sara): nelle strisce a icone i simboli delle macchine devono sembrare tutti della stessa grandezza.
+     I disegni hanno margini interni diversi: si misura il simbolo (pixel non bianchi) e lo si porta alla stessa misura, centrato. */
+  function pareggiaIcone() {
+    document.querySelectorAll('.tiles-icone img[src*="icone-macchine/"]').forEach(function (img) {
+      if (img.dataset.pari === img.src) return;
+      function misura() {
+        try {
+          var N = 120, c = document.createElement('canvas'); c.width = c.height = N;
+          var x = c.getContext('2d'); x.drawImage(img, 0, 0, N, N);
+          var d = x.getImageData(0, 0, N, N).data, x0 = N, y0 = N, x1 = -1, y1 = -1;
+          for (var y = 0; y < N; y++) for (var k = 0; k < N; k++) {
+            var i = (y * N + k) * 4;
+            if (d[i + 3] < 60 || Math.min(d[i], d[i + 1], d[i + 2]) > 150) continue;   /* fondo bianco o tinte chiare */
+            if (k < x0) x0 = k; if (k > x1) x1 = k; if (y < y0) y0 = y; if (y > y1) y1 = y;
+          }
+          if (x1 < 0) return;
+          /* grandezza percepita = media geometrica di larghezza e altezza del simbolo (un disegno pieno e quadrato
+             sembra più grande di uno basso e largo): si porta al 44% del cerchio, senza che il lato maggiore superi il 68%.
+             Si regola solo l'inquadratura dell'immagine (object-view-box): il cerchio resta della stessa misura */
+          var w = (x1 - x0 + 1) / N, hh = (y1 - y0 + 1) / N;
+          var vista = Math.max(Math.sqrt(w * hh) / .44, Math.max(w, hh) / .68);
+          vista = Math.max(.6, Math.min(1.7, vista));
+          var cx = (x0 + x1 + 1) / 2 / N, cy = (y0 + y1 + 1) / 2 / N, h2 = vista / 2;
+          var l = cx - h2, t = cy - h2;
+          if (vista < 1) { l = Math.min(Math.max(l, 0), 1 - vista); t = Math.min(Math.max(t, 0), 1 - vista); }
+          img.style.scale = ''; img.style.translate = ''; img.style.padding = ''; img.style.objectViewBox = '';
+          if (vista <= 1) img.style.objectViewBox = 'inset(' + (t * 100).toFixed(2) + '% ' + ((1 - vista - l) * 100).toFixed(2) + '% ' + ((1 - vista - t) * 100).toFixed(2) + '% ' + (l * 100).toFixed(2) + '%)';
+          /* simbolo troppo grande (disegni pieni: lavabicchieri, lavapiatti, lavatrici...): lo riduce il CSS, con una misura fissa */
+          img.dataset.pari = img.src;
+        } catch (e) {}
+      }
+      if (img.complete && img.naturalWidth) misura(); else img.addEventListener('load', misura, { once: true });
+    });
+  }
+  window.addEventListener('load', function () { pareggiaIcone(); setTimeout(pareggiaIcone, 1500); });
+  setTimeout(pareggiaIcone, 2500);
+
+  /* schede di « Analisi e scelta » (Consulenza tecnica): clic, frecce, Inizio/Fine */
+  function passoRd(box, i, fuoco) {
+    var tabs = [].slice.call(box.querySelectorAll('[role=tab]')), panes = [].slice.call(box.querySelectorAll('[role=tabpanel]'));
+    i = (i + tabs.length) % tabs.length;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    panes.forEach(function (p, k) { p.hidden = k !== i; });
+    if (fuoco) tabs[i].focus();
+  }
+  document.addEventListener('click', function (e) {
+    var box = e.target.closest && e.target.closest('[data-rd-passi]'); if (!box) return;
+    var t = e.target.closest('[role=tab]'), d = e.target.closest('.rd-ps-dopo');
+    if (t) passoRd(box, [].indexOf.call(box.querySelectorAll('[role=tab]'), t));
+    if (d) passoRd(box, +d.getAttribute('data-vai'), true);
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.closest && e.target.closest('[data-rd-passi] [role=tab]'); if (!t) return;
+    var box = t.closest('[data-rd-passi]'), i = [].indexOf.call(box.querySelectorAll('[role=tab]'), t), n = box.querySelectorAll('[role=tab]').length;
+    var k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (k != null) { e.preventDefault(); passoRd(box, k, true); }
+  });
+
   function boot() {
     var body = document.body;
 
@@ -4801,6 +5118,7 @@
     articoliPagina();
     testiPagina();
     schedeTesti();
+    ridisegnoPagine();   /* 10/12/2026: Servizi e Chi siamo ridisegnati (PROPOSTA) */
     /* tabelle a tre colonne (es. « Le formule e le durate »): su schermi stretti diventano schede con le etichette sopra ogni valore */
     document.querySelectorAll('table.specs').forEach(function (tb) {
       /* 10/12/2026 (punto 8.3): la tabella dei servizi del noleggio resta tabella anche su mobile (3 colonne strette, si confronta meglio) */
@@ -4978,7 +5296,7 @@
     /* strisce a icone: il titolo su più righe si stringe alla sua riga più lunga,
        così lo stacco dalle icone è sempre quello previsto (40px) e non resta un vuoto */
     (function titoliStrisce() {
-      var hs = [].slice.call(document.querySelectorAll('.row-striscia > .block > h2, .row-settori > .block > h2'));
+      var hs = [].slice.call(document.querySelectorAll('.row-striscia > .block > h2, .row-settori:not(.t-bianca) > .block > h2'));   /* 10/12/2026: Settori su bianco ha il suo riquadro, titolo a tutta larghezza */
       function stringi() {
         hs.forEach(function (h) {
           h.style.removeProperty('width');
@@ -5217,4 +5535,120 @@
   else avvia();
 
   window.SOCAF = { route: route, link: a, SEDI: SEDI, MENU: MENU, NUMERO_VERDE: NUMERO_VERDE, BASE: BASE, cardMacchina: cardMacchina };
+})();
+
+/* 10/12/2026 (Sara): numerazione delle domande frequenti 01, 02, 03… in ogni elenco */
+(function numeraFaq() {
+  function n() { document.querySelectorAll('.faq').forEach(function (f) { var i = 0; f.querySelectorAll('details > summary').forEach(function (s) { i++; s.setAttribute('data-n', (i < 10 ? '0' : '') + i); }); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(n, 0); }); else setTimeout(n, 0);
+  window.addEventListener('load', n);
+})();
+
+/* 10/12/2026 (Sara): etichetta sugli approfondimenti fuori tema (articoli sulle lavapavimenti in pagine di altre macchine) */
+(function etichettaFuoriTema() {
+  function f() {
+    var p = location.search, s = document.querySelector('[data-articoli]'); if (!s) return;
+    var tema = /lavapavimenti/.test(p) || !/[?&](fam|sub)=/.test(p);
+    if (tema) return;
+    s.querySelectorAll('.card').forEach(function (c) {
+      var n = c.querySelector('.card-name'); if (!n || c.querySelector('.art-fuori-tema')) return;
+      if (/lavapavimenti|lavasciuga/i.test(n.textContent)) n.insertAdjacentHTML('afterend', '<span class="todo art-fuori-tema">Fuori tema: articolo sulle lavapavimenti, da sostituire</span>');
+    });
+  }
+  setTimeout(f, 1500); window.addEventListener('load', function () { setTimeout(f, 300); });
+})();
+
+/* 10/12/2026 (Sara): pagine in cui tutti gli approfondimenti sono fuori tema (giudizio di Sara) */
+(function fuoriTemaSara() {
+  /* pagina → [regola sul titolo, motivo]; true = tutte le card. Letti i testi degli articoli su socaf.it il 10/12/2026 */
+  var ALTA = [/^Idropulitrici ad alta pressione/, 'il testo parla di usi domestici (auto, bicicletta, piastrelle)'];
+  var PAGINE = {
+    'fam=aspiratori': true,
+    'fam=idropulitrici': [ALTA],
+    'sub=idropulitrici/idropulitrici-ad-acqua-fredda': [ALTA],
+    'sub=idropulitrici/idropulitrici-impianti-fissi': [ALTA],
+    'sub=idropulitrici/idropulitrici-alte-prestazioni': [ALTA],
+    'sub=idropulitrici/idropulitrici-autonome': [[/^Idropulitrice a scoppio/, 'il testo non parla delle autonome a scoppio ma di acqua fredda e calda']],
+    'fam=altri-macchinari': [[/^Quanto ne sai su lavatappeti/, 'il testo parla della pulizia dei tappeti in casa']],
+    'sub=altri-macchinari/lavatappezzeria': [[/^Quanto ne sai su lavatappeti/, 'il testo parla della pulizia dei tappeti in casa']]
+  };
+  function f() {
+    var k = decodeURIComponent((location.search.match(/(fam|sub)=[^&]*/) || [''])[0]), R = PAGINE[k]; if (!R) return;
+    var s = document.querySelector('[data-articoli]'); if (!s) return;
+    s.querySelectorAll('.card').forEach(function (c) {
+      if (c.querySelector('.art-fuori-tema')) return;
+      var n = c.querySelector('.card-name'); if (!n) return;
+      var r = R === true ? [null, ''] : R.filter(function (x) { return x[0].test(n.textContent.replace(/ /g, ' ')); })[0]; if (!r) return;
+      n.insertAdjacentHTML('afterend', '<span class="todo art-fuori-tema">Fuori tema' + (r[1] ? ': ' + r[1] : '') + ', da sostituire</span>');
+    });
+  }
+  setTimeout(f, 1600); window.addEventListener('load', function () { setTimeout(f, 400); });
+})();
+
+/* 10/12/2026 (Sara, 8.1): il numero verde « 800 480110 » è cliccabile ovunque compaia nel testo (anche nei testi del copywriter) */
+(function numeroVerdeCliccabile() {
+  var RE = /800[\s\u00a0]480110/;
+  function f() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      if (!RE.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      var p = n.parentElement; if (!p || p.closest('a,button,script,style,title,.devnote,.devbar,code')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var nn = []; while (w.nextNode()) nn.push(w.currentNode);
+    nn.forEach(function (n) {
+      var m = n.nodeValue.match(RE), r = n.splitText(m.index); r.splitText(m[0].length);
+      var a = document.createElement('a'); a.className = 'tel-verde'; a.href = 'tel:800480110'; a.textContent = r.nodeValue; r.parentNode.replaceChild(a, r);
+    });
+  }
+  setTimeout(f, 1700); window.addEventListener('load', function () { setTimeout(f, 500); });
+})();
+
+/* 10/12/2026 (Sara, APPROVATO): i settori in ordine alfabetico ovunque (icone, « Dove si usano », menu, footer, elenchi),
+   come chiesto dal cliente in « modifiche sito 2.0 » (OP-20). Ordine per il nome che si legge sul sito:
+   Ho.Re.Ca., Imprese di pulizia, Industria, Logistica, Pubblica Amministrazione, Retail, Sanità (assistenza-sociosanitaria). Sostituisce l'ordine provvisorio del 10/12. */
+(function ordineSettori() {
+  var ORD = ['horeca', 'imprese-di-pulizia', 'industria', 'logistica', 'pubblica-amministrazione', 'retail', 'assistenza-sociosanitaria'];
+  function slug(a) { var u = a.getAttribute('data-url') || a.getAttribute('href') || '', m = u.match(/\/settori\/([a-z-]+)\/?$/); return m ? m[1] : null; }
+  function f() {
+    var gruppi = new Map();
+    document.querySelectorAll('a[data-url*="/settori/"], a[href*="/settori/"]').forEach(function (a) {
+      var s = slug(a); if (!s || ORD.indexOf(s) < 0) return;
+      var it = a.parentElement && a.parentElement.tagName === 'LI' && a.parentElement.children.length === 1 ? a.parentElement : a;
+      var c = it.parentElement; if (!c) return;
+      if (!gruppi.has(c)) gruppi.set(c, []);
+      if (gruppi.get(c).every(function (x) { return x.it !== it; })) gruppi.get(c).push({ it: it, s: s });
+    });
+    var cur = (location.search.match(/[?&]s=([a-z-]+)/) || [])[1];
+    gruppi.forEach(function (v, c) {
+      if (v.length < 3) return;
+      /* il settore della pagina, senza link (aria-current), entra nell'ordine */
+      var ac = cur && c.querySelector(':scope > [aria-current]'); if (ac && v.every(function (x) { return x.it !== ac; })) v.push({ it: ac, s: cur });
+      var primo = v.map(function (x) { return x.it; }).sort(function (x, y) { return x.compareDocumentPosition(y) & 4 ? -1 : 1; })[0];
+      var segno = document.createComment(''); c.insertBefore(segno, primo);
+      v.slice().sort(function (x, y) { return ORD.indexOf(x.s) - ORD.indexOf(y.s); }).forEach(function (x) { c.insertBefore(x.it, segno); });
+      segno.remove();
+    });
+  }
+  setTimeout(f, 1600); window.addEventListener('load', function () { setTimeout(f, 450); });
+})();
+
+/* 10/12/2026 (Sara): dove il copywriter ha scritto solo i titoli degli approfondimenti (es. pagine settori: « titolo · titolo »),
+   si ricreano le card con lo stesso layout delle altre pagine */
+(function cardApprofondimentiDaTitoli() {
+  function f() {
+    [].slice.call(document.querySelectorAll('section.block')).forEach(function (s) {
+      var h = s.querySelector(':scope > h2'); if (!h || !/approfondiment/i.test(h.textContent) || s.querySelector('.card')) return;
+      var p = [].slice.call(s.querySelectorAll(':scope > p')).filter(function (x) { return /\s·\s/.test(x.textContent) || x.textContent.trim().length > 8; })[0];
+      if (!p) return;
+      var tt = p.textContent.replace(/\u00a0/g, ' ').split(/\s·\s/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (!tt.length) return;
+      var g = document.createElement('div'); g.className = 'grid grid-3'; g.setAttribute('data-articoli-cw', '');
+      g.innerHTML = tt.map(function (t) {
+        return '<article class="card"><div class="card-media ph ph-wide">Immagine in evidenza</div><div class="card-body"><span class="card-name"></span>' +
+          '<span class="card-meta">Approfondimento</span><a class="card-link" href="12-articolo.html">Leggi</a></div></article>';
+      }).join('');
+      p.replaceWith(g);
+      [].slice.call(g.querySelectorAll('.card-name')).forEach(function (n, i) { n.textContent = tt[i]; if (window.SOCAF_LINK_ARTICOLO) window.SOCAF_LINK_ARTICOLO(n, tt[i]); });
+    });
+  }
+  setTimeout(f, 1500);
 })();

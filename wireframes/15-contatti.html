@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>D15 · Contatti — Wireframe Socaf</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../assets/css/wireframe.css?v=535">
+<link rel="stylesheet" href="../assets/css/wireframe.css?v=586">
 </head>
 <body>
 
@@ -20,19 +20,19 @@
   </nav>
 
   <div class="row">
-    <section class="block" style="border-top:0;padding-top:20px">
+    <section class="block" style="border-top:0;padding-top:20px" data-modifica="13.4">
       <span class="block-id">BLOCCHI 1–3 · Breadcrumbs, titolo, recapiti diretti</span>
       <h1>Contatti</h1>
       <p class="lede">Socaf ha 5 sedi tra Lombardia, Veneto e Friuli. Per parlare con un consulente chiama il numero verde 800 480110 o scrivi a info@socaf.it.</p>
 
       <!-- 10/12/2026 (punto 13.2): tolta la scheda « Sede principale » (le cinque sedi sono uguali, elenco sotto).
            Al suo posto i recapiti diretti, uno per modo di contatto. -->
-      <ul class="contatti-diretti" data-modifica="13.2">
-        <li><span class="cd-tipo">Numero verde</span><a class="cd-valore" href="tel:800480110">800 480110</a><span class="cd-nota">Gratuito, per parlare con un consulente</span></li>
-        <li><span class="cd-tipo">E-mail</span><a class="cd-valore" href="mailto:info@socaf.it">info@socaf.it</a><span class="cd-nota">Per richieste di informazioni e preventivi</span></li>
-        <li><span class="cd-tipo">WhatsApp</span><a class="cd-valore" href="https://wa.me/" title="DA SOCAF" style="background:#fff176;outline:2px solid #f9a825">Scrivici su WhatsApp</a><span class="cd-nota">Numero WhatsApp da Socaf</span></li>
-        <li><span class="cd-tipo">Pronto intervento</span><a class="cd-valore" href="18-pagine-restanti.html" data-url="/servizi/pronto-intervento/">Richiedi un tecnico</a><span class="cd-nota">Per un guasto, richiedi un intervento tecnico: i nostri tecnici intervengono entro 48 ore dalla chiamata.</span></li>
-        <li><span class="cd-tipo">Candidature</span><a class="cd-valore" href="18-pagine-restanti.html" data-url="/azienda/lavora-con-noi/">Lavora con noi</a><span class="cd-nota">Invia il curriculum.</span></li>
+      <!-- 10/12/2026 (Sara, punto 13 · PROPOSTA 13.4): in apertura i tre modi per parlare con Socaf, con icone, e una foto;
+           pronto intervento e candidature scendono accanto al modulo (« Cerchi altro? »). -->
+      <ul class="ct-canali" data-modifica="13.2">
+        <li class="ct-verde"><span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3.5h3.5l2 5-2.3 1.4a11 11 0 0 0 5.4 5.4l1.4-2.3 5 2V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2z"/></svg></span><span class="cd-tipo">Numero verde</span><a class="cd-valore" href="tel:800480110">800 480110</a><span class="cd-nota">Gratuito, per parlare con un consulente</span></li>
+        <li><span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="cd-tipo">E-mail</span><a class="cd-valore" href="mailto:info@socaf.it">info@socaf.it</a><span class="cd-nota">Per richieste di informazioni e preventivi</span></li>
+        <li><span class="ct-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8.5 8.5 0 1 1 8.6 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.1-1-1 .9c-1.1-.5-2.2-1.6-2.7-2.7l.9-1-1-2.1z"/></svg></span><span class="cd-tipo">WhatsApp</span><a class="cd-valore" href="https://wa.me/" title="DA SOCAF" style="background:#fff176;outline:2px solid #f9a825">Scrivici su WhatsApp</a><span class="cd-nota">Numero WhatsApp da Socaf</span></li>
       </ul>
     </section>
     <div class="devnote">
@@ -42,6 +42,46 @@
         <dt>Regola</dt><dd>Il recapito <b>non si riscrive a mano</b> qui: si legge dalle opzioni. Cambia in un posto solo e si aggiorna ovunque.</dd>
         <dt>URL</dt><dd><code>/contatti/</code> — <b>resta com'è</b></dd>
         <dt>Menu</dt><dd>Sta dentro la tendina <b>Azienda</b>, ultima voce.</dd>
+      </dl>
+      <div class="est">Stima 1,5 h</div>
+    </div>
+  </div>
+
+  <div class="row row-ct-scrivi">
+    <section class="block">
+      <span class="block-id">BLOCCO 6 · Form di contatto</span>
+      <!-- 10/12/2026 (Sara, punto 13 · PROPOSTA 13.4): il modulo sale subito dopo i recapiti; accanto, pronto intervento e candidature -->
+      <div class="ct-scrivi">
+      <form class="form" data-demo-form>
+        <h3>Richiedi maggiori informazioni</h3>
+        <p class="form-sub">Verrai contattato da un nostro consulente entro 48 ore.</p>
+        <div class="fields">
+          <div class="field"><label for="d-nome">Nome e cognome *</label><input id="d-nome" required></div>
+          <div class="field"><label for="d-az">Azienda *</label><input id="d-az" required></div>
+          <div class="field"><label for="d-mail">Email *</label><input id="d-mail" type="email" required></div>
+          <div class="field"><label for="d-tel">Telefono</label><input id="d-tel" type="tel"></div>
+          <div class="field full"><label for="d-msg">Messaggio</label><textarea id="d-msg"></textarea></div>
+          <div class="field full" data-hidden-field="pagina di provenienza|Contatti"></div>
+          <label class="consent full"><input type="checkbox" required> Acconsento a che i miei dati personali vengano utilizzati in accordo con la privacy e cookie policy. *</label>
+          <label class="consent full"><input type="checkbox"> Acconsento all'uso dei miei dati personali per finalità di marketing diretto correlate ai servizi offerti.</label>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">
+          <button class="btn btn-primary" type="submit">Invia richiesta</button>
+          <a class="btn btn-ghost" href="tel:800480110">800 480110</a>
+        </div>
+        <p class="small" data-form-msg style="margin:10px 0 0"></p>
+      </form>
+      </div>
+    </section>
+    <div class="devnote">
+      <div class="dn-h">DEV NOTE 113 — Form di contatto</div>
+      <dl>
+        <dt>Componente</dt><dd>Modello globale + <b>secondo consenso facoltativo</b> (marketing diretto),
+          già presente sul sito attuale. È l'unica pagina dove compaiono entrambi i consensi.</dd>
+        <dt>Attenzione</dt><dd>Il consenso marketing è <b>facoltativo</b> e separato: non può essere
+          precompilato né condizionare l'invio.</dd>
+        <dt>Implementazione</dt><dd>Elementor Pro Form, azione Email + eventuale integrazione CRM
+          (non prevista in questo perimetro).</dd>
       </dl>
       <div class="est">Stima 1,5 h</div>
     </div>
@@ -69,51 +109,15 @@
       <div class="est">Stima 2 h</div>
     </div>
   </div>
-  <div class="row">
-    <section class="block">
-      <span class="block-id">BLOCCO 6 · Form di contatto</span>
-      <form class="form" data-demo-form>
-        <h3>Richiedi maggiori informazioni</h3>
-        <p class="form-sub">Verrai contattato da un nostro consulente entro 48 ore.</p>
-        <div class="fields">
-          <div class="field"><label for="d-nome">Nome e cognome *</label><input id="d-nome" required></div>
-          <div class="field"><label for="d-az">Azienda *</label><input id="d-az" required></div>
-          <div class="field"><label for="d-mail">Email *</label><input id="d-mail" type="email" required></div>
-          <div class="field"><label for="d-tel">Telefono</label><input id="d-tel" type="tel"></div>
-          <div class="field full"><label for="d-msg">Messaggio</label><textarea id="d-msg"></textarea></div>
-          <div class="field full" data-hidden-field="pagina di provenienza|Contatti"></div>
-          <label class="consent full"><input type="checkbox" required> Acconsento a che i miei dati personali vengano utilizzati in accordo con la privacy e cookie policy. *</label>
-          <label class="consent full"><input type="checkbox"> Acconsento all'uso dei miei dati personali per finalità di marketing diretto correlate ai servizi offerti.</label>
-        </div>
-        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px">
-          <button class="btn btn-primary" type="submit">Invia richiesta</button>
-          <a class="btn btn-ghost" href="tel:800480110">800 480110</a>
-        </div>
-        <p class="small" data-form-msg style="margin:10px 0 0"></p>
-      </form>
-    </section>
-    <div class="devnote">
-      <div class="dn-h">DEV NOTE 113 — Form di contatto</div>
-      <dl>
-        <dt>Componente</dt><dd>Modello globale + <b>secondo consenso facoltativo</b> (marketing diretto),
-          già presente sul sito attuale. È l'unica pagina dove compaiono entrambi i consensi.</dd>
-        <dt>Attenzione</dt><dd>Il consenso marketing è <b>facoltativo</b> e separato: non può essere
-          precompilato né condizionare l'invio.</dd>
-        <dt>Implementazione</dt><dd>Elementor Pro Form, azione Email + eventuale integrazione CRM
-          (non prevista in questo perimetro).</dd>
-      </dl>
-      <div class="est">Stima 1,5 h</div>
-    </div>
-  </div>
 
 </div>
 
 <footer data-footer></footer>
-<script src="../assets/js/catalogo.js?v=144"></script>
+<script src="../assets/js/catalogo.js?v=147"></script>
 <script src="../assets/js/testi.js?v=128"></script>
 <script src="../assets/js/bclean.js?v=4"></script>
-<script src="../assets/js/testi-pagine.js?v=11"></script>
-<script src="../assets/js/wireframe.js?v=398"></script>
-<script src="../assets/js/revisione.js?v=8"></script>
+<script src="../assets/js/testi-pagine.js?v=13"></script>
+<script src="../assets/js/wireframe.js?v=444"></script>
+<script src="../assets/js/revisione.js?v=13"></script>
 </body>
 </html>

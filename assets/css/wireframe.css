@@ -9917,7 +9917,7 @@ body.pagina-interna .row-testata .tiles-icone.testata-icone{grid-template-column
 /* 2.3 · Home: aree di detergenti, attrezzature e consumabili */
 .home-aree{list-style:none;margin:clamp(22px,3vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-aree a{display:flex;flex-direction:column;gap:4px;height:100%;padding:16px 18px;border-radius:18px;background:var(--paper,#fff);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;transition:box-shadow .2s ease,transform .2s ease}
-.home-aree a:hover,.home-aree a:focus-visible{box-shadow:inset 0 0 0 2px var(--red);transform:translateY(-2px)}
+.home-aree a:hover,.home-aree a:focus-visible{box-shadow:inset 0 0 0 2px #0085cf;transform:translateY(-2px)}
 .home-aree b{font-size:17px;color:var(--ink) !important}
 .home-aree span{font-size:14px;line-height:1.35;color:#2c3a42 !important}
 @media (max-width:860px){.home-aree{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -9992,3 +9992,451 @@ body .row-sedi-mappa .sede.is-attiva{box-shadow:inset 0 0 0 2px #0085cf,0 18px 3
 @media (max-width:760px){body .row-sedi-mappa .sedi-mappa .sedi{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media (max-width:480px){body .row-sedi-mappa .sedi-mappa .sedi{grid-template-columns:minmax(0,1fr) !important}}
 @media (max-width:640px){.sedi-mappa .mappa-sedi{height:clamp(240px,72vw,320px)}}
+
+/* 10/12/2026 (Sara) · Home, « L'azienda » su sfondo rosso: il pulsante segue la regola del rosso (pieno bianco, testo rosso) */
+body[data-pagina="home"] .row-gruppo.t-outline .fusione-cta .btn-primary{
+  background:#fff !important;color:#e4002b !important;-webkit-text-fill-color:#e4002b !important;text-shadow:none !important;border:0 !important;
+  box-shadow:inset 0 1px 0 #fff,0 14px 26px -14px rgba(90,0,12,.6) !important}
+body[data-pagina="home"] .row-gruppo.t-outline .fusione-cta .btn-primary:hover{background:#ffeef1 !important}
+/* 10/12/2026 (Sara) · Home, « 5 sedi »: il triangolo di « Vedi la sede » ha il colore del testo */
+body[data-pagina="home"] .row-sedi .sede .btn-link::before{border-left-color:currentColor !important}
+
+/* 10/12/2026 (Sara) · Fusione: il « 1 » nel cerchio bianco resta rosso anche quando la sezione è su sfondo rosso
+   (la regola dei testi bianchi sul rosso lo rendeva invisibile). Vale per home e Chi siamo. */
+:is(#_k1,body):is(#_k2,body):is(#_k3,body):is(#_k4,body) .fusione .fc-core b{color:#e4002b !important;-webkit-text-fill-color:#e4002b !important;text-shadow:none !important}
+:is(#_k1,body):is(#_k2,body):is(#_k3,body):is(#_k4,body) .fusione .fc-core small{color:#001e2a !important;-webkit-text-fill-color:#001e2a !important;text-shadow:none !important}
+
+/* 10/12/2026 (Sara) · Home: Settori sulla stessa fascia bianca di Noleggio e usato, in un riquadro suo
+   (stesso fondo, filo e raggio delle schede Noleggio / Usato). Le due sezioni bianche si toccano: niente striscia rossa in mezzo. */
+body[data-pagina="home"] .row-formule.t-bianca:has(+ .row-settori.t-bianca){margin-bottom:0 !important}
+body[data-pagina="home"] .row-formule.t-bianca + .row-settori.t-bianca > .block{padding-top:clamp(8px,1vw,16px) !important}
+body[data-pagina="home"] .row-settori.t-bianca > .block > h2{margin:0 !important;padding:clamp(26px,2.4vw,36px) 24px 8px !important;
+  background:rgba(0,30,42,.045);border:1px solid rgba(0,30,42,.1);border-bottom:0;border-radius:40px 40px 0 0}
+body[data-pagina="home"] .row-settori.t-bianca > .block > .tiles{margin:0 !important;padding:18px 24px clamp(26px,2.4vw,36px) !important;
+  background:rgba(0,30,42,.045);border:1px solid rgba(0,30,42,.1);border-top:0;border-radius:0 0 40px 40px}
+@media (max-width:640px){
+  body[data-pagina="home"] .row-settori.t-bianca > .block > h2{border-radius:28px 28px 0 0}
+  body[data-pagina="home"] .row-settori.t-bianca > .block > .tiles{border-radius:0 0 28px 28px;padding-inline:12px !important}}
+/* riquadro Settori a tutta la larghezza del contenuto (come le schede sopra); fascia continua senza giuntura */
+:is(#_s1,body):is(#_s2,body)[data-pagina="home"] .row-formule.t-bianca + .row-settori.t-bianca > .block{
+  padding-top:clamp(4px,.6vw,10px) !important;flex-direction:column !important;align-items:stretch !important;
+  background:linear-gradient(rgb(245,248,250),#fff) !important}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] .row-settori.t-bianca > .block > :is(h2,.tiles){width:auto !important;max-width:none !important;align-self:stretch !important;text-align:center}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] .row-settori.t-bianca > .block > .tiles{justify-content:center !important}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] .row-settori.t-bianca > .block{gap:0 !important;row-gap:0 !important}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] .row-settori.t-bianca > .block > .tiles{margin-top:0 !important}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] .row-settori.t-bianca > .block > h2{margin-bottom:0 !important}
+/* 10/12/2026 (Sara) · Noleggio e usato + Settori: stesso identico sfondo; riquadro Settori tutto nel grigio delle schede, titolo centrato */
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] :is(.row-formule.t-bianca:has(+ .row-settori.t-bianca),.row-formule.t-bianca + .row-settori.t-bianca) > .block{background:rgb(247,249,251) !important}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] .row-settori.t-bianca > .block > h2{background:rgba(0,30,42,.045) !important;text-align:center !important}
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] :is(.row-formule.t-bianca:has(+ .row-settori.t-bianca),.row-formule.t-bianca + .row-settori.t-bianca) > .block::before{content:none !important}
+/* niente filo bianco interno tra Noleggio e Settori (creava la striscia di stacco) */
+:is(#_s1,body):is(#_s2,body):is(#_s4,body):is(#_s5,body):is(#_s6,body)[data-pagina="home"] :is(.row-formule.t-bianca:has(+ .row-settori.t-bianca),.row-formule.t-bianca + .row-settori.t-bianca) > .block{box-shadow:none !important;border:0 !important}
+/* 10/12/2026 (Sara): numeri delle domande frequenti scritti dallo script (il contatore CSS dentro <details> ripartiva da 1 in ogni domanda) */
+.faq summary[data-n]::before{content:attr(data-n) !important}
+/* 10/12/2026 (Sara): etichette degli approfondimenti (fuori tema / indirizzo da trovare) sempre visibili */
+:is(#_a1,body):is(#_a2,body):is(#_a3,body) [data-articoli] .card :is(.art-fuori-tema,.art-da-trovare){display:inline-block !important;align-self:flex-start;margin:6px 0 2px;padding:3px 8px;border-radius:6px;background:#fff3b0;color:#5a4500 !important;-webkit-text-fill-color:#5a4500 !important;font-size:11.5px;font-weight:700;line-height:1.3}
+/* 10/12/2026 (Sara): Chi siamo, segnaposto nello sfondo dell'hero */
+.testata-segnaposto{background:repeating-linear-gradient(135deg,#dfe5ea 0 18px,#e9eef2 18px 36px) !important;display:flex;align-items:flex-end;justify-content:flex-end}
+.testata-segnaposto span{margin:0 24px 20px 0;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.85);color:#33454f;font:600 13px/1.3 var(--font-body,sans-serif)}
+
+/* ======================================================================
+   10/12/2026 · Servizi e Chi siamo ridisegnati (Sara, punti 11–12 · PROPOSTA)
+   Stessi testi del copywriter, nuovo impaginato: foto, tappe, icone, card macchine.
+   Icone: azzurro su fondo chiaro, bianco sul rosso (regola colore del sito).
+   ====================================================================== */
+.rd-ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:none;background:rgba(0,133,207,.1);color:#0085cf}
+.rd-ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:is(.t-outline,.t-vetro) .rd-ico{background:rgba(255,255,255,.16);color:#fff}
+:is(#_rd,body) .rd-row .rd-testo > p{max-width:64ch}
+:is(#_rd,body) .rd-row .rd-colonne{max-width:78ch}
+:is(#_rd1,body):is(#_rd2,body) .rd-split > .block{display:grid !important;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,64px);align-items:center}
+:is(#_rd1,body):is(#_rd2,body) .rd-split.rd-split-inv > .block{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.rd-split-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,3.5vw,56px);align-items:center;margin-top:clamp(30px,3.4vw,48px)}
+.rd-foto{position:relative;margin:0;border-radius:40px;overflow:hidden;aspect-ratio:4/3;background:#e9eef2}
+.rd-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.rd-foto-alta{aspect-ratio:4/5;max-height:620px;width:100%}
+.rd-badge{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 16px;border-radius:24px;background:#fff;color:#001e2a;box-shadow:0 18px 40px -18px rgba(0,30,42,.45)}
+:is(#_rd,body) .rd-badge b{font-family:var(--font-display);font-weight:800;font-size:46px;line-height:1;color:#e4002b;-webkit-text-fill-color:#e4002b}
+.rd-badge span{font-size:14px;line-height:1.25;color:#001e2a}
+.rd-etichetta{margin:26px 0 10px !important;font-size:12px !important;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+/* punti con icona */
+.rd-punti{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px 22px}
+.rd-punti li{display:flex;align-items:center;gap:14px;font-weight:600;line-height:1.3;margin:0}
+.rd-punti li::before{content:none !important}
+.rd-punti-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rd-punti-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.rd-punti-4 li{align-items:flex-start;flex-direction:column;gap:14px;padding:22px 22px 24px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,30,42,.08)}
+/* tappe numerate (flusso, manutenzione, analisi) */
+.rd-tappe{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(16px,2vw,28px);position:relative}
+.rd-tappe::before{content:"";position:absolute;left:23px;right:23px;top:23px;height:2px;background:repeating-linear-gradient(90deg,#0085cf 0 6px,transparent 6px 12px);opacity:.35}
+.rd-tappe li{position:relative;display:flex;flex-direction:column;gap:10px;margin:0;padding:0}
+.rd-tappe li::before{content:none !important}
+.rd-tappe .rd-ico{position:relative;z-index:1;width:46px;height:46px;border-radius:50%;background:#0085cf;color:#fff;box-shadow:0 10px 22px -12px rgba(0,133,207,.7)}
+.rd-tappa-n{position:absolute;left:32px;top:-7px;z-index:2;padding:2px 7px;border-radius:999px;background:#001e2a;color:#fff;font-family:var(--font-display);font-weight:800;font-size:11px;letter-spacing:.04em;line-height:1.4}
+:is(#_rd,body) .rd-tappe h3{font-size:clamp(17px,1.35vw,20px);line-height:1.2;margin:8px 0 0;max-width:22ch}
+:is(#_rd,body) .rd-tappe p{margin:0;font-size:14.5px;line-height:1.55}
+:is(.t-outline,.t-vetro) .rd-tappe::before{background:repeating-linear-gradient(90deg,#fff 0 6px,transparent 6px 12px)}
+:is(.t-outline,.t-vetro) .rd-tappe .rd-ico{background:#fff;color:#e4002b}
+.rd-nota{display:flex;align-items:center;gap:16px;margin:clamp(28px,3vw,40px) 0 0 !important;padding:16px 22px 16px 16px;border-radius:24px;background:rgba(0,133,207,.08);font-weight:600;max-width:none !important}
+:is(.t-outline,.t-vetro) .rd-nota{background:rgba(255,255,255,.14)}
+/* percorso a pillole e pillole semplici */
+.rd-percorso{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
+.rd-percorso li{display:inline-flex;align-items:center;gap:9px;margin:0;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,30,42,.1);font-weight:600;font-size:14.5px}
+.rd-percorso li::before{content:none !important}
+.rd-percorso li:not(:last-child)::after{content:"→";margin:0 -2px 0 8px;color:#0085cf;font-weight:700}
+.rd-percorso .rd-ico{width:30px;height:30px;border-radius:50%}
+.rd-percorso .rd-ico svg{width:17px;height:17px}
+.rd-pillole{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rd-pillole li{display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 16px;border-radius:999px;background:rgba(0,133,207,.08);font-weight:600;font-size:14.5px}
+.rd-pillole li::before{content:none !important}
+.rd-pillole .rd-ico{width:28px;height:28px;border-radius:50%;background:#fff;margin-left:-8px}
+.rd-pillole .rd-ico svg{width:16px;height:16px}
+:is(.t-outline,.t-vetro) .rd-pillole li{background:rgba(255,255,255,.16)}
+/* piano di lavoro (consulenza) */
+.rd-piano{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:clamp(30px,3.4vw,46px);padding:clamp(22px,2.6vw,34px);border-radius:32px;background:rgba(0,133,207,.07)}
+.rd-piano .rd-punti{margin:0}
+.rd-piano .rd-testo p{margin:0}
+:is(.t-outline,.t-vetro) .rd-piano{background:rgba(255,255,255,.12)}
+/* card delle macchine */
+.rd-griglia-mac{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:14px !important;margin-top:28px}
+:is(#_rd1,body):is(#_rd2,body) .rd-griglia-mac .card{border-radius:28px}
+:is(#_rd1,body):is(#_rd2,body) .rd-griglia-mac .card-media{aspect-ratio:4/3}
+:is(#_rd1,body):is(#_rd2,body) .rd-griglia-mac .card-body{padding:14px 16px 16px;gap:4px}
+:is(#_rd1,body):is(#_rd2,body) .rd-griglia-mac .card-name{font-size:16.5px}
+.rd-griglia-fam{margin-top:28px}
+.rd-tag{align-self:flex-start;display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(0,133,207,.1);color:#0085cf;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+/* formule di pagamento */
+.rd-tris{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rd-tris li{display:flex;align-items:center;gap:16px;margin:0;padding:20px 22px;border-radius:28px;background:#0085cf;color:#fff}
+.rd-tris li::before{content:none !important}
+.rd-tris li b{font-size:clamp(17px,1.4vw,20px);line-height:1.2;color:#fff}
+.rd-tris .rd-ico{background:rgba(255,255,255,.18);color:#fff}
+:is(.t-outline,.t-vetro) .rd-tris li{background:#fff;color:#001e2a}
+:is(.t-outline,.t-vetro) .rd-tris li b{color:#001e2a}
+:is(.t-outline,.t-vetro) .rd-tris .rd-ico{background:rgba(228,0,43,.1);color:#e4002b}
+.rd-carte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.rd-carta{display:flex;flex-direction:column;gap:12px;padding:24px 26px 26px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,30,42,.08);color:#001e2a}
+:is(#_rd,body) .rd-carta h3{margin:4px 0 0;font-size:clamp(18px,1.4vw,21px);color:#001e2a}
+:is(#_rd,body) .rd-carta p{margin:0;color:#2c3a42}
+.rd-carta .rd-link{margin-top:auto;font-weight:700;color:#0085cf}
+.rd-carta .rd-link::after{content:" →"}
+/* Chi siamo: tre storie */
+.rd-giallo{display:inline-block;margin:6px 0 0 !important;padding:4px 10px;font-size:13px !important}
+.rd-storia{list-style:none;margin:clamp(26px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.rd-storia::before{content:"";position:absolute;left:0;right:0;top:30px;height:2px;background:linear-gradient(90deg,#0085cf,#0085cf 75%,#e4002b);opacity:.35}
+.rd-storia li{position:relative;display:flex;flex-direction:column;gap:16px;margin:0;padding:0}
+.rd-storia li::before{content:none !important}
+:is(#_rd,body) .rd-anno{position:relative;z-index:1;align-self:flex-start;padding:10px 18px;border-radius:999px;background:#0085cf;color:#fff;font-family:var(--font-display);font-weight:800;font-size:clamp(20px,1.8vw,26px);line-height:1}
+.rd-storia-fine .rd-anno{background:#e4002b !important}
+.rd-storia-c{flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,30,42,.08);color:#001e2a}
+.rd-storia-fine .rd-storia-c{background:#001e2a;color:#fff}
+:is(#_rd,body) .rd-storia-c h3{margin:0;font-size:clamp(19px,1.5vw,22px);color:inherit}
+:is(#_rd,body) .rd-storia-c p{margin:0;font-size:14.5px;line-height:1.55;color:inherit}
+:is(#_rd,body) .rd-storia-c .rd-sedi{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px}
+.rd-sedi .rd-ico{width:28px;height:28px;border-radius:50%}
+.rd-sedi .rd-ico svg{width:16px;height:16px}
+.rd-storia-fine .rd-ico{background:rgba(255,255,255,.14);color:#fff}
+.rd-cosa .chi-numeri{grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(30px,3.4vw,46px) 0 0}
+/* tablet e mobile: le colonne si riducono, le card delle macchine scorrono in orizzontale */
+@media (max-width:1100px){
+  .rd-griglia-mac{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(180px,28%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+  .rd-griglia-mac .card{scroll-snap-align:start}
+  .rd-punti-4{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rd-storia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rd-storia::before{content:none}
+  .rd-cosa .chi-numeri{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  :is(#_rd1,body):is(#_rd2,body) .rd-split > .block, :is(#_rd1,body):is(#_rd2,body) .rd-split.rd-split-inv > .block{grid-template-columns:1fr}
+  .rd-split-inv .rd-foto{order:2}
+  .rd-split-in, .rd-piano{grid-template-columns:1fr}
+  .rd-tappe{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}
+  .rd-tappe::before{content:none}
+  .rd-foto-alta{aspect-ratio:4/3}
+}
+@media (max-width:760px){
+  .rd-punti-4, .rd-carte, .rd-tris{grid-template-columns:1fr 1fr}
+  .rd-cosa .chi-numeri{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rd-griglia-mac{grid-auto-columns:minmax(160px,44%)}
+}
+@media (max-width:560px){
+  .rd-tappe, .rd-storia, .rd-carte, .rd-tris, .rd-punti-2{grid-template-columns:1fr}
+  .rd-punti-4{grid-template-columns:1fr 1fr;gap:10px}
+  .rd-punti-4 li{padding:16px}
+  .rd-tappe li{display:grid;grid-template-columns:46px 1fr;column-gap:14px;row-gap:4px}
+  .rd-tappe li .rd-ico{grid-row:span 2}
+  :is(#_rd,body) .rd-tappe h3{margin:0;align-self:center}
+  .rd-tappe li p{grid-column:2}
+  .rd-tappa-n{display:none}
+  .rd-badge b{font-size:36px}
+  .rd-foto{border-radius:28px}
+}
+/* colori delle icone e delle schede bianche anche sulle sezioni rosse (lì una regola generale forza il bianco) */
+.rd-ico{--rd-c:#0085cf}
+:is(.t-outline,.t-vetro) .rd-ico, .rd-tappe .rd-ico{--rd-c:#fff}
+:is(.t-outline,.t-vetro) .rd-tappe .rd-ico, :is(.t-outline,.t-vetro) .rd-tris .rd-ico{--rd-c:#e4002b}
+.rd-tris .rd-ico{--rd-c:#fff}
+.rd-storia-fine .rd-ico{--rd-c:#fff}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-ico svg, :is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-ico svg *{stroke:var(--rd-c) !important;fill:none !important;color:var(--rd-c) !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) :is(.rd-carta,.rd-storia-c:not(.rd-storia-fine .rd-storia-c),.rd-badge,.rd-punti-4 li,.rd-percorso li) :is(h3,p,span,b,li){color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-punti-4 li{color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-badge b{color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-carta .rd-link{color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) :is(.t-outline,.t-vetro) .rd-tris li :is(b,span){color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-tag{color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+/* card delle macchine con icona illustrata (Pronto intervento, Consulenza tecnica) */
+:is(#_rm,body) .rd-griglia-mac{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:14px !important;margin-top:28px;overflow:visible}
+:is(#_rm,body) .rd-griglia-fam{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+.rd-mac{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border-radius:28px;background:#fff;color:#001e2a;text-decoration:none;box-shadow:0 14px 34px -24px rgba(0,30,42,.5);transition:transform .25s ease,box-shadow .25s ease}
+.rd-mac:hover{transform:translateY(-3px);box-shadow:0 20px 40px -22px rgba(0,30,42,.55)}
+.rd-mac:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rd-mac-ico{display:grid;place-items:center;height:110px;margin:0 -4px 6px;border-radius:20px;background:linear-gradient(180deg,rgba(228,0,43,.06),rgba(228,0,43,.02))}
+.rd-mac-ico img{width:88px;height:88px;object-fit:contain;mix-blend-mode:multiply}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-mac :is(b,span){color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+.rd-mac-nome{font-size:17px;line-height:1.2}
+.rd-mac-desc{font-size:14px;line-height:1.5;color:#2c3a42}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-mac .rd-mac-link{margin-top:auto;padding-top:6px;font-weight:700;font-size:14px;color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+.rd-mac-link::after{content:" →"}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-mac .rd-tag{align-self:flex-start;background:rgba(228,0,43,.08);color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+.rd-griglia-fam .rd-mac{padding:20px 22px 22px}
+.rd-griglia-fam .rd-mac-ico{height:130px}
+.rd-griglia-fam .rd-mac-ico img{width:104px;height:104px}
+@media (max-width:1100px){
+  :is(#_rm,body) .rd-griglia-mac{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:minmax(180px,30%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  :is(#_rm,body) .rd-griglia-fam{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-flow:row;overflow:visible}
+  .rd-mac{scroll-snap-align:start}
+}
+@media (max-width:760px){
+  :is(#_rm,body) .rd-griglia-mac{grid-auto-columns:minmax(150px,42%)}
+  :is(#_rm,body) .rd-griglia-fam{grid-template-columns:1fr !important}
+  .rd-griglia-fam .rd-mac{display:grid;grid-template-columns:84px 1fr;column-gap:16px;align-items:start}
+  .rd-griglia-fam .rd-mac-ico{grid-row:span 3;height:84px;margin:0}
+  .rd-griglia-fam .rd-mac-ico img{width:68px;height:68px}
+}
+.rd-percorso{gap:10px 22px}
+.rd-percorso li{position:relative}
+.rd-percorso li:not(:last-child)::after{position:absolute;right:-17px;top:50%;transform:translateY(-50%);margin:0}
+.rd-foto-alta{aspect-ratio:1/1;max-height:540px}
+:is(.t-outline,.t-vetro) .rd-pillole .rd-ico{--rd-c:#e4002b}
+.rd-mac-ico img[src$=".svg"]{width:60px;height:60px}
+.rd-griglia-fam .rd-mac-ico img[src$=".svg"]{width:72px;height:72px}
+.t-bianca .rd-mac-ico{background:linear-gradient(180deg,rgba(0,133,207,.07),rgba(0,133,207,.02))}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .t-bianca .rd-mac .rd-mac-link{color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .t-bianca .rd-mac .rd-tag{background:rgba(0,133,207,.1);color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+.t-bianca .rd-mac{box-shadow:inset 0 0 0 1px rgba(0,30,42,.08),0 14px 34px -26px rgba(0,30,42,.45)}
+.t-bianca .rd-mac:focus-visible{outline-color:#0085cf}
+.rd-mac-ico{height:118px}
+.rd-mac-ico img{width:112px;height:112px}
+.rd-griglia-fam .rd-mac-ico{height:140px}
+.rd-griglia-fam .rd-mac-ico img{width:136px;height:136px}
+:is(#_rd,body) .rd-formule .rd-colonne, :is(#_rd,body) .rd-manutenzione .rd-colonne{display:grid;grid-template-columns:1fr 1fr;gap:4px clamp(20px,3vw,48px);max-width:none}
+:is(#_rd,body) :is(.rd-formule,.rd-manutenzione) .rd-colonne > p{margin:0}
+@media (max-width:760px){:is(#_rd,body) .rd-formule .rd-colonne, :is(#_rd,body) .rd-manutenzione .rd-colonne{grid-template-columns:1fr;gap:12px}}
+/* icone dentro le schede bianche, anche quando la sezione è rossa */
+:is(#_ri,body) :is(.t-outline,.t-vetro) :is(.rd-storia-c,.rd-carta,.rd-percorso li,.rd-punti-4 li) .rd-ico{--rd-c:#0085cf;background:rgba(0,133,207,.1)}
+:is(#_ri1,body):is(#_ri2,body) :is(.t-outline,.t-vetro) .rd-storia-fine .rd-storia-c .rd-ico{--rd-c:#fff;background:rgba(255,255,255,.14)}
+
+/* ======================================================================
+   10/12/2026 · Contatti ridisegnata (Sara, punto 13 · PROPOSTA 13.4)
+   Apertura: titolo, testo e i tre canali (numero verde in evidenza) accanto a una foto.
+   Poi il modulo con « Cerchi altro? » (pronto intervento, candidature); poi sedi e mappa.
+   ====================================================================== */
+:is(#_ct1,body):is(#_ct2,body) .row-testata:has(.ct-canali) > .block{display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) !important;grid-template-rows:auto auto 1fr;column-gap:clamp(32px,5vw,80px);align-items:start}
+:is(#_ct1,body):is(#_ct2,body) .row-testata:has(.ct-canali) > .block > :not(.ct-foto){grid-column:1 !important}
+:is(#_ct1,body):is(#_ct2,body) .row-testata:has(.ct-canali) > .block > .ct-foto{grid-column:2 !important;grid-row:1 / span 3 !important;align-self:stretch}
+.ct-foto{position:relative;margin:0;border-radius:40px;overflow:hidden;min-height:420px;background:#e9eef2}
+.ct-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.ct-foto figcaption{position:absolute;right:14px;bottom:14px;padding:4px 10px;border-radius:999px;background:rgba(0,30,42,.7);color:#fff;font-size:11.5px}
+.ct-canali{list-style:none;margin:clamp(22px,2.6vw,34px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ct-canali li{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;margin:0;padding:16px 18px;border-radius:24px;background:#fff;box-shadow:0 18px 40px -28px rgba(0,30,42,.6)}
+.ct-canali li::before{content:none !important}
+.ct-canali li.ct-verde{grid-column:1 / -1;padding:20px 22px}
+.ct-canali .ct-ico{grid-row:span 3}
+.ct-ico{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(0,133,207,.1)}
+.ct-ico svg{width:24px;height:24px;fill:none;stroke:#0085cf !important;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ct-verde .ct-ico{width:58px;height:58px;border-radius:18px;background:#0085cf}
+.ct-verde .ct-ico svg{width:28px;height:28px;stroke:#fff !important}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) :is(.ct-canali,.ct-altro) .cd-tipo{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5b6770 !important;-webkit-text-fill-color:#5b6770 !important}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) .ct-canali .cd-valore{font-family:var(--font-display);font-weight:800;font-size:clamp(17px,1.5vw,21px);line-height:1.2;color:#0085cf !important;-webkit-text-fill-color:#0085cf !important;text-decoration:none;justify-self:start}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) .ct-canali .ct-verde .cd-valore{font-size:clamp(28px,2.8vw,40px);color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) :is(.ct-canali,.ct-altro) .cd-nota{font-size:13.5px;line-height:1.45;color:#2c3a42 !important;-webkit-text-fill-color:#2c3a42 !important}
+/* modulo e « Cerchi altro? » */
+.ct-scrivi{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.ct-scrivi > .form{margin:0 !important;max-width:none !important;width:auto !important}
+.ct-altro{display:flex;flex-direction:column;gap:12px}
+:is(#_ct1,body):is(#_ct2,body) .ct-altro h2{margin:0 0 4px;font-size:clamp(22px,2vw,28px)}
+.ct-link{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:18px 20px;border-radius:24px;background:#fff;text-decoration:none;box-shadow:0 18px 40px -28px rgba(0,30,42,.6);transition:transform .25s ease}
+.ct-link:hover{transform:translateY(-2px)}
+.ct-link-t{display:flex;flex-direction:column;gap:3px}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) .ct-link b{font-size:18px;color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) .ct-link b::after{content:" →";color:#0085cf}
+@media (max-width:1100px){
+  .ct-scrivi{grid-template-columns:1fr}
+  .ct-altro{display:grid;grid-template-columns:1fr 1fr}
+  .ct-altro h2{grid-column:1 / -1}
+}
+@media (max-width:860px){
+  :is(#_ct1,body):is(#_ct2,body) .row-testata:has(.ct-canali) > .block{grid-template-columns:1fr !important;grid-template-rows:none}
+  :is(#_ct1,body):is(#_ct2,body) .row-testata:has(.ct-canali) > .block > .ct-foto{grid-column:1 !important;grid-row:auto !important;min-height:0;aspect-ratio:16/9;margin-top:22px;order:9}
+}
+@media (max-width:560px){
+  .ct-canali{grid-template-columns:1fr}
+  .ct-altro{grid-template-columns:1fr}
+  .ct-foto{border-radius:28px}
+}
+:is(#_ct1,body):is(#_ct2,body):is(#_ct3,body) .ct-scrivi .form h3{font-size:clamp(24px,2.1vw,31px) !important;overflow-wrap:normal !important;word-break:normal !important;hyphens:none !important}
+.ct-scrivi{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media (max-width:1100px){.ct-scrivi{grid-template-columns:1fr}}
+:is(#_rb1,body):is(#_rb2,body):is(#_rb3,body):is(#_rb4,body) .rd-badge b{color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+@media (max-width:560px){
+  .rd-split .rd-punti-2, .rd-piano .rd-punti-2{grid-template-columns:1fr 1fr;gap:16px 12px}
+  .rd-punti-2 li{flex-direction:column;align-items:flex-start;gap:8px;font-size:14.5px}
+  .rd-badge{left:12px;bottom:12px;padding:8px 14px 8px 12px}
+  .rd-badge span{font-size:12.5px}
+}
+
+/* 10/12/2026 · correzioni di Sara al redesign */
+/* « Che cosa cambia »: icone piene, la linea non si vede più attraverso (vale anche in home: stesso componente) */
+:is(#_v,body):is(#_q,body):is(#_g,body):is(#_o,body) .row:not(.t-bianca) .fusione-vantaggi .fv-ico{background:linear-gradient(160deg,#fff,#f1f4f6) !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Consulenza: il percorso come elenco numerato pulito */
+.rd-percorso2{list-style:none;margin:0;padding:0;max-width:420px;counter-reset:none}
+.rd-percorso2 li{display:flex;align-items:baseline;gap:16px;margin:0;padding:12px 0;border-top:1px solid rgba(0,30,42,.12);font-weight:600;font-size:17px}
+.rd-percorso2 li:last-child{border-bottom:1px solid rgba(0,30,42,.12)}
+.rd-percorso2 li::before{content:none !important}
+:is(#_rd,body) .rd-percorso2 .rd-p-n{font-family:var(--font-display);font-weight:800;font-size:14px;color:#0085cf;min-width:22px}
+/* striscia delle macchine: l'elenco del copywriter sotto le icone */
+.rd-macchine .chips{margin-top:24px}
+.rd-elenco{list-style:none;margin:clamp(26px,3vw,38px) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(20px,3vw,44px)}
+.rd-elenco li{margin:0;padding:12px 0 0;border-top:1px solid currentColor;border-top-color:rgba(255,255,255,.35);font-size:14.5px;line-height:1.55}
+.t-bianca .rd-elenco li{border-top-color:rgba(0,30,42,.12)}
+.rd-elenco li::before{content:none !important}
+@media (max-width:760px){.rd-elenco{grid-template-columns:1fr}}
+/* tre storie: anni in pillola bianca sul rosso (2027 in rosso), « Leggi tutto » */
+:is(#_ry1,body):is(#_ry2,body) :is(.t-outline,.t-vetro) .rd-anno{background:#fff !important;color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_ry1,body):is(#_ry2,body) :is(.t-outline,.t-vetro) .rd-storia-fine .rd-anno{background:#001e2a !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+:is(.t-outline,.t-vetro) .rd-storia::before{background:rgba(255,255,255,.55);opacity:1}
+.rd-altro{margin-top:auto}
+.rd-altro summary{cursor:pointer;font-weight:700;font-size:14px;color:#0085cf;list-style:none}
+.rd-altro summary::-webkit-details-marker{display:none}
+.rd-altro summary::after{content:" +"}
+.rd-altro[open] summary::after{content:" −"}
+.rd-altro p{margin-top:8px !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-storia-c .rd-altro summary{color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-storia-fine .rd-altro summary{color:#fff !important;-webkit-text-fill-color:#fff !important}
+:is(#_rc1,body):is(#_rc2,body):is(#_rc3,body) .rd-storia-fine .rd-storia-c :is(h3,p,span,b){color:#fff !important;-webkit-text-fill-color:#fff !important}
+/* punti di forza: elenco a tre colonne, filetti sottili, icone rosse (richiesta di Sara) */
+.rd-forza-lista{list-style:none;margin:clamp(28px,3vw,42px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,48px)}
+.rd-forza-lista li{display:flex;align-items:center;gap:16px;margin:0;padding:16px 0;border-top:1px solid rgba(0,30,42,.12);font-weight:600;font-size:16px;line-height:1.35}
+.rd-forza-lista li::before{content:none !important}
+.rd-forza-lista .rd-ico{--rd-c:#e4002b;width:40px;height:40px;border-radius:12px;background:rgba(228,0,43,.08)}
+:is(.t-outline,.t-vetro) .rd-forza-lista li{border-top-color:rgba(255,255,255,.3)}
+:is(#_ri,body) :is(.t-outline,.t-vetro) .rd-forza-lista .rd-ico{--rd-c:#e4002b;background:#fff}
+@media (max-width:1100px){.rd-forza-lista{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.rd-forza-lista{grid-template-columns:1fr}}
+.rd-elenco{text-align:left;max-width:980px;margin-left:auto;margin-right:auto}
+/* mappa delle sedi: il nome della città si vede sempre nell'ovale (prima il testo bianco su bianco lo svuotava) */
+:is(#_mn1,body):is(#_mn2,body):is(#_mn3,body):is(#_mn4,body):is(#_mn5,body):is(#_mn6,body):is(#_mn7,body):is(#_mn8,body):is(#_mn9,body):is(#_mn10,body):is(#_mn11,body):is(#_mn12,body):is(#_mn13,body):is(#_mn14,body) .mappa-pin .mappa-nome{-webkit-text-fill-color:#001e2a !important;color:#001e2a !important}
+:is(#_mn1,body):is(#_mn2,body):is(#_mn3,body):is(#_mn4,body):is(#_mn5,body):is(#_mn6,body):is(#_mn7,body):is(#_mn8,body):is(#_mn9,body):is(#_mn10,body):is(#_mn11,body):is(#_mn12,body):is(#_mn13,body):is(#_mn14,body) .mappa-pin:is(:hover,:focus-visible,.is-attiva) .mappa-nome{-webkit-text-fill-color:#fff !important;color:#fff !important}
+/* card delle sedi (tutte le pagine): « Vedi la sede » e la freccia sempre rossi, anche sulle sezioni rosse */
+:is(#_sd1,body):is(#_sd2,body):is(#_sd3,body):is(#_sd4,body):is(#_sd5,body):is(#_sd6,body):is(#_sd7,body):is(#_sd8,body):is(#_sd9,body):is(#_sd10,body):is(#_sd11,body):is(#_sd12,body):is(#_sd13,body):is(#_sd14,body) .sede a.btn-link{color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+:is(#_sd1,body):is(#_sd2,body):is(#_sd3,body):is(#_sd4,body):is(#_sd5,body):is(#_sd6,body):is(#_sd7,body):is(#_sd8,body):is(#_sd9,body):is(#_sd10,body):is(#_sd11,body):is(#_sd12,body):is(#_sd13,body):is(#_sd14,body) .sede a.btn-link::before{border-left-color:#e4002b !important}
+/* strisce delle macchine nei servizi: icone distribuite su tutta la larghezza del testo, una sola fila su desktop */
+@media (min-width:1100px){:is(#_tw1,body):is(#_tw2,body):is(#_tw3,body):is(#_tw4,body):is(#_tw5,body):is(#_tw6,body):is(#_tw7,body):is(#_tw8,body):is(#_tw9,body):is(#_tw10,body):is(#_tw11,body):is(#_tw12,body):is(#_tw13,body):is(#_tw14,body) .rd-row.rd-macchine .tiles-icone{max-width:none !important;width:100%;flex-wrap:nowrap !important;justify-content:space-between !important;gap:12px !important}
+:is(#_tw1,body):is(#_tw2,body):is(#_tw3,body):is(#_tw4,body):is(#_tw5,body):is(#_tw6,body):is(#_tw7,body):is(#_tw8,body):is(#_tw9,body):is(#_tw10,body):is(#_tw11,body):is(#_tw12,body):is(#_tw13,body):is(#_tw14,body) .rd-row.rd-macchine .tiles-icone > *{flex:0 1 110px;min-width:0}}
+/* card delle sedi su sezione bianca: « Vedi la sede » e freccia azzurri (su bianco l'azzurro sostituisce il rosso); sulle sezioni rosse restano rossi */
+:is(#_sz1,body):is(#_sz2,body):is(#_sz3,body):is(#_sz4,body):is(#_sz5,body):is(#_sz6,body):is(#_sz7,body):is(#_sz8,body):is(#_sz9,body):is(#_sz10,body):is(#_sz11,body):is(#_sz12,body):is(#_sz13,body):is(#_sz14,body):is(#_sz15,body) .row.t-bianca .sede a.btn-link{color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+:is(#_sz1,body):is(#_sz2,body):is(#_sz3,body):is(#_sz4,body):is(#_sz5,body):is(#_sz6,body):is(#_sz7,body):is(#_sz8,body):is(#_sz9,body):is(#_sz10,body):is(#_sz11,body):is(#_sz12,body):is(#_sz13,body):is(#_sz14,body):is(#_sz15,body) .row.t-bianca .sede a.btn-link::before{border-left-color:#0085cf !important}
+
+/* 10/12/2026 · Contatti (Sara): foto al vivo nello sfondo della testata; via « Cerchi altro? » */
+body.pagina-interna .row-testata.testata-video > .testata-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+.testata-foto-nota{position:absolute;right:20px;bottom:18px;padding:5px 12px;border-radius:999px;background:rgba(0,30,42,.72);color:#fff;font:600 12px/1.3 var(--font-body,sans-serif)}
+:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) > .block{display:block !important}
+:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) > .block > h1{max-width:none}
+:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);max-width:1100px;margin-top:clamp(28px,3.4vw,48px)}
+:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali li.ct-verde{grid-column:auto}
+:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali li{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ct-scrivi{display:block !important}
+.ct-scrivi > .form{max-width:none !important;margin:0 !important}
+@media (max-width:1100px){:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali{grid-template-columns:1fr 1fr}:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali li.ct-verde{grid-column:1 / -1}}
+@media (max-width:560px){:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali{grid-template-columns:1fr}}
+/* Contatti (Sara): testo d'apertura più largo, meno a capo; niente striscia rossa tra testata e modulo */
+:is(#_cl1,body):is(#_cl2,body):is(#_cl3,body):is(#_cl4,body):is(#_cl5,body):is(#_cl6,body):is(#_cl7,body):is(#_cl8,body):is(#_cl9,body):is(#_cl10,body):is(#_cl11,body):is(#_cl12,body):is(#_cl13,body):is(#_cl14,body) .row-testata:has(.ct-canali) > .block > :is(p,.lede){width:auto !important;max-width:min(100%,66ch) !important;text-wrap:pretty}
+:is(#_cl1,body):is(#_cl2,body):is(#_cl3,body):is(#_cl4,body):is(#_cl5,body):is(#_cl6,body):is(#_cl7,body):is(#_cl8,body):is(#_cl9,body):is(#_cl10,body):is(#_cl11,body):is(#_cl12,body):is(#_cl13,body):is(#_cl14,body) .row-testata.testata-video:has(.ct-canali) + .row{margin-top:0 !important}
+/* 10/12/2026 (Sara): icone macchine dal disegno pieno e grande, ridotte con una misura fissa (non dipende più dallo script).
+   Misure: media del simbolo 0,68–0,72 del riquadro (lavabicchieri, lavapiatti, addolcitori) e 0,52–0,55 (lavatrici, lavanderia, essiccatoi);
+   le altre icone stanno intorno a 0,40 */
+:is(#_ig1,body):is(#_ig2,body):is(#_ig3,body):is(#_ig4,body):is(#_ig5,body):is(#_ig6,body):is(#_ig7,body):is(#_ig8,body):is(#_ig9,body):is(#_ig10,body):is(#_ig11,body):is(#_ig12,body) .tiles-icone img:is([src*="icone-macchine/"][src*="lavabicchieri."],[src*="icone-macchine/"][src*="lavapiatti."],[src*="icone-macchine/"][src*="addolcitori-osmosi."]){box-sizing:border-box !important;object-fit:contain !important;padding:20% !important;background:#fff !important}
+:is(#_ig1,body):is(#_ig2,body):is(#_ig3,body):is(#_ig4,body):is(#_ig5,body):is(#_ig6,body):is(#_ig7,body):is(#_ig8,body):is(#_ig9,body):is(#_ig10,body):is(#_ig11,body):is(#_ig12,body) .tiles-icone img:is([src*="icone-macchine/"][src*="lavatrici."],[src*="icone-macchine/"][src*="lavanderia."],[src*="icone-macchine/"][src*="essicatoi."]){box-sizing:border-box !important;object-fit:contain !important;padding:12% !important;background:#fff !important}
+
+/* 10/12/2026 (Sara): Consulenza tecnica, « Analisi e scelta » ridisegnata.
+   Testa a sinistra (ferma mentre si scorre), passaggi numerati a destra, piano di lavoro in card bianca con icone rosse */
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi > .block{display:grid !important;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);column-gap:clamp(32px,6vw,96px);row-gap:clamp(36px,4vw,56px);align-items:start}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi .rd-an-testa{position:sticky;top:120px}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi .rd-an-testa h2{margin:0 0 16px}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi .rd-an-testa p{font-size:clamp(17px,1.3vw,20px);line-height:1.5;max-width:30ch;margin:0}
+.rd-an-lista{list-style:none;margin:0;padding:0;counter-reset:none}
+.rd-an-lista li{display:grid;grid-template-columns:clamp(64px,6vw,92px) minmax(0,1fr);column-gap:clamp(16px,2vw,28px);align-items:baseline;margin:0;padding:clamp(20px,2.2vw,28px) 0;border-top:1px solid rgba(255,255,255,.35)}
+.rd-an-lista li:last-child{border-bottom:1px solid rgba(255,255,255,.35)}
+.rd-an-lista li::before{content:none !important}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-lista .rd-an-n{font-family:var(--font-display);font-weight:800;font-size:clamp(40px,4vw,60px);line-height:.9;color:transparent !important;-webkit-text-fill-color:transparent !important;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-lista h3{margin:0 0 8px;font-size:clamp(20px,1.7vw,25px) !important;line-height:1.2}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-lista p{margin:0;font-size:15.5px;line-height:1.55;max-width:58ch}
+.rd-an-piano{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(26px,3.2vw,44px);border-radius:32px;background:#fff;box-shadow:0 30px 60px -40px rgba(0,30,42,.65)}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-piano :is(p,span,.rd-etichetta){color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-piano .rd-etichetta{color:#e4002b !important;-webkit-text-fill-color:#e4002b !important;margin:0 0 10px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-piano-t p:not(.rd-etichetta){margin:0;font-size:16.5px;line-height:1.55}
+.rd-an-voci{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rd-an-voci li{display:flex;align-items:center;gap:14px;margin:0;padding:14px 16px;border-radius:18px;background:#f6f7f8;font-weight:700;font-size:15.5px;line-height:1.3}
+.rd-an-voci li::before{content:none !important}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-voci .rd-ico{--rd-c:#e4002b;flex:none;width:44px;height:44px;border-radius:14px;background:#fff !important;box-shadow:0 6px 14px -8px rgba(0,30,42,.35)}
+/* stessa sezione su fondo bianco, se il ritmo dei colori della pagina cambia */
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .t-bianca.rd-analisi .rd-an-lista li{border-color:rgba(0,30,42,.14)}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .t-bianca.rd-analisi .rd-an-lista .rd-an-n{-webkit-text-stroke-color:#0085cf}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .t-bianca.rd-analisi .rd-an-piano{background:#f6f7f8;box-shadow:none}
+@media (max-width:900px){
+  :is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi > .block{grid-template-columns:minmax(0,1fr) !important}
+  :is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi .rd-an-testa{position:static}
+  :is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-analisi .rd-an-testa p{max-width:none}
+  .rd-an-piano{grid-template-columns:1fr}
+}
+@media (max-width:520px){.rd-an-voci{grid-template-columns:1fr}.rd-an-lista li{grid-template-columns:52px minmax(0,1fr)}}
+@media (max-width:900px){:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-piano{grid-template-columns:minmax(0,1fr) !important;padding:22px}:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-voci{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:520px){:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-voci{grid-template-columns:minmax(0,1fr)}:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-voci li{padding:12px 14px}}
+:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-voci li span{min-width:0;white-space:normal !important;overflow-wrap:break-word}@media (max-width:520px){:is(#_an1,body):is(#_an2,body):is(#_an3,body):is(#_an4,body):is(#_an5,body):is(#_an6,body):is(#_an7,body):is(#_an8,body):is(#_an9,body):is(#_an10,body) .rd-an-voci li{font-size:14.5px}}
+
+/* 10/12/2026 (Sara, direzione « schede a passaggi »): Consulenza tecnica, « Analisi e scelta ».
+   Sostituisce la versione a elenco numerato (le regole .rd-an-lista restano senza bersaglio) */
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-passi > .block{display:block !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-passi .rd-ps-testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(26px,3vw,40px)}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-passi .rd-ps-testa h2{margin:0}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-passi .rd-ps-testa p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.5}
+.rd-ps-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab]{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(255,255,255,.1);color:#fff !important;-webkit-text-fill-color:#fff !important;font:700 15.5px/1.2 var(--font-body,sans-serif);text-align:left;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab]:hover{background:rgba(255,255,255,.2)}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab][aria-selected=true]{background:#fff;border-color:#fff;color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav .rd-ps-n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.22);font-family:var(--font-display);font-weight:800;font-size:15px;color:#fff !important;-webkit-text-fill-color:#fff !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [aria-selected=true] .rd-ps-n{background:#e4002b}
+.rd-ps-pane{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(22px,3vw,40px);border-radius:32px;background:#fff;box-shadow:0 30px 60px -40px rgba(0,30,42,.65)}
+.rd-ps-pane[hidden]{display:none}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-pane :is(h3,p,span,button){color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-pane .rd-etichetta{margin:0 0 10px;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#e4002b !important;-webkit-text-fill-color:#e4002b !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-pane h3{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:clamp(24px,2.2vw,32px) !important;line-height:1.15}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-pane h3 .rd-ico{--rd-c:#e4002b;flex:none;width:52px;height:52px;border-radius:16px;background:rgba(228,0,43,.08) !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-t > p:not(.rd-etichetta){margin:0;font-size:17px;line-height:1.6;max-width:52ch}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-dopo{margin-top:22px;padding:0;border:0;background:none;font:700 15px/1.3 var(--font-body,sans-serif);color:#0085cf !important;-webkit-text-fill-color:#0085cf !important;cursor:pointer}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-dopo:hover{text-decoration:underline}
+.rd-ps-img{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:repeating-linear-gradient(135deg,#dfe5ea 0 18px,#e9eef2 18px 36px);display:flex;align-items:flex-end;justify-content:flex-end}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-img span{margin:0 14px 14px 0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.9);color:#33454f !important;-webkit-text-fill-color:#33454f !important;font:600 12.5px/1.3 var(--font-body,sans-serif)}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-passi .rd-an-piano{margin-top:clamp(28px,3vw,44px)}
+@media (max-width:1000px){.rd-ps-nav{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  :is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-passi .rd-ps-testa{grid-template-columns:minmax(0,1fr);row-gap:12px}
+  .rd-ps-pane{grid-template-columns:minmax(0,1fr)}
+  .rd-ps-img{order:-1;aspect-ratio:16/9}
+}
+@media (max-width:480px){:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab]{font-size:14px;padding:8px 12px;gap:9px}:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav .rd-ps-n{width:28px;height:28px;font-size:13px}}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab] .rd-ps-l{color:inherit !important;-webkit-text-fill-color:inherit !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-nav [role=tab][aria-selected=true] .rd-ps-l{color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+:is(#_ps1,body):is(#_ps2,body):is(#_ps3,body):is(#_ps4,body):is(#_ps5,body):is(#_ps6,body):is(#_ps7,body):is(#_ps8,body):is(#_ps9,body):is(#_ps10,body) .rd-ps-pane .rd-ps-dopo{color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}

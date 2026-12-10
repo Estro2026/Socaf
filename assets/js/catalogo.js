@@ -103,9 +103,9 @@
 
     'idropulitrici/idropulitrici-ad-acqua-fredda': { fam:'idropulitrici', nome:'Ad acqua fredda', h1:'Idropulitrici ad acqua fredda professionali', lungo:false, kwn:'' },
     'idropulitrici/idropulitrici-ad-acqua-calda':  { fam:'idropulitrici', nome:'Ad acqua calda', h1:'Idropulitrice ad acqua calda professionale', lungo:true, kwn:'idropulitrice acqua calda · 2.900' },
-    'idropulitrici/idropulitrici-alte-prestazioni':{ fam:'idropulitrici', nome:'Altissima pressione', h1:'Idropulitrici ad altissima pressione', lungo:false, kwn:'' },
     'idropulitrici/idropulitrici-impianti-fissi':  { fam:'idropulitrici', nome:'Impianti fissi', h1:'Idropulitrici a parete e impianti fissi', lungo:false, kwn:'' },
     'idropulitrici/idropulitrici-autonome':        { fam:'idropulitrici', nome:'Autonome', h1:'Idropulitrici a scoppio autonome', lungo:true, kwn:'idropulitrici a scoppio · 2.900' },
+    'idropulitrici/idropulitrici-alte-prestazioni':{ fam:'idropulitrici', nome:'Alte prestazioni', h1:'Idropulitrici ad alte prestazioni', lungo:false, kwn:'' },    // 10/12/2026 (Sara): ultima, come su socaf.it/idropulitrici/
 
     'robot/robot-lavapavimenti':                { fam:'robot', nome:'Robot lavapavimenti', h1:'Robot lavapavimenti professionali', lungo:true, kwn:'robot lavapavimenti · 390' },
     'robot/robot-spazzatrici':                  { fam:'robot', nome:'Robot spazzatrici', h1:'Robot spazzatrici industriali', lungo:false, kwn:'' },
@@ -132,13 +132,14 @@
     'lavatrici/essiccatoi': { fam:'lavatrici', nome:'Essiccatoi', h1:'Essiccatoi professionali', lungo:false, kwn:'' },
     'lavatrici/small-pro': { fam:'lavatrici', nome:'Small Pro', h1:'Essiccatoi Small Pro', lungo:false, kwn:'' },
 
-    'altri-macchinari/vasche-lavapezzi':        { fam:'altri-macchinari', nome:'Vasche lavapezzi', h1:'Vasca lavapezzi per officina', lungo:true, kwn:'vasca lavapezzi · 480 · lavapezzi officina · 390' },
-    'altri-macchinari/generatori-di-vapore':    { fam:'altri-macchinari', nome:'Generatori di vapore', h1:'Generatore di vapore professionale', lungo:true, kwn:'generatore di vapore · 1.000' },
-    'altri-macchinari/lavatappezzeria':         { fam:'altri-macchinari', nome:'Lavamoquette e lavatappezzeria', h1:'Lavamoquette e lavatappezzeria professionali', lungo:false, kwn:'' },
+    /* 10/12/2026 (Sara): ordine Monospazzole, Vasche lavapezzi, Lavatappezzerie, Generatori di vapore … Macchine del ghiaccio */
     'altri-macchinari/monospazzole':            { fam:'altri-macchinari', nome:'Monospazzole', h1:'Monospazzola per pavimenti', lungo:true, kwn:'monospazzola per pavimenti · 1.900' },
-    /* 10/12/2026 (punto 7): esce « Purificatori aria »; Battitappeto va negli aspiratori */
+    'altri-macchinari/vasche-lavapezzi':        { fam:'altri-macchinari', nome:'Vasche lavapezzi', h1:'Vasca lavapezzi per officina', lungo:true, kwn:'vasca lavapezzi · 480 · lavapezzi officina · 390' },
+    'altri-macchinari/lavatappezzeria':         { fam:'altri-macchinari', nome:'Lavamoquette e lavatappezzeria', h1:'Lavamoquette e lavatappezzeria professionali', lungo:false, kwn:'' },
+    'altri-macchinari/generatori-di-vapore':    { fam:'altri-macchinari', nome:'Generatori di vapore', h1:'Generatore di vapore professionale', lungo:true, kwn:'generatore di vapore · 1.000' },
     'altri-macchinari/pulizia-pannelli-solari': { fam:'altri-macchinari', nome:'Pulizia pannelli solari', h1:'Pulizia dei pannelli solari e fotovoltaici', lungo:false, kwn:'' },
     'altri-macchinari/nebulizzatori':           { fam:'altri-macchinari', nome:'Nebulizzatori', h1:'Nebulizzatori professionali', lungo:false, kwn:'' },
+    /* 10/12/2026 (punto 7): esce « Purificatori aria »; Battitappeto va negli aspiratori */
     /* 10/12/2026 (punti 2 e 7): ex famiglia, ora sottocategoria; prodotti e materiali in attesa di Socaf */
     'altri-macchinari/macchine-del-ghiaccio':   { fam:'altri-macchinari', nome:'Macchine del ghiaccio', h1:'Macchine del ghiaccio professionali', lungo:false, kwn:'', nuovo:'7.8', attesa:true }
   };

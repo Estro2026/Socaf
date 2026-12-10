@@ -666,7 +666,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-alte-prestazioni/": {
-    briciola: "Idropulitrici ad altissima pressione",
+    briciola: "Idropulitrici ad alte prestazioni",
     intro: "Le idropulitrici ad alte prestazioni puliscono ogni giorno macchinari, veicoli ed edifici. Con pressioni fino a 500 bar e portate fino a 1.800 l/h rimuovono anche lo sporco più incrostato.",
     h2: "Le idropulitrici ad alte prestazioni",
     approfondimento: "Come si sceglie un'idropulitrice ad alte prestazioni",
@@ -775,7 +775,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/": {
-    intro: "Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Socaf offre inoltre un servizio di consulenza che consente di identificare la lavasciuga pavimenti professionale adatta a ogni cliente.",
+    intro: "Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Con Socaf non scegli mai da solo: un consulente valuta con te la lavapavimenti giusta per la tua attività e per le tue esigenze.",
     piuRichieste: { giallo: "Le lavapavimenti più richieste" },
     usatoTesto: "Prima di far parte del parco usato, le lavapavimenti vengono ricondizionate in tutte le loro parti.",
     faq: [

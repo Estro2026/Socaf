@@ -93,7 +93,7 @@ Nel wireframe il vecchio indirizzo porta alla pagina nuova, che mostra la nota D
 1. **Destinazioni dei redirect segnate PROPOSTA** (tabella sopra): da confermare.
 2. **LA 511-40**: il copywriter ha cambiato l'etichetta in « Disponibile a noleggio », ma la scheda mostra ancora il blocco « Anche usata ». Da confermare con Socaf.
 3. **MAXIMA 55 BT PRO, Grenke, WhatsApp, anni 1983 e 1992**: segnaposto gialli, servono i dati di Socaf.
-4. **SABRINA (7.4)**: la foto di socaf.it va caricata nella libreria media.
+4. **SABRINA (7.4) — MANCA**: « Lavatappezzerie: utilizzare come immagine rappresentativa il modello SABRINA » non è ancora soddisfatto. Nel mockup c'è un collegamento alla foto di socaf.it, ma il file della foto non è nel progetto. Serve la foto della SABRINA (da socaf.it o da Socaf), da caricare nella libreria media.
 5. **Servizi (11.1, 11.3)**: immagini, icone e consulenza in passaggi non fatte; servono foto vere e una scelta di Graphic.
 6. **Testi delle pagine tolte**: restano nei file, non si vedono; si tolgono dopo l'approvazione.
 7. **Commenti e modifiche condivisi tra persone**: servirebbe un servizio esterno (decisione di scope).
