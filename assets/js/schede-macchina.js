@@ -12253,22 +12253,16 @@
       });
       ch.innerHTML = ''; nuove.forEach(function (t) { ch.appendChild(t); });
     }
-    // approfondimenti: titoli degli articoli di socaf.it su questa macchina; card in più tolte, sezione tolta se
-    // non c'è nessun articolo; card e sezione si riconoscono dal testo
+    // approfondimenti: titoli degli articoli di socaf.it su questa macchina sulle prime card; le card del mockup
+    // restano (le parti tolte tornano finché non decide Sara); card e sezione si riconoscono dal testo
     var nn = function (x) { return x.replace(/\s+/g, ' ').trim(); };
     var sa = Array.prototype.find.call(document.querySelectorAll('section.block'), function (b) {
       var h = b.querySelector('h2'); return h && nn(h.textContent) === 'Approfondimenti su questa macchina'; });
     if (sa && s.approfondimenti && !sa.dataset.schedaNuova) {
-      var tolti = (window.SOCAF_TOLTI = window.SOCAF_TOLTI || []), ha = nn(sa.querySelector('h2').textContent);
-      if (!s.approfondimenti.length) { sa.remove(); tolti.push({ tipo: 'sez', testo: ha }); }
-      else {
-        sa.dataset.schedaNuova = '1';
-        var cs = Array.prototype.slice.call(sa.querySelectorAll('.card'));
-        cs.slice(s.approfondimenti.length).forEach(function (c) {
-          var n = c.querySelector('.card-name'); tolti.push({ tipo: 'card', testo: nn((n || c).textContent), sez: ha }); c.remove(); });
-        cs.slice(0, s.approfondimenti.length).forEach(function (c, i) {
-          var n = c.querySelector('.card-name'); if (n) n.textContent = s.approfondimenti[i]; });
-      }
+      sa.dataset.schedaNuova = '1';
+      var cs = Array.prototype.slice.call(sa.querySelectorAll('.card'));
+      cs.slice(0, s.approfondimenti.length).forEach(function (c, i) {
+        var n = c.querySelector('.card-name'); if (n) n.textContent = s.approfondimenti[i]; });
     }
     window.SOCAF_SCHEDA_NUOVA = p;
   }
