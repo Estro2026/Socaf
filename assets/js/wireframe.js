@@ -1002,7 +1002,7 @@
     /* famiglia senza prodotti (es. macchine del ghiaccio): stato vuoto dichiarato, niente elenco « più richieste » */
     if (!subs.length) {
       var gs = document.querySelector('[data-fam-subs]');
-      if (gs) { gs.className = ''; gs.innerHTML = serveInfo('Elenco dei prodotti di questa famiglia: da fornire.'); }
+      if (gs) { gs.className = ''; gs.innerHTML = riquadro('Elenco dei prodotti di questa famiglia: da fornire.', 'elencoProdotti'); }
       var rtop = document.querySelector('[data-fam-top]'); if (rtop && rtop.closest('.row')) rtop.closest('.row').remove();
     }
     /* Le più richieste: selezione commerciale Socaf — qui le prime della famiglia */
@@ -1286,6 +1286,19 @@
   function serveInfo(cosa) {
     return '<div class="need-info"><b>Servono informazioni</b><span>' + esc(cosa) + '</span></div>';
   }
+  /* riquadro con un nome (testi-pagine.js): se la pagina ha il testo esce come paragrafo; se il testo è il segnaposto stesso in giallo,
+     resta il riquadro, evidenziato DA SOCAF; senza testo resta il riquadro « Servono informazioni » */
+  /* testo giallo che è ancora il segnaposto del mockup (non un testo da verificare) */
+  function segnapostoGiallo(v) { return tpGiallo(v) && /^(Su socaf\.it non c'è un testo|Risposta non presente|\[DA )/.test(v.giallo); }
+  function serveInfoGiallo(cosa) {
+    return '<div class="need-info" style="' + GIALLO + '" title="DA SOCAF"><b>Servono informazioni</b><span>' + esc(cosa) + '</span></div>';
+  }
+  function riquadro(cosa, nome) {
+    var v = nome ? tp(nome) : undefined;
+    if (v === undefined || v === null) return serveInfo(cosa);
+    if (tpGiallo(v) && v.giallo === cosa) return serveInfoGiallo(cosa);
+    return '<p' + (tpGiallo(v) ? ' style="' + GIALLO + '" title="DA SOCAF"' : '') + '>' + tpHtml(v) + '</p>';
+  }
   function sezioniDa(fonti) {
     var out = [];
     [].concat(fonti || []).forEach(function (f) {
@@ -1347,9 +1360,14 @@
       if (h && !/^H[2-4]$/.test(h.tagName)) h = null;
       var s = secs.shift();
       if (s) {
-        if (s.h) { if (h) h.textContent = s.h; else el.insertAdjacentHTML('beforebegin', '<h3>' + esc(s.h) + '</h3>'); }
+        if (s.h) {
+          if (h) h.textContent = tpTesto(s.h); else { el.insertAdjacentHTML('beforebegin', '<h3>' + esc(tpTesto(s.h)) + '</h3>'); h = el.previousElementSibling; }
+          if (tpGiallo(s.h)) segnaGiallo(h);
+        }
         if (s.tab) { var ht = el.previousElementSibling; if (ht && /^H[2-4]$/.test(ht.tagName)) ht.setAttribute('data-tab', s.tab); }
-        el.outerHTML = '<div class="testo">' + testoHtml(s.b) + '</div>';
+        /* sezione che è ancora solo il segnaposto, in giallo: resta il riquadro « Servono informazioni », giallo */
+        if (s.b.length === 1 && segnapostoGiallo(s.b[0])) el.outerHTML = serveInfoGiallo(s.b[0].giallo);
+        else el.outerHTML = '<div class="testo">' + testoHtml(s.b) + '</div>';
       } else {
         el.outerHTML = serveInfo(h ? 'Su socaf.it non c\'è un testo per « ' + h.textContent.trim() + ' ».'
                                    : 'Su socaf.it non c\'è un testo per questo blocco.');
@@ -1397,7 +1415,10 @@
   function tpGiallo(v) { return !!(v && typeof v === 'object' && !Array.isArray(v) && v.giallo != null); }
   function tpTesto(v) { return tpGiallo(v) ? v.giallo : v; }
   /* html di un testo: i segnaposto « [DA …] » restano annotazioni nascoste come nel resto del wireframe; il giallo si vede */
-  function tpHtml(v) { return tpGiallo(v) ? esc(v.giallo) : segnaposto(esc(v)); }
+  /* { giallo, nota }: la nota (« [DA DEFINIRE …] ») resta nascosta come i segnaposto del mockup */
+  function tpHtml(v) {
+    if (tpGiallo(v) && v.nota) return esc(v.giallo) + '<span class="todo">' + esc(v.nota) + '</span>';
+    return tpGiallo(v) ? esc(v.giallo) : segnaposto(esc(v)); }
   /* riempie gli elementi con il testo della pagina, se c'è, altrimenti con l'html del modello */
   function tpSet(sel, nome, html) {
     var v = tp(nome);
@@ -1451,8 +1472,9 @@
       sm.textContent = tpTesto(f[0]); if (tpGiallo(f[0])) segnaGiallo(sm);
       if (f[1] != null) {
         var body = el.querySelector('.faq-body');
-        body.innerHTML = '<p>' + tpHtml(f[1]) + '</p>';
-        if (tpGiallo(f[1])) segnaGiallo(body.firstChild);
+        /* risposta gialla che è ancora il segnaposto: resta il riquadro « Servono informazioni », in giallo */
+        if (segnapostoGiallo(f[1])) body.innerHTML = serveInfoGiallo(f[1].giallo);
+        else { body.innerHTML = '<p>' + tpHtml(f[1]) + '</p>'; if (tpGiallo(f[1])) segnaGiallo(body.firstChild); }
       }
     });
   }
@@ -1467,8 +1489,6 @@
   var TESTI_PAGINA = {
     "D1 /altri-macchinari/generatori-di-vapore/generatore-di-vapore-eco-air-plus/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri generatori di vapore"]]]]}},
     "D1 /altri-macchinari/generatori-di-vapore/generatore-di-vapore-gv-8t-plus/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri generatori di vapore"]]]]}},
-    "D1 /altri-macchinari/generatori-di-vapore/generatore-di-vapore-kolumbo/": {"agganci":{"data-m-crumb-fam":[[0,[[0,""]]]],"data-m-crumb-sub":[[0,[[0,""]]]],"data-m-correlate-title":[[0,[[0,""]]]]}},
-    "D1 /altri-macchinari/generatori-di-vapore/generatore-di-vapore-professionale-metis/": {"agganci":{"data-m-crumb-fam":[[0,[[0,""]]]],"data-m-crumb-sub":[[0,[[0,""]]]],"data-m-correlate-title":[[0,[[0,""]]]]}},
     "D1 /altri-macchinari/generatori-di-vapore/generatore-di-vapore-vapor-3000-plus/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri generatori di vapore"]]]]}},
     "D1 /altri-macchinari/generatori-di-vapore/generatore-di-vapore-vapor-9000/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri generatori di vapore"]]]]}},
     "D1 /altri-macchinari/generatori-di-vapore/generatori-di-vapore-serie-gv-vesuvio/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri generatori di vapore"]]]]}},
@@ -1480,8 +1500,6 @@
     "D1 /altri-macchinari/monospazzole/monospazzola-monofase-hg-17-kr-grinder/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre monospazzole"]]]]}},
     "D1 /altri-macchinari/monospazzole/monospazzola-sb-143-l/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre monospazzole"]]]]}},
     "D1 /altri-macchinari/pulizia-pannelli-solari/lava-pannelli-serie-solar/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Pulizia dei pannelli solari"]]]]}},
-    "D1 /altri-macchinari/purificatori-aria/aeramax-pro-am2/": {"agganci":{"data-m-crumb-fam":[[0,[[0,""]]]],"data-m-correlate-title":[[0,[[0,""]]]]}},
-    "D1 /altri-macchinari/purificatori-aria/generatore-di-ozono-storm-pro-20/": {"agganci":{"data-m-crumb-fam":[[0,[[0,""]]]],"data-m-correlate-title":[[0,[[0,""]]]]}},
     "D1 /altri-macchinari/vasche-lavapezzi/hp-compact/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre vasche lavapezzi"]]]]}},
     "D1 /altri-macchinari/vasche-lavapezzi/top-cleaner-140-bio-power/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre vasche lavapezzi"]]]]}},
     "D1 /altri-macchinari/vasche-lavapezzi/top-tinwash/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre vasche lavapezzi"]]]]}},
@@ -1530,43 +1548,15 @@
     "D1 /spazzatrici/spazzatrici-uomo-bordo/spazzatrici-pb-160e-pb-160dk/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
     "D1 /spazzatrici/spazzatrici-uomo-terra/spazzatrice-socaf-tk-506/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
     "D1 /spazzatrici/spazzatrici-uomo-terra/spazzatrice-socaf-tk-706/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
-    "D11 attrezzature": {"info":[["","La categoria comprende: attrezzi e telai per lo spolvero di superfici e pavimenti; scope, scovoli e palette; attrezzi e raschietti per vetri; sistemi a osmosi per il lavaggio dei vetri; mop, frange e panni per il lavaggio dei pavimenti; spingiacqua e tamponi abrasivi; manici e aste telescopiche; secchi e segnali di pavimento bagnato; pattumiere e bidoni carrellati; scale in alluminio."],null]},
-    "D11 carrelli-per-pulizie": {"info":[["","La categoria comprende: carrelli in plastica, cromati e in acciaio inox; carrelli chiusi, anche per l'housekeeping; secchi con strizzatore, singoli e doppi; carrelli e secchi per l'applicazione della cera; strizzatori e presse; vasche; portamanici e ganci; cestini e coperchi per sacchi; dispenser per minigarze; segnali di pavimento bagnato; tubi per il riempimento dei secchi."],["","I carrelli in plastica sono leggeri e resistenti; quelli in acciaio inox garantiscono resistenza, igiene e durabilità negli ambienti esigenti. I carrelli chiusi tengono il materiale al sicuro dagli agenti esterni."],null]},
-    "D11 carta-e-dispenser": {"info":[["","La categoria comprende: asciugamani piegati e in rotolo; bobine asciugatutto; carta igienica in rotoli, intercalata, Mini Jumbo e Maxi Jumbo; lenzuolini medici; carta copriwater e sacchetti igienici; tovaglioli, tovagliette e veline levatrucco; TNT; cavalletti e supporti per bobine; dispenser per asciugamani e carta igienica; dispenser per il sapone; diffusori per deodoranti spray; accessori per il bagno."],null]},
-    "D11 detergenti-disinfettanti": {"info":[["","La categoria comprende: disinfettanti idroalcolici pronti all'uso; disinfettanti a base di alcol etilico; compresse effervescenti al cloro; disinfettanti sgrassanti; disinfettanti autoasciuganti; disinfettanti per superfici e tessuti; sanitizzanti ai sali quaternari di ammonio; sanitizzanti al cloro in gel; disinfettanti ad acido peracetico per l'industria alimentare; disinfettanti per impianti dell'acqua; salviette igienizzanti per superfici; la linea Biocidi Bclean."],null]},
-    "D11 detergenti-enzimatici": {"info":[["Servono informazioni","Elenco delle tipologie di questa categoria: da fornire (Socaf).",1],["Servono informazioni","[DA DEFINIRE CON SOCAF: domande frequenti sulla categoria]",1]]},
-    "D11 detergenti-multiuso-sgrassanti": {"info":[["","La categoria comprende: detergenti multiuso pronti all'uso; sgrassanti universali; detergenti per vetri e superfici riflettenti; detergenti antistatici; sgrassanti per grasso cotto e carbonizzato; detergenti per forni, piastre e friggitrici; detergenti per piani di lavoro, fornelli e piastrelle; detergenti schiumogeni per impianti di schiumatura; disincrostanti per macchinari e impianti; detergenti per acciaio e metalli; monodosi concentrate da diluire; alcol etilico denaturato e ammoniaca."],null]},
-    "D11 detersivi-lavanderia-industriale": {"info":[["","La categoria comprende: detersivi liquidi per lavatrice; detersivi in polvere; detersivi per delicati, lana e seta; ammorbidenti; additivi sbiancanti e smacchianti; pretrattanti per colli e polsini; prodotti enzimatici per il preammollo; compresse al cloro per disinfettare la biancheria; disincrostanti per lavatrici; la Linea Lavanderia Bclean."],["","I detersivi per indumenti, liquidi e in polvere, lavano in lavatrice o a mano fibre naturali, sintetiche e miste. Gli ammorbidenti si usano nell'ultimo risciacquo; gli sbiancanti hanno un'azione igienizzante e candeggiante."],null]},
-    "D11 dispositivi-di-protezione-individuale": {"info":[["","La categoria comprende: guanti monouso in nitrile, lattice e TPE; guanti pluriuso in lattice e nitrile; guanti da lavoro, anche antitaglio; guanti in pelle; sottoguanti in cotone; visiere; mascherine FFP2; mascherine chirurgiche; camici; tute protettive; copriscarpe monouso; cuffie."],null]},
-    "D11 ecolabel": {"info":[["","La categoria comprende: disincrostanti e anticalcare per bagni e WC; detergenti per superfici, arredi e vetri; detergenti per pavimenti, anche per la lavasciuga; sgrassatori per cucina; prodotti per la deceratura; la linea GREEN CLEAN, che comprende anche detergenti per piatti a mano, lavastoviglie e brillantante; detersivi per lavanderia; lavamani in schiuma; carta igienica, asciugamani e bobine."],null]},
-    "D11 igiene-mani": {"info":[["","La categoria comprende: saponi in crema a pH fisiologico; creme lavamani con microgranuli vegetali; paste lavamani per lo sporco grasso; lavamani igienizzanti inodore; lavamani senza profumo per l'industria alimentare; saponi in schiuma, in sacchetti e cartucce; saponi igienizzanti e creme barriera; gel mani a base di alcol; salviette igienizzanti per le mani; dispenser manuali ed elettronici, a parete e da tavolo; piantane porta dispenser."],["","Il sapone in crema a pH fisiologico è indicato per scuole, comunità e uffici; la crema con microgranuli, a pH epidermico, è adatta a un uso frequente. Il lavamani in cartuccia eroga il sapone in schiuma: una dose da 0,5 ml basta per un lavaggio."],null]},
-    "D11 panni-stracci-microfibra": {"info":[["","La categoria comprende: panni in microfibra per superfici, vetri e acciaio inox; panni antibatterici e in PVA; pannispugna; spugne abrasive e antigraffio, anche per uso alimentare; spirali in acciaio inox; TNT in bobina e in fogli; panni usa e getta in TNT; minigarze in rotolo e stese; panni usa e getta per pavimenti; pezzame in cotone; secchi con coperchio per i panni impregnati."],null]},
-    "D11 sacchi": {"info":[["","La categoria comprende: sacchi in polietilene LDPE, MDPE e HDPE; sacchi neri, neutri e trasparenti; sacchi colorati; sacchi biodegradabili; sacchi in rotolo, stesi o sfusi."],null]},
     "D12 ": {"agganci":{"data-demo-form":[[0,[[18,": Noleggio lavapavimenti: con Socaf conviene"]]]]}},
     "D20 /azienda/lavora-con-noi/": {"linguette":[["Crescita condivisa","Academy","Formazione continua","Onboarding","Feedback strutturati","Idea Box","Smart Working","Sede accogliente","Attenzione al territorio","Welfare aziendale","Attività extra","Entra nel team","Tecnico riparatore","Venditore tecnico commerciale","Socaf Academy Tech","Candidati",""]],"agganci":{"data-p-lede":[[0,[[0,"In Socaf lavorano oltre 130 persone in 5 sedi tra Lombardia, Veneto e Friuli. Ognuna porta competenze, passioni e storie che arricchiscono il lavoro di ogni giorno."]]]]}},
-    "D3 macchine-del-ghiaccio": {"info":[["Servono informazioni","Elenco dei prodotti di questa famiglia: da fornire.",1],["","Il fabbricatore di ghiaccio CP 20.6 è una macchina professionale per la produzione continua di ghiaccio: i cubetti sono compatti, cristallini e puri e rinfrescano le bevande senza alterarne il gusto."],["","Il CP 20.6 produce fino a 20 kg di ghiaccio al giorno e ne conserva fino a 6 kg, per gestire i picchi di richiesta. Il raffreddamento ad aria o ad acqua permette un funzionamento costante anche in condizioni ambientali difficili; l'interfaccia è semplice e il design compatto ne consente l'installazione anche in spazi ristretti."],["Servono informazioni","Su socaf.it non c'è un testo per « Differenze tra i tipi ».",1],["","Il CP 20.6 è progettato per ambienti come bar, ristoranti, hotel e locali con alti volumi di lavoro."],0,["","Il CP 20.6 è in acciaio inossidabile AISI 304, resistente alla corrosione e facile da pulire. Il sistema di autodiagnosi monitora il funzionamento e riduce i tempi di manutenzione."]]},
-    "D5 idropulitrici": {"info":[["","Noleggio idropulitrice: perché scegliere di affittarne una? · Noleggio di macchine per la pulizia: le formule"]]},
-    "D5 lavamoquette": {"info":[["","Lavamoquette: pulizia da 10 e lode · Noleggio di macchine per la pulizia: le formule"]]},
-    "D5 spazzatrici": {"info":[["","Vantaggi del noleggio di spazzatrici Socaf · Noleggio di macchine per la pulizia: le formule"]]},
-    "D6 ": {"info":[["","Nella scelta ti affiancano gli esperti Socaf in macchine usate: compili la richiesta e un consulente ti contatta."]]},
-    "D7 altri-macchinari-usati": {"agganci":{"data-t":[[1,[[0,"Come trovo il macchinario usato adatto alla mia attività?"]]],[2,[[0,"Il catalogo ha 24 altri macchinari nuovi, in 7 tipologie."]]]]}},
-    "D7 idropulitrici-usate": {"agganci":{"data-t":[[1,[[0,"Come trovo l'idropulitrice usata adatta alla mia attività?"]]],[2,[[0,"Il catalogo ha 17 idropulitrici nuove, in 5 tipologie."]]]]}},
-    "D7 lavapavimenti-usate": {"agganci":{"data-t":[[1,[[0,"Come trovo la lavapavimenti usata adatta alla mia attività?"]]],[2,[[0,"Il catalogo ha 23 lavapavimenti nuove, in 5 tipologie."]]]]}},
-    "D7 spazzatrici-usate": {"agganci":{"data-t":[[1,[[0,"Come trovo la spazzatrice usata adatta alla mia attività?"]]],[2,[[0,"Il catalogo ha 19 spazzatrici nuove, in 3 tipologie."]]]]}},
-    "D8 ": {"agganci":{"data-demo-form":[[0,[[18,": Prodotti e macchine per la pulizia per settore"]]]]}},
-    "D9 assistenza-sociosanitaria": {"info":[["","Pulizia negli ospedali: prevenire il rischio infezioni con le lavapavimenti · I-MOP di Socaf: regina in pulizia per il settore sanitario"]],"linguette":[["Detersione e disinfezione","Pavimenti e aspirazione","Lavanderia della struttura","Attrezzature e metodi","Igiene delle mani","Piano di lavoro"]]},
-    "D9 edilizia-cantieri": {"info":[["","Nei lavori di costruzione e ristrutturazione gli aspiratori professionali rimuovono la polvere di cantiere e i detriti e aiutano a mantenere l'ambiente di lavoro pulito e sicuro. L'AS 130-270-370 è indicato anche per gli interventi post-cantiere."],["","Le idropulitrici con motore a scoppio, a benzina o diesel, servono dove manca l'alimentazione elettrica, come nei cantieri edili. HC PRO 10 D e HC PRO 13 sono pensate per i cantieri e per lavaggi continuativi ad alta intensità."],["","Gli aspiratori TECNOIL sono adatti anche all'edilizia: aspirano polveri, trucioli e residui solidi di lavorazione, oli ed emulsioni, anche misti a fango, e lavorano con carichi pesanti e continuativi, fino a 24 ore al giorno."],["","Nelle zone a rischio di esplosione servono apparecchi certificati ATEX. L'aspiratore MTL 201 BL, certificato ATEX per zona 20 all'interno e zona 21 all'esterno, è progettato per ambienti industriali come i cementifici."],["","Per le aree di grandi dimensioni e gli ambienti difficili, come i grandi spazi esterni e i cantieri edili, c'è la spazzatrice uomo a bordo PB 180 DK."],["","In edilizia le superfici cambiano spesso: noleggiare una motoscopa evita di investire in un mezzo che nel breve termine rischia di diventare inadatto. Anche l'idropulitrice autonoma HC PRO 10 D si noleggia, a breve o a lungo termine."],["","Il migliore aspirapolvere professionale per edilizia · Motoscopa industriale: guida completa"]]},
-    "D9 horeca": {"info":[["","Per lavastoviglie, lavabicchieri, lavapentole e lavatrici industriali l'assistenza tecnica Socaf fa manutenzione programmata per prevenire i guasti e interviene in tempi rapidi con ricambi originali, per evitare fermi del servizio."],["","La pulizia accoglie i clienti nel tuo hotel · Pulizia? Che fame da Lupo"]]},
-    "D9 imprese-di-pulizia": {"info":[["","Attrezzature utilizzate per impresa di pulizie: quante, quali, come utilizzarle · Noleggio di macchine per la pulizia: le formule"]],"linguette":[["Consulenza sugli appalti","Forniture complete","Flotta 4.0","Noleggio, usato, finanziamenti","Formazione e assistenza",null]]},
-    "D9 industria": {"linguette":[["Settori industriali","Scelta delle macchine","Soluzioni per comparto",null,"Industria alimentare","Consulenza tecnica"]]},
-    "D9 logistica": {"info":[["","Macchine per la pulizia Socaf a servizio di logistica e trasporti · Motoscopa industriale: guida completa"]],"linguette":[["Pulizia professionale","Macchine per magazzini","Noleggio con assistenza","Altri servizi",null,"Consulenza tecnica"]]},
-    "D9 officine-metalmeccanica": {"info":[["","Come pulire i pavimenti di un’officina meccanica · Noleggio idropulitrice: perché scegliere di affittarne una? · Motoscopa industriale: guida completa"]],"linguette":[["Esigenze dell'officina","Vasche lavapezzi","Oli e trucioli","Idropulitrici a caldo","Scelta della macchina","Parco macchine"]]},
-    "D9 pubblica-amministrazione": {"info":[["","Spazzatrice manuale: guida all'acquisto · Noleggio di macchine per la pulizia: le formule"]],"linguette":[["Uffici e scuole","Strade e marciapiedi","Sistema MICRORAPID","Servizi igienici","Noleggio e assistenza","Formazione del personale"]]},
-    "D9 retail": {"info":[0,["","La consulenza tecnica Socaf analizza le dimensioni dell'area da lavare, il tipo di sporco e il tempo di utilizzo, poi identifica la macchina più adatta e il processo da adottare. La soluzione si prova nell'ambiente del cliente."],["","Pulizia centri commerciali: il segreto sta in 1, 2, 3 macchine Socaf · Unica la pulizia, Unes il supermercato · Motoscopa industriale: guida completa"]]}
+    "D8 ": {"agganci":{"data-demo-form":[[0,[[18,": Prodotti e macchine per la pulizia per settore"]]]]}}
   };
   function chiavePagina() {
     var b = document.querySelector('[data-devbar]');
-    return (b ? b.getAttribute('data-code') : '') + ' ' + decodeURIComponent((location.search.match(/=([^&]*)/) || [])[1] || '');
+    var c = b ? b.getAttribute('data-code') : '', v = (location.search.match(/=([^&]*)/) || [])[1];
+    if (!v && (c === 'D9' || c === 'D11')) return c + ' ' + ISTANZE[c === 'D9' ? 'settore' : 'categoria'].def;
+    return c + ' ' + decodeURIComponent(v || '');
   }
   function datiPagina() { return TESTI_PAGINA[chiavePagina()] || null; }
   /* il giallo si aggiunge allo stile che l'elemento ha già */
@@ -1627,13 +1617,14 @@
   }
   /* titoli delle linguette e linguette tolte: dopo la costruzione, prima di contare « 1 / N » */
   function linguettePagina() {
-    var d = datiPagina(); if (!d || !d.linguette) return;
+    var mie = tp('linguette'), d = mie ? { linguette: [mie] } : datiPagina(); if (!d || !d.linguette) return;
     var boxes = document.querySelectorAll('.t-tabs');
     d.linguette.forEach(function (l, k) {
       var bx = boxes[k]; if (!l || !bx) return;
       var bb = [].slice.call(bx.querySelectorAll('[role=tab]')), pp = [].slice.call(bx.querySelectorAll('.t-pane'));
       l.forEach(function (x, i) {
         if (!bb[i]) return;
+        if (mie && (x === null || x === '')) return;   /* titolo del modello */
         if (x === null) { bb[i].remove(); pp[i].remove(); return; }
         var t = typeof x === 'string' ? [x, x] : x, h = pp[i].querySelector(':scope > h3');
         var num = bb[i].querySelector('.t-num');
@@ -1835,8 +1826,8 @@
   function cardReferenza(k) {
     var r = REFERENZE[k];
     var link = r.sito
-      ? '<span class="card-meta"></span><a class="card-link" href="' + r.sito + '" target="_blank" rel="noopener">' + esc(r.nome) + '</a>'
-      : '<span class="card-meta"></span>';
+      ? '<span class="card-meta">Sito del cliente ↗</span><a class="card-link" href="' + r.sito + '" target="_blank" rel="noopener">Vai al sito di ' + esc(r.nome) + '</a>'
+      : '<span class="card-meta">[Sito del cliente da fornire]</span>';
     /* il nome del cliente non si scrive (resta il logo): il logo si sceglie dalla chiave della referenza */
     var LOGHI = { 'amica-chips-s-p-a': 'amicachips.webp', 'cisalfa': 'cisalfa.svg', 'il-gigante': 'ilgigante.svg', 'lupo-srl': 'luposrl.png', 'progect-srl': 'projectsrl.png', 'xpo-logistics': 'xpo.svg' };
     return '<article class="card"><div class="card-media marchio-logo cliente-logo"><img src="' + BASE + 'assets/' + LOGHI[k] + '" alt=""></div><div class="card-body">' +
@@ -1883,7 +1874,7 @@
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = tpl(e.dataset.t, v); });
     document.querySelectorAll('[data-url-t]').forEach(function (e) { e.dataset.url = tpl(e.dataset.urlT, v); });
     document.querySelectorAll('[data-solo]').forEach(function (e) {
-      if (e.dataset.solo !== key) e.outerHTML = serveInfo(e.dataset.soloInfo || 'Contenuto da fornire.');
+      if (e.dataset.solo !== key) e.outerHTML = riquadro(e.dataset.soloInfo || 'Contenuto da fornire.', e.dataset.soloTesto);
     });
     /* COPY UX del noleggio per famiglia (documenti « D5 … copy per UX »).
        Paragrafi = elementi dell'array; « [DA DEFINIRE …] » = segnaposto evidenziato. Famiglie senza documento: « Servono informazioni ». */
@@ -2367,7 +2358,7 @@
       if (h2d) { h2d.removeAttribute('data-t'); h2d.textContent = 'Panoramica della categoria'; }
       b6d.insertAdjacentHTML('beforeend', par.length
         ? '<div class="testo descr-breve">' + par.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>'
-        : serveInfo('[DA DEFINIRE CON SOCAF: descrizione breve dei prodotti della categoria]'));
+        : riquadro('[DA DEFINIRE CON SOCAF: descrizione breve dei prodotti della categoria]', 'panoramica'));
       var bid = b6d.querySelector('.block-id'); if (bid) bid.textContent = 'BLOCCO 6 · Descrizione breve dei prodotti — statica';
     }
     if (!C) return;
@@ -2390,7 +2381,8 @@
     }
     /* domande frequenti: da definire con Socaf */
     var b7 = blocco(7), fq = b7 && b7.querySelector('.faq');
-    if (fq) fq.outerHTML = serveInfo('[DA DEFINIRE CON SOCAF: domande frequenti sulla categoria]');
+    /* con le domande scritte per la pagina (testi-pagine.js) il riquadro non serve */
+    if (fq && !tp('faq')) fq.outerHTML = riquadro('[DA DEFINIRE CON SOCAF: domande frequenti sulla categoria]', 'domandeRiquadro');
     [['title', C.title], ['description', C.meta]].forEach(function (m) {
       var el = document.head.querySelector('meta[name="' + m[0] + '"]');
       if (!el) { el = document.createElement('meta'); el.name = m[0]; document.head.appendChild(el); }
@@ -2439,10 +2431,11 @@
         if (pezzi[0]) pezzi[0].outerHTML = nuovo; else b6.insertAdjacentHTML('beforeend', nuovo);
         pezzi = [];
       }
+      var mieS = tp('sezioni');
       C.tab.forEach(function (t, i) {
         var el = pezzi[i]; if (!t || !el) return;
         var h = el.previousElementSibling;
-        if (t.h) { if (h && /^H[23]$/.test(h.tagName)) h.textContent = t.h; else el.insertAdjacentHTML('beforebegin', '<h3>' + esc(t.h) + '</h3>'); }
+        if (t.h && !(mieS && mieS[i] && mieS[i].h)) { if (h && /^H[23]$/.test(h.tagName)) h.textContent = t.h; else el.insertAdjacentHTML('beforebegin', '<h3>' + esc(t.h) + '</h3>'); }
         if (t.b) el.outerHTML = '<div class="testo">' + parag(t.b) + '</div>';
       });
     }
@@ -2486,11 +2479,12 @@
       pezzi.forEach(function (el, i) {
         var h = el.previousElementSibling, titolo = 'Approfondimento ' + (i + 1), tab = null;
         /* data-tab: titolo breve della linguetta, se diverso dal titolo della scheda (testi-pagine.js) */
-        if (h && /^H[23]$/.test(h.tagName)) { titolo = h.textContent.trim(); tab = h.getAttribute('data-tab'); h.remove(); }
+        var giallo = false;
+        if (h && /^H[23]$/.test(h.tagName)) { titolo = h.textContent.trim(); tab = h.getAttribute('data-tab'); giallo = h.title === 'DA SOCAF'; h.remove(); }
         nav += '<button type="button" role="tab" id="' + id + 'b' + i + '" data-n="' + (i < 9 ? '0' : '') + (i + 1) + '" aria-controls="' + id + 'p' + i + '" aria-selected="' + (i ? 'false' : 'true') + '"' +
-          (el.classList.contains('need-info') ? ' class="is-vuoto"' : '') + '>' + esc(tab || titolo) + '</button>';
+          (el.classList.contains('need-info') ? ' class="is-vuoto"' : '') + (giallo ? ' style="' + GIALLO + '" title="DA SOCAF"' : '') + '>' + esc(tab || titolo) + '</button>';
         panes += '<div class="t-pane" role="tabpanel" id="' + id + 'p' + i + '" aria-labelledby="' + id + 'b' + i + '"' + (i ? ' hidden' : '') + '>' +
-          '<h3>' + esc(titolo) + '</h3></div>';
+          '<h3' + (giallo ? ' style="' + GIALLO + '" title="DA SOCAF"' : '') + '>' + esc(titolo) + '</h3></div>';
         nodi.push(el);
       });
       box.innerHTML = T_VISTA + nav + '</div>' + T_BACK + '<div class="t-panes">' + panes + '</div>' +
@@ -4022,8 +4016,8 @@
         var l = c.querySelector('.card-link');
         if (l && CLIENTI[i][2]) {
           l.setAttribute('href', CLIENTI[i][2]); l.setAttribute('target', '_blank'); l.setAttribute('rel', 'noopener');
-          l.removeAttribute('data-url'); l.textContent = ' ' + nome;
-          var meta = c.querySelector('.card-meta'); if (meta && /sito/i.test(meta.textContent)) meta.textContent = '';
+          l.removeAttribute('data-url'); l.textContent = 'Vai al sito di ' + nome;
+          var meta = c.querySelector('.card-meta'); if (meta && /sito/i.test(meta.textContent)) meta.textContent = 'Sito del cliente ↗';
         }
         break;
       }

@@ -9,6 +9,9 @@
      faq: [ [domanda, risposta] ]               risposta null = resta il riquadro « Servono informazioni »
      articoli: [titoli]                         card della sezione Approfondimenti, nell'ordine
    Un testo { giallo: '…' } esce evidenziato in giallo: informazione da chiedere o verificare con Socaf.
+   { giallo: '…', nota: '[DA DEFINIRE …]' }: la nota resta nascosta sul sito (solo per noi).
+   Riquadri con nome: comprende, panoramica, articoliElenco, elencoProdotti, domandeRiquadro (testo al posto del riquadro « Servono informazioni »).
+   linguette: [titoli] dei settori; null = titolo del modello.
    Un paragrafo è una stringa; un elenco puntato è un array di stringhe.
    Se un testo non trova più il suo posto nella pagina, la console del browser lo segnala. */
 window.SOCAF_TESTI_PAGINE = {
@@ -18,8 +21,8 @@ window.SOCAF_TESTI_PAGINE = {
     usatoTesto: "Prima di entrare nel parco usato, ogni macchina viene ricondizionata in tutte le sue parti.",
     sezioni: [
       { h: "Monospazzole", b: ["Le monospazzole professionali si adattano a ogni ambiente e superficie: stuccano, lucidano, cristallizzano o igienizzano materiali come cotto, pietra, gres, marmo e klinker, e lavorano anche su tessili.", "Le monospazzole sono disponibili anche a noleggio e usate, con garanzia da 3 a 12 mesi sull'usato."] },
-      { h: "Vasche lavapezzi", b: ["Le vasche lavapezzi ad alta pressione lavano pezzi di varie dimensioni e di diversi settori merceologici. Nelle officine si usano per lavare i prodotti prima della consegna al cliente.", "Il processo di lavaggio si sceglie con i consulenti Socaf, dopo un'analisi delle tue esigenze. Tra i processi c'è il lavaggio ad acqua calda con detergenti biodegradabili o ad acqua fredda, meccanico o manuale.", "", "Scopri tutti i modelli di vasche lavapezzi."] },
-      { h: "Lavamoquette e lavatappezzeria", b: ["La lavatappezzeria professionale tratta ogni tipo di moquette e unisce due funzioni: estrae lo sporco, sciogliendo con il vapore quello più difficile, e lava i tessuti con la spazzolatura.", "È indicata per i grandi ambienti e, negli autolavaggi, per la pulizia degli interni auto.", "", "Scopri tutti i modelli per moquette, tessuti e interni auto."] },
+      { h: "Vasche lavapezzi", b: ["Le vasche lavapezzi ad alta pressione lavano pezzi di varie dimensioni e di diversi settori merceologici. Nelle officine si usano per lavare i prodotti prima della consegna al cliente.", "Il processo di lavaggio si sceglie con i consulenti Socaf, dopo un'analisi delle tue esigenze. Tra i processi c'è il lavaggio ad acqua calda con detergenti biodegradabili o ad acqua fredda, meccanico o manuale.", "Scopri tutti i modelli di vasche lavapezzi."] },
+      { h: "Lavamoquette e lavatappezzeria", b: ["La lavatappezzeria professionale tratta ogni tipo di moquette e unisce due funzioni: estrae lo sporco, sciogliendo con il vapore quello più difficile, e lava i tessuti con la spazzolatura.", "È indicata per i grandi ambienti e, negli autolavaggi, per la pulizia degli interni auto.", "Scopri tutti i modelli per moquette, tessuti e interni auto."] },
       { h: "Generatori di vapore", b: ["I generatori di vapore Socaf igienizzano e puliscono senza bagnare, con vapore fino a 180 °C. Sono indicati per la pulizia e disinfezione degli ambienti industriali."] },
       { h: "Pannelli solari", b: ["La pulizia periodica dei pannelli fotovoltaici ne mantiene l'efficienza nel tempo ed evita una perdita di resa dall'8% al 30%.", "Si lavano senza detergenti: l'acqua purificata o demineralizzata evita i residui calcarei."] },
       { h: "Vasche lavapezzi", b: ["Le vasche Socaf lavano pezzi di settori merceologici diversi.", "La consulenza Socaf aiuta a individuare la vasca adatta alle esigenze di ogni cliente."] }
@@ -246,8 +249,8 @@ window.SOCAF_TESTI_PAGINE = {
   },
   "/altri-macchinari/purificatori-aria/": {
     sezioni: [
-      { h: "", b: ["", "", ""] },
-      { h: "", b: ["", "", "", ""] },
+      { h: "", b: ["Monossido di carbonio, biossido di azoto, composti organici volatili, formaldeide, benzene: anche se non ce ne accorgiamo, negli spazi interni, in casa come in ufficio, si annidano quotidianamente numerosi agenti inquinanti fisici, chimici e biologici. A differenza di quello che potremmo pensare, spesso l’aria che respiriamo negli ambienti interni è molto più inquinata rispetto all’aria esterna: da 5 a 10 volte peggiore.", "Trascorrere del tempo in ambienti chiusi, in particolare negli uffici, dove passiamo il 90% delle nostre giornate, spesso in spazi ristretti, poco areati e condivisi con altre persone, ci espone a centinaia di contaminanti diversi che rientrano in tre diverse categorie: • Particolato (PM): si tratta di una gamma di particelle inquinanti sospese nell’aria, spesso non visibili, che risente dell’inquinamento atmosferico • Composti organici volatili (COV): sono emessi da varie fonti come prodotti per la pulizia, mobili, vernici, colle, stampanti, solventi • Contaminazione microbiologica: possono essere funghi, spore di muffe, germi, acari, batteri, pollini, trasmissibili da persone e animali", "L'aria interna impura e contaminata ha un impatto negativo sul nostro benessere e sulla nostra salute, con effetti a breve e lungo termine su cervello, cuore, polmoni, fegato, reni; oltre a causare irritazione agli occhi, a naso e pelle, affaticamento e vertigini, e allergie. Ecco perché è importante adottare soluzioni in grado di migliorare sensibilmente la qualità degli ambienti interni, anche e soprattutto all’interno di un ufficio."] },
+      { h: "A cosa serve un purificatore d’aria per ufficio", b: ["Un purificatore d’aria è un dispositivo elettrico per ambienti appositamente studiato per filtrare e pulire l’aria interna garantendo un elevato livello di salubrità: attraverso il suo impiego si eliminano odori e soprattutto le particelle microscopiche nocive che respiriamo quotidianamente. Il risultato è quindi un’aria più pulita e sana, spazi più sterili e liberi da virus, allergeni e batteri, quindi un ambiente in cui è più piacevole e sicuro lavorare e trascorrere il proprio tempo, con un impatto importante anche sulla produttività.", "I-AIR PRO è un purificatore d'aria ad alta capacità che migliora la qualità dell'aria interna negli ambienti medio-grandi fino a 500 mq con un funzionamento 24 ore su 24.", "Grazie a un filtro HEPA (High Efficiency Particulate Air filter, un sistema di filtrazione ad elevata efficienza di fluidi) di alta qualità che intrappola le sostanze inquinanti, il depuratore d’aria per ufficio I-AIR PRO raccoglie anche le particelle più piccole e insidiose, catturando anche il residuo dei microbi neutralizzati. Inoltre, la camera autopulente abbatte tutti i composti organici volatili e neutralizza totalmente i microbi. Il pre-filtro con carbone attivo, ad azione filtrante e decontaminante, blocca tutta la polvere pesante e lo sporco assorbendo anche alcuni odori.", "Il purificatore d'aria per ufficio I-AIR PRO migliora la qualità dell'aria interna filtrando i contaminanti solidi, abbattendo tutti i composti organici volatili (COV) e neutralizzando tutti i microbi nocivi viventi. Per questo motivo è considerato il purificatore d'aria ideale in molti ambienti chiusi di diversa natura: locali per uffici e spazi aperti ma anche ospedali e cliniche, centri fitness e impianti sportivi, scuole, università e asili nido, alberghi e ristoranti."] },
       null
     ],
     faq: [
@@ -1127,7 +1130,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/lavastoviglie-a-traino/": {
-    intro: { giallo: "Le lavastoviglie a traino sono lavastoviglie professionali per la ristorazione.[DA DEFINIRE CON SOCAF: come funzionano e per quali volumi di lavaggio] Socaf ne cura l'assistenza tecnica, con interventi rapidi, ricambi originali e piani di manutenzione programmata." },
+    intro: { giallo: "Le lavastoviglie a traino sono lavastoviglie professionali per la ristorazione. Socaf ne cura l'assistenza tecnica, con interventi rapidi, ricambi originali e piani di manutenzione programmata.", nota: "[DA DEFINIRE CON SOCAF: come funzionano e per quali volumi di lavaggio]" },
     sezioni: [
       { h: "Cosa sono", b: [{ giallo: "" }] },
       { h: "Acqua e detergenti", b: ["Il risultato del lavaggio dipende anche dall'acqua: con acqua dura la lavastoviglie si abbina a un addolcitore o a un impianto a osmosi."] },
@@ -1323,7 +1326,7 @@ window.SOCAF_TESTI_PAGINE = {
     sezioni: [
       { h: "Cosa sono", b: ["Il fabbricatore di ghiaccio CP 20.6 è una macchina professionale per la produzione continua di ghiaccio: i cubetti sono compatti, cristallini e puri e rinfrescano le bevande senza alterarne il gusto."] },
       { h: "Dati tecnici", b: ["Il CP 20.6 produce fino a 20 kg di ghiaccio al giorno e ne conserva fino a 6 kg, per gestire i picchi di richiesta. Il raffreddamento ad aria o ad acqua permette un funzionamento costante anche in condizioni ambientali difficili; l'interfaccia è semplice e il design compatto ne consente l'installazione anche in spazi ristretti."] },
-      { h: "Tipi a confronto", b: [{ giallo: "I fabbricatori a cubetti producono ghiaccio pieno o vuoto. Quelli a scaglie producono ghiaccio granulare, indicato per granite e cocktail, per esporre pesce e frutta e per laboratori di ricerca e ospedali." }] },
+      { h: { giallo: "Tipi a confronto" }, b: [{ giallo: "I fabbricatori a cubetti producono ghiaccio pieno o vuoto. Quelli a scaglie producono ghiaccio granulare, indicato per granite e cocktail, per esporre pesce e frutta e per laboratori di ricerca e ospedali." }] },
       { h: "Per quali ambienti", b: ["Il CP 20.6 è progettato per ambienti come bar, ristoranti, hotel e locali con alti volumi di lavoro."] },
       null,
       { h: "Manutenzione", b: ["Il CP 20.6 è in acciaio inossidabile AISI 304, resistente alla corrosione e facile da pulire. Il sistema di autodiagnosi monitora il funzionamento e riduce i tempi di manutenzione."] }
@@ -1335,6 +1338,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Conviene comprarla o noleggiarla?", "Le macchine del ghiaccio si acquistano o si noleggiano: a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe le formule; consegna e manutenzione nel lungo termine."],
       ["Che assistenza è compresa?", "Il pronto intervento Socaf arriva entro 48 ore dalla chiamata, con officine mobili e ricambi originali. L'assistenza tecnica è inclusa in entrambe le formule di noleggio."]
     ],
+    elencoProdotti: { giallo: "Elenco dei prodotti di questa famiglia: da fornire." },
   },
   "/noleggio/": {
     faq: [
@@ -1353,6 +1357,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Chi forma gli operatori all'uso della macchina?", "Socaf: la formazione all'uso è compresa in entrambe le formule di noleggio ed è personalizzata."],
       ["Le idropulitrici a noleggio sono pronte all'uso?", "Sì: tutte le idropulitrici a noleggio sono ben mantenute e pronte all'uso quando ne hai bisogno."]
     ],
+    articoliElenco: "Noleggio idropulitrice: perché scegliere di affittarne una? · Noleggio di macchine per la pulizia: le formule",
     catalogo: "Il catalogo comprende 17 idropulitrici, divise in 5 tipologie.",
   },
   "/noleggio/lavamoquette/": {
@@ -1363,6 +1368,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Chi forma gli operatori all'uso della macchina?", "Socaf: la formazione all'uso è compresa in entrambe le formule di noleggio ed è personalizzata."],
       ["Come si sceglie il detergente per la lavamoquette?", "In base al materiale da trattare, come lana, cotone, sintetico o tessuto delicato, e allo sporco da rimuovere, come macchie persistenti o odori. Segui sempre le indicazioni sui detergenti consigliati per la macchina."]
     ],
+    articoliElenco: "Lavamoquette: pulizia da 10 e lode · Noleggio di macchine per la pulizia: le formule",
     catalogo: "Le lavamoquette sono tra gli altri macchinari del catalogo.",
   },
   "/noleggio/lavapavimenti/": {
@@ -1383,6 +1389,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Chi forma gli operatori all'uso della macchina?", "Socaf: la formazione all'uso è compresa in entrambe le formule di noleggio ed è personalizzata."],
       ["Le spazzatrici a noleggio sono pronte all'uso?", "Sì: tutte le spazzatrici a noleggio sono ben mantenute e pronte all'uso quando ne hai bisogno."]
     ],
+    articoliElenco: "Vantaggi del noleggio di spazzatrici Socaf · Noleggio di macchine per la pulizia: le formule",
     catalogo: "Il catalogo comprende 19 spazzatrici, divise in 3 tipologie.",
   },
   "/pagine-restanti/": {
@@ -1410,6 +1417,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Avete panni monouso per i pavimenti?", "Sì: panni usa e getta con attacco a velcro per il lavaggio, in confezioni da 25, e garze monouso per lo spolvero, in confezioni da 100."]
     ],
     catalogoPdf: "Catalogo Attrezzature 2023",
+    comprende: "La categoria comprende: attrezzi e telai per lo spolvero di superfici e pavimenti; scope, scovoli e palette; attrezzi e raschietti per vetri; sistemi a osmosi per il lavaggio dei vetri; mop, frange e panni per il lavaggio dei pavimenti; spingiacqua e tamponi abrasivi; manici e aste telescopiche; secchi e segnali di pavimento bagnato; pattumiere e bidoni carrellati; scale in alluminio.",
   },
   "/prodotti-per-la-pulizia/bclean/": {
     h1: "Bclean",
@@ -1422,6 +1430,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quali accessori si montano sui carrelli?", "Strizzatori per mop, ganci, cestini, coperchi portasacco e segnali di pavimento bagnato."]
     ],
     catalogoPdf: "Catalogo Attrezzature 2023",
+    comprende: "La categoria comprende: carrelli in plastica, cromati e in acciaio inox; carrelli chiusi, anche per l'housekeeping; secchi con strizzatore, singoli e doppi; carrelli e secchi per l'applicazione della cera; strizzatori e presse; vasche; portamanici e ganci; cestini e coperchi per sacchi; dispenser per minigarze; segnali di pavimento bagnato; tubi per il riempimento dei secchi.",
+    panoramica: "I carrelli in plastica sono leggeri e resistenti; quelli in acciaio inox garantiscono resistenza, igiene e durabilità negli ambienti esigenti. I carrelli chiusi tengono il materiale al sicuro dagli agenti esterni.",
   },
   "/prodotti-per-la-pulizia/carta-e-dispenser/": {
     faq: [
@@ -1431,6 +1441,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Che capacità hanno i dispenser per il sapone?", "Da 0,35 a 1,2 litri. Il modello da 1 litro è anche a fotocellula."]
     ],
     catalogoPdf: "Catalogo Carta 2023",
+    comprende: "La categoria comprende: asciugamani piegati e in rotolo; bobine asciugatutto; carta igienica in rotoli, intercalata, Mini Jumbo e Maxi Jumbo; lenzuolini medici; carta copriwater e sacchetti igienici; tovaglioli, tovagliette e veline levatrucco; TNT; cavalletti e supporti per bobine; dispenser per asciugamani e carta igienica; dispenser per il sapone; diffusori per deodoranti spray; accessori per il bagno.",
   },
   "/prodotti-per-la-pulizia/detergenti-disinfettanti/": {
     faq: [
@@ -1439,6 +1450,11 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quanto tempo devono agire?", "Dipende dal prodotto: almeno 5 minuti per l'igienizzante spray delle aree alimentari, 15 minuti per il disinfettante degli impianti dell'acqua, 30 nei protocolli anti-Legionella."],
       ["Esiste un metodo di disinfezione senza cloro?", "Sì: il metodo di deter-disinfezione senza cloro unisce un detergente sgrassante e un disinfettante ad acido peracetico, miscelati in simultanea. Si usa nelle aree alimentari e per lavare i pavimenti in lavasciuga; dopo si risciacqua."]
     ],
+    comprende: "La categoria comprende: disinfettanti idroalcolici pronti all'uso; disinfettanti a base di alcol etilico; compresse effervescenti al cloro; disinfettanti sgrassanti; disinfettanti autoasciuganti; disinfettanti per superfici e tessuti; sanitizzanti ai sali quaternari di ammonio; sanitizzanti al cloro in gel; disinfettanti ad acido peracetico per l'industria alimentare; disinfettanti per impianti dell'acqua; salviette igienizzanti per superfici; la linea Biocidi Bclean.",
+  },
+  "/prodotti-per-la-pulizia/detergenti-enzimatici/": {
+    comprende: { giallo: "Elenco delle tipologie di questa categoria: da fornire (Socaf)." },
+    domandeRiquadro: { giallo: "[DA DEFINIRE CON SOCAF: domande frequenti sulla categoria]" },
   },
   "/prodotti-per-la-pulizia/detergenti-multiuso-sgrassanti/": {
     faq: [
@@ -1447,6 +1463,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["A quale diluizione si usano gli sgrassanti concentrati?", "Dipende dal prodotto. Lo sgrassante bicomponente superconcentrato per la cucina si diluisce dal 3 al 5% (da 300 a 500 g ogni 10 litri d'acqua), o di più con lo sporco ostinato. Lo sgrassante multiuso non schiumogeno si diluisce dall'1 al 5%."],
       ["Cosa sono le monodosi?", "Fiale concentrate da 40 g, in confezioni da 30, da diluire in flaconi da 500 ml d'acqua. La fiala si apre senza forbici e la dose è controllata."]
     ],
+    comprende: "La categoria comprende: detergenti multiuso pronti all'uso; sgrassanti universali; detergenti per vetri e superfici riflettenti; detergenti antistatici; sgrassanti per grasso cotto e carbonizzato; detergenti per forni, piastre e friggitrici; detergenti per piani di lavoro, fornelli e piastrelle; detergenti schiumogeni per impianti di schiumatura; disincrostanti per macchinari e impianti; detergenti per acciaio e metalli; monodosi concentrate da diluire; alcol etilico denaturato e ammoniaca.",
   },
   "/prodotti-per-la-pulizia/detergenti-pavimenti-parquet/": {
     faq: [
@@ -1464,6 +1481,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si disinfetta la biancheria?", "Con le compresse disinfettanti al cloro, indicate anche per la biancheria resistente al cloro."]
     ],
     catalogoPdf: "Catalogo Detergenti 2023",
+    comprende: "La categoria comprende: detersivi liquidi per lavatrice; detersivi in polvere; detersivi per delicati, lana e seta; ammorbidenti; additivi sbiancanti e smacchianti; pretrattanti per colli e polsini; prodotti enzimatici per il preammollo; compresse al cloro per disinfettare la biancheria; disincrostanti per lavatrici; la Linea Lavanderia Bclean.",
+    panoramica: "I detersivi per indumenti, liquidi e in polvere, lavano in lavatrice o a mano fibre naturali, sintetiche e miste. Gli ammorbidenti si usano nell'ultimo risciacquo; gli sbiancanti hanno un'azione igienizzante e candeggiante.",
   },
   "/prodotti-per-la-pulizia/dispositivi-di-protezione-individuale/": {
     faq: [
@@ -1473,6 +1492,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Che mascherine avete?", "Mascherine FFP2 conformi alla norma EN 149 e mascherine chirurgiche di tipo IIR conformi alla norma UNI EN 14683:2019."]
     ],
     catalogoPdf: "Catalogo DPI 2023",
+    comprende: "La categoria comprende: guanti monouso in nitrile, lattice e TPE; guanti pluriuso in lattice e nitrile; guanti da lavoro, anche antitaglio; guanti in pelle; sottoguanti in cotone; visiere; mascherine FFP2; mascherine chirurgiche; camici; tute protettive; copriscarpe monouso; cuffie.",
   },
   "/prodotti-per-la-pulizia/ecolabel/": {
     faq: [
@@ -1482,6 +1502,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["In che formati sono disponibili?", "In flaconi da 0,5 a 1 litro e in taniche da 5 kg, 4 taniche per confezione. I prodotti GREEN CLEAN sono anche in taniche da 6 a 25 kg."]
     ],
     catalogoPdf: "Catalogo Ecolabel 2023",
+    comprende: "La categoria comprende: disincrostanti e anticalcare per bagni e WC; detergenti per superfici, arredi e vetri; detergenti per pavimenti, anche per la lavasciuga; sgrassatori per cucina; prodotti per la deceratura; la linea GREEN CLEAN, che comprende anche detergenti per piatti a mano, lavastoviglie e brillantante; detersivi per lavanderia; lavamani in schiuma; carta igienica, asciugamani e bobine.",
   },
   "/prodotti-per-la-pulizia/igiene-mani/": {
     faq: [
@@ -1491,6 +1512,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quante dosi eroga una ricarica di sapone in schiuma?", "Un sacchetto da 900 ml eroga 2.250 dosi."]
     ],
     catalogoPdf: "Catalogo Detergenti 2023",
+    comprende: "La categoria comprende: saponi in crema a pH fisiologico; creme lavamani con microgranuli vegetali; paste lavamani per lo sporco grasso; lavamani igienizzanti inodore; lavamani senza profumo per l'industria alimentare; saponi in schiuma, in sacchetti e cartucce; saponi igienizzanti e creme barriera; gel mani a base di alcol; salviette igienizzanti per le mani; dispenser manuali ed elettronici, a parete e da tavolo; piantane porta dispenser.",
+    panoramica: "Il sapone in crema a pH fisiologico è indicato per scuole, comunità e uffici; la crema con microgranuli, a pH epidermico, è adatta a un uso frequente. Il lavamani in cartuccia eroga il sapone in schiuma: una dose da 0,5 ml basta per un lavaggio.",
   },
   "/prodotti-per-la-pulizia/panni-stracci-microfibra/": {
     faq: [
@@ -1500,6 +1523,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si vende il pezzame?", "In scatole o pacchi da 10 kg: bianco in cotone, bianco da lenzuola o colorato chiaro."]
     ],
     catalogoPdf: "Catalogo Panni e spugne 2023",
+    comprende: "La categoria comprende: panni in microfibra per superfici, vetri e acciaio inox; panni antibatterici e in PVA; pannispugna; spugne abrasive e antigraffio, anche per uso alimentare; spirali in acciaio inox; TNT in bobina e in fogli; panni usa e getta in TNT; minigarze in rotolo e stese; panni usa e getta per pavimenti; pezzame in cotone; secchi con coperchio per i panni impregnati.",
   },
   "/prodotti-per-la-pulizia/sacchi/": {
     faq: [
@@ -1509,6 +1533,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Che colori avete?", "Neri, neutri e trasparenti, e colorati in giallo, azzurro, grigio e viola."]
     ],
     catalogoPdf: "Catalogo Sacchi 2023",
+    comprende: "La categoria comprende: sacchi in polietilene LDPE, MDPE e HDPE; sacchi neri, neutri e trasparenti; sacchi colorati; sacchi biodegradabili; sacchi in rotolo, stesi o sfusi.",
   },
   "/robot/": {
     piuRichieste: { giallo: "I robot più richiesti" },
@@ -1625,7 +1650,9 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si organizza la pulizia di una casa di riposo?", "Con un piano di lavoro che indica prodotti, dosaggi, frequenze e DPI, e con la formazione del personale. DEORNET CLOR PMC disinfetta pavimenti, sanitari e servizi igienici delle case di riposo; i robot spazzatrici puliscono i pavimenti in autonomia."],
       ["Le macchine per la sanità sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe; nel lungo termine anche consegna e manutenzione."]
     ],
+    articoliElenco: "Pulizia negli ospedali: prevenire il rischio infezioni con le lavapavimenti · I-MOP di Socaf: regina in pulizia per il settore sanitario",
     articoliTitolo: "Approfondimenti per la sanità",
+    linguette: ["Detersione e disinfezione", "Pavimenti e aspirazione", "Lavanderia della struttura", "Attrezzature e metodi", "Igiene delle mani", "Piano di lavoro"],
     macchine: "Le macchine per la sanità",
     prodotti: { giallo: "I prodotti più usati nella sanità" },
   },
@@ -1644,6 +1671,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si puliscono i pavimenti in resina?", "Le motoscope industriali raccolgono detriti, polveri fini e residui di lavorazione da superfici dure come cemento, resina e asfalto. Per il lavaggio ci sono i robot lavapavimenti ECOBOT 50 PRO ed ECOBOT 75, adatti anche alla resina epossidica."],
       ["Le macchine per il cantiere sono disponibili a noleggio?", "Sì: motoscope e idropulitrici, come l'idropulitrice autonoma HC PRO 10 D, si noleggiano a breve o a lungo termine. In edilizia le superfici cambiano spesso, e il noleggio evita di investire in un mezzo che rischia di diventare inadatto."]
     ],
+    articoliElenco: "Il migliore aspirapolvere professionale per edilizia · Motoscopa industriale: guida completa",
+    linguette: ["Polvere e detriti", "Idropulitrici da cantiere", "Polveri, oli, trucioli", "Aree ATEX", "Spazzatrici per esterni", "Noleggio in cantiere"],
     prodotti: { giallo: "I prodotti più usati in cantiere" },
   },
   "/settori/horeca/": {
@@ -1661,6 +1690,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Le macchine sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine, comprese lavastoviglie e lavatrici, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza sono incluse in entrambe; nel lungo termine anche consegna e manutenzione."],
       ["Come si sceglie la macchina giusta?", "La consulenza tecnica Socaf analizza le dimensioni dell'area da lavare, il tipo di sporco e il tempo di utilizzo, poi indica la macchina e il processo adatti. La soluzione si prova direttamente nel locale del cliente."]
     ],
+    articoliElenco: "La pulizia accoglie i clienti nel tuo hotel · Pulizia? Che fame da Lupo",
+    linguette: ["Prodotti e macchine", "Pulizia di fondo", "Aree di passaggio", "Opzioni di noleggio", null, "Assistenza tecnica"],
     prodotti: { giallo: "I prodotti più usati nell'Ho.Re.Ca." },
   },
   "/settori/imprese-di-pulizia/": {
@@ -1670,6 +1701,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si forma il personale sulle macchine?", "Con la formazione dedicata: Socaf prepara gli operatori che usano le macchine e i prodotti di detergenza. Per ogni cliente definisce un piano di lavoro con metodo e tempi di intervento, prodotti, dosaggi, frequenze e DPI richiesti."],
       ["Che assistenza è prevista in caso di fermo macchina?", "L'assistenza sul campo riduce al minimo i tempi di fermo macchina. Il pronto intervento conta su officine mobili, una centrale operativa e un magazzino di ricambi originali, con intervento entro 48 ore dalla chiamata."]
     ],
+    articoliElenco: "Attrezzature utilizzate per impresa di pulizie: quante, quali, come utilizzarle · Noleggio di macchine per la pulizia: le formule",
+    linguette: ["Consulenza sugli appalti", "Forniture complete", "Flotta 4.0", "Noleggio, usato, finanziamenti", "Formazione e assistenza", null],
     prodotti: { giallo: "I prodotti più usati tra le imprese di pulizia" },
   },
   "/settori/industria/": {
@@ -1680,6 +1713,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si puliscono i pavimenti in resina?", "Con le motoscope industriali, che raccolgono detriti, polveri fini e residui di lavorazione anche dai pavimenti in resina, e con i robot lavapavimenti, adatti anche alla resina epossidica."],
       ["Le macchine per l'industria sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe; nel lungo termine anche consegna e manutenzione."]
     ],
+    linguette: ["Settori industriali", "Scelta delle macchine", "Soluzioni per comparto", null, "Industria alimentare", "Consulenza tecnica"],
     prodotti: { giallo: "I prodotti più usati nell'industria" },
   },
   "/settori/logistica/": {
@@ -1689,6 +1723,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Come si puliscono i pavimenti in resina?", "In due passaggi: le motoscope industriali raccolgono detriti, polveri fini e residui di lavorazione, poi i robot lavapavimenti lavano il pavimento, anche in resina epossidica."],
       ["Le macchine per il magazzino sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi."]
     ],
+    articoliElenco: "Macchine per la pulizia Socaf a servizio di logistica e trasporti · Motoscopa industriale: guida completa",
+    linguette: ["Pulizia professionale", "Macchine per magazzini", "Noleggio con assistenza", "Altri servizi", null, "Consulenza tecnica"],
     prodotti: { giallo: "I prodotti più usati nella logistica" },
   },
   "/settori/officine-metalmeccanica/": {
@@ -1698,6 +1734,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["A cosa serve l'idropulitrice ad acqua calda?", "Serve a rimuovere sporco, grasso e residui oleosi, anche da motori e componenti delle macchine. L'acqua ad alta temperatura sgrassa, igienizza e riduce i tempi di pulizia, anche su grandi superfici da lavare e asciugare in breve tempo."],
       ["Come scelgo la macchina giusta per la mia officina?", "La consulenza tecnica Socaf analizza le dimensioni dell'area, il tipo di sporco (residui di lavorazione, polvere o liquidi) e il tempo di utilizzo, poi identifica la macchina più adatta. La soluzione proposta si prova nell'ambiente del cliente."]
     ],
+    articoliElenco: "Come pulire i pavimenti di un’officina meccanica · Noleggio idropulitrice: perché scegliere di affittarne una? · Motoscopa industriale: guida completa",
+    linguette: ["Esigenze dell'officina", "Vasche lavapezzi", "Oli e trucioli", "Idropulitrici a caldo", "Scelta della macchina", "Parco macchine"],
     prodotti: { giallo: "I prodotti più usati in officina" },
   },
   "/settori/pubblica-amministrazione/": {
@@ -1707,6 +1745,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quale spazzatrice serve per strade e piazze?", "Una spazzatrice stradale: è una macchina multiuso da esterno, utilizzabile in qualsiasi stagione, disponibile anche in versione elettrica. Per i marciapiedi ci sono modelli dedicati."],
       ["Il noleggio è disponibile per gli enti pubblici?", "Sì: il noleggio delle macchine Socaf si rivolge anche agli enti comunali che cercano una pulizia flessibile. Le formule sono due: breve termine, da 1 giorno a 6 mesi, e lungo termine, da 24 a 60 mesi, con assistenza tecnica inclusa in entrambe."]
     ],
+    articoliElenco: "Spazzatrice manuale: guida all'acquisto · Noleggio di macchine per la pulizia: le formule",
+    linguette: ["Uffici e scuole", "Strade e marciapiedi", "Sistema MICRORAPID", "Servizi igienici", "Noleggio e assistenza", "Formazione del personale"],
     prodotti: { giallo: "I prodotti più usati nella Pubblica Amministrazione" },
   },
   "/settori/retail/": {
@@ -1724,6 +1764,8 @@ window.SOCAF_TESTI_PAGINE = {
       ["Le macchine sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe le formule."],
       ["Come si sceglie la macchina giusta?", "Con la consulenza tecnica Socaf: si parte da superficie, tipo di sporco e tempo di utilizzo, e la soluzione si prova direttamente nel punto vendita."]
     ],
+    articoliElenco: "Pulizia centri commerciali: il segreto sta in 1, 2, 3 macchine Socaf · Unica la pulizia, Unes il supermercato · Motoscopa industriale: guida completa",
+    linguette: ["Aree di vendita", "Macchine e assistenza", "Prodotti e servizi", null, null, "Consulenza tecnica"],
     prodotti: { giallo: "I prodotti più usati nel retail" },
   },
   "/spazzatrici/": {
