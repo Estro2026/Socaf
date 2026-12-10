@@ -10,7 +10,7 @@
       (data-da-scrivere, riquadri « Servono informazioni », gialli DA SOCAF). « Esporta » scarica
       un file con le modifiche, per indirizzo di pagina e nome del testo (testi-pagine.js).
 
-   Stato, commenti e testi si salvano online su Supabase (progetto « socaf-revisione », 10/12/2026)
+   Stato, commenti e testi si salvano online su Cloudflare (Worker + D1, cartella cloudflare/archivio, 11/12/2026)
    e li vede chiunque apra il link; in locale (localStorage) resta una copia. « Esporta » / « Importa »
    restano come riserva. In questo file c'è solo la chiave pubblicabile, nessuna password.
    ========================================================================== */
@@ -308,16 +308,17 @@
   }
 
   /* --------------------------------------------------------- archivio online --- */
-  /* 10/12/2026 (Sara): stati, commenti e testi del pennino condivisi su Supabase (progetto « socaf-revisione »),
-     così compaiono a chiunque apra il link del mockup (GitHub Pages). La chiave qui sotto è quella pubblicabile:
-     non è segreta, serve proprio alle pagine pubbliche. Le tabelle accettano solo i campi previsti, con limiti di lunghezza.
+  /* 11/12/2026 (Sara): stati, commenti e testi del pennino condivisi su Cloudflare (Worker + database D1,
+     cartella cloudflare/archivio), così compaiono a chiunque apra il link del mockup (GitHub Pages).
+     Nessuna chiave nel codice: il Worker risponde solo ai siti elencati nel suo codice e accetta solo i campi
+     previsti, con limiti di lunghezza. Prima l'archivio era su Supabase.
      localStorage resta come copia locale: se l'archivio non risponde, si lavora come prima e il pannello lo dice. */
-  var SB = { url: 'https://diukmslgenckoybdzmir.supabase.co/rest/v1/', key: 'sb_publishable_CIQpwKDXjwTGvGcvNuZ66A_TO5WjvMk' };
+  var SB = { url: 'https://socaf-revisione.sara-274.workers.dev/' };
   var archivio = { ok: false, errore: false, quando: null, inCorso: 0 };
   function noop() {}
   function idComm() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function sb(metodo, via, corpo, prefer) {
-    var h = { apikey: SB.key, 'Content-Type': 'application/json' };
+    var h = { 'Content-Type': 'application/json' };
     if (prefer) h.Prefer = prefer;
     archivio.inCorso++;
     return fetch(SB.url + via, { method: metodo, headers: h, body: corpo ? JSON.stringify(corpo) : undefined, cache: 'no-store' })
