@@ -2644,7 +2644,7 @@
    "Lavamoquette: pulizia da 10 e lode"
   ]
  },
- "/altri-macchinari/battitappeti/battitappeto-sebo/": {
+ "/aspiratori/battitappeti/battitappeto-sebo/": {
   "paragrafo": "Il battitappeto SEBO BS 360 / 460 ha le caratteristiche ECO e il filtraggio con materiale HEPA. Elettrospazzola comfort, tubo di aspirazione manuale telescopico e sistema filtrante lo rendono conforme al secondo grado delle direttive UE sull'emissione di polvere degli aspirapolvere.",
   "punti": "DA SOCAF",
   "specifiche": [
@@ -5785,7 +5785,7 @@
    "Noleggio lavapavimenti: con Socaf conviene"
   ]
  },
- "/lavapavimenti/i-mop/lavapavimenti-i-mop-36/": {
+ "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-36/": {
   "paragrafo": "I-MOP 36 è più leggera di I-MOP XL ed è portatile, adatta alle pulizie dinamiche. Si ripone in spazi ancora più ridotti. Il pannello di controllo è migliorato e un nuovo meccanismo di protezione impedisce all'acqua di fuoriuscire.",
   "punti": [
    [
@@ -5893,7 +5893,7 @@
    "Noleggio lavapavimenti: con Socaf conviene"
   ]
  },
- "/lavapavimenti/i-mop/lavapavimenti-i-mop-xl/": {
+ "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xl/": {
   "paragrafo": "I-MOP XL è una lavasciuga automatica robusta, che fa risparmiare tempo e denaro nelle operazioni di pulizia e manutenzione.",
   "punti": [
    [
@@ -5993,7 +5993,7 @@
    "Noleggio lavapavimenti: con Socaf conviene"
   ]
  },
- "/lavapavimenti/i-mop/lavapavimenti-i-mop-xxl/": {
+ "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xxl/": {
   "paragrafo": "I-MOP XXL è una lavasciuga automatica resistente, che fa risparmiare tempo e denaro nelle operazioni di pulizia e manutenzione.",
   "punti": [
    [
@@ -9282,7 +9282,7 @@
    "Per il tuo aspiratore la manutenzione si fa con 10 regole d’oro"
   ]
  },
- "/lavapavimenti/i-mop/socaf-i-mop/": {
+ "/lavapavimenti/lavapavimenti-verticali/socaf-i-mop/": {
   "paragrafo": "I prodotti della linea I-MOP puliscono fino al 30% più velocemente della lavapavimenti tradizionale. Grazie alla manovrabilità e alla capacità di pulire in presenza di ostacoli, I-MOP si usa in qualsiasi spazio, dai corridoi aperti alle cucine e ai bagni ostruiti.",
   "punti": [
    [
@@ -12243,7 +12243,10 @@
     var mod = ch && ch.querySelector('.tile, .chip');
     if (mod && s.settori && !ch.dataset.schedaNuova) {
       ch.dataset.schedaNuova = '1';
-      var nuove = s.settori.map(function (v) {
+      // 10/12/2026 (punto 9.1): i settori Officine e metalmeccanica, Edilizia e cantieri non ci sono più
+      var sett = s.settori.filter(function (v) { return v.s !== 'officine-metalmeccanica' && v.s !== 'edilizia-cantieri'; });
+      if (sett.length < s.settori.length) ch.setAttribute('data-modifica', '9.1');
+      var nuove = sett.map(function (v) {
         var t = mod.cloneNode(true), img = t.querySelector('img'), lab = t.querySelector(':scope > span:last-child') || t;
         if (v.da_socaf) { t.removeAttribute('href'); t.removeAttribute('data-url'); lab.setAttribute('style', GIALLO);
           t.title = 'DA SOCAF'; if (img) img.style.visibility = 'hidden'; lab.textContent = v.nome; }
@@ -12253,16 +12256,22 @@
       });
       ch.innerHTML = ''; nuove.forEach(function (t) { ch.appendChild(t); });
     }
-    // approfondimenti: titoli degli articoli di socaf.it su questa macchina sulle prime card; le card del mockup
-    // restano (le parti tolte tornano finché non decide Sara); card e sezione si riconoscono dal testo
+    // approfondimenti: titoli degli articoli di socaf.it su questa macchina; card in più tolte, sezione tolta se
+    // non c'è nessun articolo; card e sezione si riconoscono dal testo
     var nn = function (x) { return x.replace(/\s+/g, ' ').trim(); };
     var sa = Array.prototype.find.call(document.querySelectorAll('section.block'), function (b) {
       var h = b.querySelector('h2'); return h && nn(h.textContent) === 'Approfondimenti su questa macchina'; });
     if (sa && s.approfondimenti && !sa.dataset.schedaNuova) {
-      sa.dataset.schedaNuova = '1';
-      var cs = Array.prototype.slice.call(sa.querySelectorAll('.card'));
-      cs.slice(0, s.approfondimenti.length).forEach(function (c, i) {
-        var n = c.querySelector('.card-name'); if (n) n.textContent = s.approfondimenti[i]; });
+      var tolti = (window.SOCAF_TOLTI = window.SOCAF_TOLTI || []), ha = nn(sa.querySelector('h2').textContent);
+      if (!s.approfondimenti.length) { sa.remove(); tolti.push({ tipo: 'sez', testo: ha }); }
+      else {
+        sa.dataset.schedaNuova = '1';
+        var cs = Array.prototype.slice.call(sa.querySelectorAll('.card'));
+        cs.slice(s.approfondimenti.length).forEach(function (c) {
+          var n = c.querySelector('.card-name'); tolti.push({ tipo: 'card', testo: nn((n || c).textContent), sez: ha }); c.remove(); });
+        cs.slice(0, s.approfondimenti.length).forEach(function (c, i) {
+          var n = c.querySelector('.card-name'); if (n) n.textContent = s.approfondimenti[i]; });
+      }
     }
     window.SOCAF_SCHEDA_NUOVA = p;
   }

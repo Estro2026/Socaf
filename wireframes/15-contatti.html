@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>D15 · Contatti — Wireframe Socaf</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="../assets/css/wireframe.css?v=526">
+<link rel="stylesheet" href="../assets/css/wireframe.css?v=535">
 </head>
 <body>
 
@@ -21,40 +21,25 @@
 
   <div class="row">
     <section class="block" style="border-top:0;padding-top:20px">
-      <span class="block-id">BLOCCHI 1–3 · Breadcrumbs, titolo, recapiti principali</span>
+      <span class="block-id">BLOCCHI 1–3 · Breadcrumbs, titolo, recapiti diretti</span>
       <h1>Contatti</h1>
       <p class="lede">Socaf ha 5 sedi tra Lombardia, Veneto e Friuli. Per parlare con un consulente chiama il numero verde 800 480110 o scrivi a info@socaf.it.</p>
 
-      <div class="grid grid-2" style="gap:26px;align-items:start;margin-top:24px">
-        <div class="promo" style="border-left-color:var(--red)">
-          <p class="kicker" style="margin-bottom:6px">Sede principale</p>
-          <h3>Bergamo</h3>
-          <address style="font-style:normal;color:var(--grey);margin-bottom:12px">
-            Via Trieste, 14, 24046 Osio Sotto (BG)
-          </address>
-          <p style="margin:0 0 14px">
-            <a href="tel:+390354876054">+39 035 4876054</a> · <a href="mailto:info@socaf.it">info@socaf.it</a>
-          </p>
-          <a class="btn btn-primary" href="tel:800480110">Numero verde 800 480110</a>
-        </div>
-        <div class="notice">
-          <h4>Pronto intervento</h4>
-          <p class="small">Per un guasto, richiedi un intervento tecnico: i nostri tecnici intervengono entro 48 ore dalla chiamata.</p>
-          <a class="btn-link" href="18-pagine-restanti.html" data-url="/servizi/pronto-intervento/">Pronto intervento</a>
-          <div class="hr" style="margin:16px 0"></div>
-          <h4>Lavora con noi</h4>
-          <p class="small">Invia il curriculum.</p>
-          <a class="btn-link" href="18-pagine-restanti.html" data-url="/azienda/lavora-con-noi/">Lavora con noi</a>
-        </div>
-      </div>
+      <!-- 10/12/2026 (punto 13.2): tolta la scheda « Sede principale » (le cinque sedi sono uguali, elenco sotto).
+           Al suo posto i recapiti diretti, uno per modo di contatto. -->
+      <ul class="contatti-diretti" data-modifica="13.2">
+        <li><span class="cd-tipo">Numero verde</span><a class="cd-valore" href="tel:800480110">800 480110</a><span class="cd-nota">Gratuito, per parlare con un consulente</span></li>
+        <li><span class="cd-tipo">E-mail</span><a class="cd-valore" href="mailto:info@socaf.it">info@socaf.it</a><span class="cd-nota">Per richieste di informazioni e preventivi</span></li>
+        <li><span class="cd-tipo">WhatsApp</span><a class="cd-valore" href="https://wa.me/" title="DA SOCAF" style="background:#fff176;outline:2px solid #f9a825">Scrivici su WhatsApp</a><span class="cd-nota">Numero WhatsApp da Socaf</span></li>
+        <li><span class="cd-tipo">Pronto intervento</span><a class="cd-valore" href="18-pagine-restanti.html" data-url="/servizi/pronto-intervento/">Richiedi un tecnico</a><span class="cd-nota">Per un guasto, richiedi un intervento tecnico: i nostri tecnici intervengono entro 48 ore dalla chiamata.</span></li>
+        <li><span class="cd-tipo">Candidature</span><a class="cd-valore" href="18-pagine-restanti.html" data-url="/azienda/lavora-con-noi/">Lavora con noi</a><span class="cd-nota">Invia il curriculum.</span></li>
+      </ul>
     </section>
     <div class="devnote">
       <div class="dn-h">DEV NOTE 110 — Recapiti principali</div>
       <dl>
-        <dt>Origine</dt><dd>Pagina WordPress + campi della <b>sede di Osio Sotto</b> letti dinamicamente</dd>
-        <dt>Query</dt><dd>CPT <code>sede</code> dove <code>sede_principale = 1</code>, limite 1</dd>
-        <dt>Regola</dt><dd>Il recapito <b>non si riscrive a mano</b> qui: si legge dal CPT.
-          Se cambia il telefono di Osio Sotto, cambia in un posto solo e si aggiorna ovunque.</dd>
+        <dt>Origine</dt><dd>Pagina WordPress: recapiti generali (numero verde, e-mail, WhatsApp) da Opzioni del tema, gli stessi dell'header</dd>
+        <dt>Regola</dt><dd>Il recapito <b>non si riscrive a mano</b> qui: si legge dalle opzioni. Cambia in un posto solo e si aggiorna ovunque.</dd>
         <dt>URL</dt><dd><code>/contatti/</code> — <b>resta com'è</b></dd>
         <dt>Menu</dt><dd>Sta dentro la tendina <b>Azienda</b>, ultima voce.</dd>
       </dl>
@@ -62,49 +47,28 @@
     </div>
   </div>
 
-  <div class="row">
+  <div class="row row-sedi-mappa">
     <section class="block">
-      <span class="block-id">BLOCCO 4 · Le cinque sedi</span>
+      <span class="block-id">BLOCCHI 4–5 · Le cinque sedi sulla mappa</span>
       <h2>Le nostre sedi</h2>
-      <div data-sedi="Dati reali delle cinque sedi. Verona e Pordenone sono società del gruppo con ragione sociale propria."></div>
+      <!-- 10/12/2026 (punto 13, PROPOSTA): sedi e mappa in una sola sezione. Mappa più vicina, centrata sulle cinque sedi (13.1);
+           sotto, le schede delle sedi da ovest a est, nello stesso ordine dei marcatori. Passando su una scheda si accende il suo marcatore. -->
+      <div class="sedi-mappa" data-modifica="13.3">
+        <div class="ph ph-map" data-mappa-sedi style="aspect-ratio:2/1">Mappa con i cinque marcatori — coordinate dai campi del CPT <code>sede</code></div>
+        <div data-sedi="Dati reali delle cinque sedi, tutte con le stesse informazioni."></div>
+      </div>
     </section>
     <div class="devnote">
-      <div class="dn-h">DEV NOTE 111 — Le cinque sedi</div>
+      <div class="dn-h">DEV NOTE 111–112 — Sedi e mappa</div>
       <dl>
-        <dt>Componente</dt><dd>Blocco sedi globale, identico a D4, D5, D6, D7, D16</dd>
-        <dt>Condizione</dt><dd>Sempre</dd>
-        <dt>Attenzione</dt><dd>Tre sedi sono <b>Socaf S.p.A.</b>, una è <b>Bottoni S.r.l.</b> (Verona)
-          e una <b>Tecno Clean S.r.l.</b> (Pordenone), con email e domini propri.
-          Il campo <code>ragione_sociale</code> non è decorativo: serve per i dati strutturati
-          e per non attribuire a Socaf recapiti di altre società.</dd>
-        <dt>Link</dt><dd><code>/sedi/[sede]/</code> — <b>le schede sede si raggiungono da qui e dal piè di pagina</b>,
-          non dal menu.</dd>
-      </dl>
-      <div class="est">Riusato, 0 h</div>
-    </div>
-  </div>
-
-  <div class="row">
-    <section class="block">
-      <span class="block-id">BLOCCO 5 · Mappa con tutte le sedi</span>
-      <h2>Dove siamo</h2>
-      <div class="ph ph-map" data-mappa-sedi style="aspect-ratio:2/1">Mappa con i cinque marcatori — coordinate dai campi del CPT <code>sede</code></div>
-      <p class="small" style="margin-top:12px">Ogni marcatore porta alla scheda della sede.</p>
-    </section>
-    <div class="devnote">
-      <div class="dn-h">DEV NOTE 112 — Mappa multi-sede</div>
-      <dl>
-        <dt>Origine</dt><dd>Coordinate di tutti e 5 i post <code>sede</code></dd>
-        <dt>Implementazione</dt><dd>Widget Google Maps di Elementor con marcatori multipli, oppure
-          uno snippet che genera l'embed dalle coordinate. <b>Una mappa sola</b>, non cinque iframe.</dd>
-        <dt>Condizione</dt><dd>Sempre</dd>
+        <dt>Componenti</dt><dd>Mappa multi-sede + blocco sedi globale (identico a D4, D5, D6, D7, D16). Qui le schede seguono l'ordine dei marcatori, da ovest a est: Milano, Bergamo, Brescia, Verona, Pordenone.</dd>
+        <dt>Mappa</dt><dd>Coordinate di tutti e 5 i post <code>sede</code>. Widget Google Maps di Elementor con marcatori multipli, oppure uno snippet che genera l'embed dalle coordinate. <b>Una mappa sola</b>, non cinque iframe. Inquadratura: il riquadro che contiene le cinque sedi (fitBounds), non l'Italia intera.</dd>
+        <dt>Interazione</dt><dd>Passando su una scheda (o col fuoco da tastiera) si evidenzia il suo marcatore, e viceversa. Ogni marcatore porta a <code>/sedi/[sede]/</code>.</dd>
         <dt>Cookie</dt><dd>Caricamento differito dietro il consenso, come su D14.</dd>
-        <dt>Link</dt><dd>Ogni marcatore → <code>/sedi/[sede]/</code></dd>
       </dl>
-      <div class="est">Stima 1,5 h</div>
+      <div class="est">Stima 2 h</div>
     </div>
   </div>
-
   <div class="row">
     <section class="block">
       <span class="block-id">BLOCCO 6 · Form di contatto</span>
@@ -145,10 +109,11 @@
 </div>
 
 <footer data-footer></footer>
-<script src="../assets/js/catalogo.js?v=142"></script>
-<script src="../assets/js/testi.js?v=126"></script>
+<script src="../assets/js/catalogo.js?v=144"></script>
+<script src="../assets/js/testi.js?v=128"></script>
 <script src="../assets/js/bclean.js?v=4"></script>
-<script src="../assets/js/testi-pagine.js?v=4"></script>
-<script src="../assets/js/wireframe.js?v=385"></script>
+<script src="../assets/js/testi-pagine.js?v=11"></script>
+<script src="../assets/js/wireframe.js?v=398"></script>
+<script src="../assets/js/revisione.js?v=8"></script>
 </body>
 </html>

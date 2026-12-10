@@ -21,8 +21,8 @@ window.SOCAF_TESTI_PAGINE = {
     usatoTesto: "Prima di entrare nel parco usato, ogni macchina viene ricondizionata in tutte le sue parti.",
     sezioni: [
       { h: "Monospazzole", b: ["Le monospazzole professionali si adattano a ogni ambiente e superficie: stuccano, lucidano, cristallizzano o igienizzano materiali come cotto, pietra, gres, marmo e klinker, e lavorano anche su tessili.", "Le monospazzole sono disponibili anche a noleggio e usate, con garanzia da 3 a 12 mesi sull'usato."] },
-      { h: "Vasche lavapezzi", b: ["Le vasche lavapezzi ad alta pressione lavano pezzi di varie dimensioni e di diversi settori merceologici. Nelle officine si usano per lavare i prodotti prima della consegna al cliente.", "Il processo di lavaggio si sceglie con i consulenti Socaf, dopo un'analisi delle tue esigenze. Tra i processi c'è il lavaggio ad acqua calda con detergenti biodegradabili o ad acqua fredda, meccanico o manuale.", "Scopri tutti i modelli di vasche lavapezzi."] },
-      { h: "Lavamoquette e lavatappezzeria", b: ["La lavatappezzeria professionale tratta ogni tipo di moquette e unisce due funzioni: estrae lo sporco, sciogliendo con il vapore quello più difficile, e lava i tessuti con la spazzolatura.", "È indicata per i grandi ambienti e, negli autolavaggi, per la pulizia degli interni auto.", "Scopri tutti i modelli per moquette, tessuti e interni auto."] },
+      { h: "Vasche lavapezzi", b: ["Le vasche lavapezzi ad alta pressione lavano pezzi di varie dimensioni e di diversi settori merceologici. Nelle officine si usano per lavare i prodotti prima della consegna al cliente.", "Il processo di lavaggio si sceglie con i consulenti Socaf, dopo un'analisi delle tue esigenze. Tra i processi c'è il lavaggio ad acqua calda con detergenti biodegradabili o ad acqua fredda, meccanico o manuale."] },
+      { h: "Lavamoquette e lavatappezzeria", b: ["La lavatappezzeria professionale tratta ogni tipo di moquette e unisce due funzioni: estrae lo sporco, sciogliendo con il vapore quello più difficile, e lava i tessuti con la spazzolatura.", "È indicata per i grandi ambienti e, negli autolavaggi, per la pulizia degli interni auto."] },
       { h: "Generatori di vapore", b: ["I generatori di vapore Socaf igienizzano e puliscono senza bagnare, con vapore fino a 180 °C. Sono indicati per la pulizia e disinfezione degli ambienti industriali."] },
       { h: "Pannelli solari", b: ["La pulizia periodica dei pannelli fotovoltaici ne mantiene l'efficienza nel tempo ed evita una perdita di resa dall'8% al 30%.", "Si lavano senza detergenti: l'acqua purificata o demineralizzata evita i residui calcarei."] },
       { h: "Vasche lavapezzi", b: ["Le vasche Socaf lavano pezzi di settori merceologici diversi.", "La consulenza Socaf aiuta a individuare la vasca adatta alle esigenze di ogni cliente."] }
@@ -40,7 +40,7 @@ window.SOCAF_TESTI_PAGINE = {
       "Quanto ne sai su lavatappeti e lavatessuti?"
     ],
   },
-  "/altri-macchinari/battitappeti/": {
+  "/aspiratori/battitappeti/": {
     famiglia: "Aspiratori",
     briciola: "Battitappeti",
     intro: "I battitappeti Socaf hanno maniglia regolabile, per una maggiore ergonomia, e tubo estensibile per raggiungere anche le zone più difficili.",
@@ -60,7 +60,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Conviene usato o nuovo?", "Dipende dal budget. L'usato garantito Socaf è pensato per le aziende che cercano macchine più economiche senza rinunciare alla qualità: ogni macchina usata è ricondizionata in tutte le sue parti e garantita da 3 a 12 mesi."]
     ],
   },
-  "/altri-macchinari/battitappeti/battitappeto-sebo/": {
+  "/aspiratori/battitappeti/battitappeto-sebo/": {
     sezioni: [
       null
     ],
@@ -92,16 +92,6 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-gv-8t-plus/": {
-    sezioni: [
-      null
-    ],
-  },
-  "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-kolumbo/": {
-    sezioni: [
-      null
-    ],
-  },
-  "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-professionale-metis/": {
     sezioni: [
       null
     ],
@@ -243,30 +233,6 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/pulizia-pannelli-solari/lava-pannelli-serie-solar/": {
-    sezioni: [
-      null
-    ],
-  },
-  "/altri-macchinari/purificatori-aria/": {
-    sezioni: [
-      { h: "", b: ["Monossido di carbonio, biossido di azoto, composti organici volatili, formaldeide, benzene: anche se non ce ne accorgiamo, negli spazi interni, in casa come in ufficio, si annidano quotidianamente numerosi agenti inquinanti fisici, chimici e biologici. A differenza di quello che potremmo pensare, spesso l’aria che respiriamo negli ambienti interni è molto più inquinata rispetto all’aria esterna: da 5 a 10 volte peggiore.", "Trascorrere del tempo in ambienti chiusi, in particolare negli uffici, dove passiamo il 90% delle nostre giornate, spesso in spazi ristretti, poco areati e condivisi con altre persone, ci espone a centinaia di contaminanti diversi che rientrano in tre diverse categorie: • Particolato (PM): si tratta di una gamma di particelle inquinanti sospese nell’aria, spesso non visibili, che risente dell’inquinamento atmosferico • Composti organici volatili (COV): sono emessi da varie fonti come prodotti per la pulizia, mobili, vernici, colle, stampanti, solventi • Contaminazione microbiologica: possono essere funghi, spore di muffe, germi, acari, batteri, pollini, trasmissibili da persone e animali", "L'aria interna impura e contaminata ha un impatto negativo sul nostro benessere e sulla nostra salute, con effetti a breve e lungo termine su cervello, cuore, polmoni, fegato, reni; oltre a causare irritazione agli occhi, a naso e pelle, affaticamento e vertigini, e allergie. Ecco perché è importante adottare soluzioni in grado di migliorare sensibilmente la qualità degli ambienti interni, anche e soprattutto all’interno di un ufficio."] },
-      { h: "A cosa serve un purificatore d’aria per ufficio", b: ["Un purificatore d’aria è un dispositivo elettrico per ambienti appositamente studiato per filtrare e pulire l’aria interna garantendo un elevato livello di salubrità: attraverso il suo impiego si eliminano odori e soprattutto le particelle microscopiche nocive che respiriamo quotidianamente. Il risultato è quindi un’aria più pulita e sana, spazi più sterili e liberi da virus, allergeni e batteri, quindi un ambiente in cui è più piacevole e sicuro lavorare e trascorrere il proprio tempo, con un impatto importante anche sulla produttività.", "I-AIR PRO è un purificatore d'aria ad alta capacità che migliora la qualità dell'aria interna negli ambienti medio-grandi fino a 500 mq con un funzionamento 24 ore su 24.", "Grazie a un filtro HEPA (High Efficiency Particulate Air filter, un sistema di filtrazione ad elevata efficienza di fluidi) di alta qualità che intrappola le sostanze inquinanti, il depuratore d’aria per ufficio I-AIR PRO raccoglie anche le particelle più piccole e insidiose, catturando anche il residuo dei microbi neutralizzati. Inoltre, la camera autopulente abbatte tutti i composti organici volatili e neutralizza totalmente i microbi. Il pre-filtro con carbone attivo, ad azione filtrante e decontaminante, blocca tutta la polvere pesante e lo sporco assorbendo anche alcuni odori.", "Il purificatore d'aria per ufficio I-AIR PRO migliora la qualità dell'aria interna filtrando i contaminanti solidi, abbattendo tutti i composti organici volatili (COV) e neutralizzando tutti i microbi nocivi viventi. Per questo motivo è considerato il purificatore d'aria ideale in molti ambienti chiusi di diversa natura: locali per uffici e spazi aperti ma anche ospedali e cliniche, centri fitness e impianti sportivi, scuole, università e asili nido, alberghi e ristoranti."] },
-      null
-    ],
-    faq: [
-      ["Quanto dura la batteria?", null],
-      ["Che superficie riesce a pulire in un'ora?", null],
-      ["Serve un'abilitazione per usarla?", null],
-      ["Ogni quanto vanno sostituiti i materiali di consumo?", null],
-      ["Conviene comprarla, noleggiarla o prenderla usata?", null]
-    ],
-  },
-  "/altri-macchinari/purificatori-aria/aeramax-pro-am2/": {
-    sezioni: [
-      null
-    ],
-  },
-  "/altri-macchinari/purificatori-aria/generatore-di-ozono-storm-pro-20/": {
     sezioni: [
       null
     ],
@@ -809,7 +775,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/": {
-    intro: "Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Con Socaf non scegli mai da solo: un consulente valuta con te la lavapavimenti giusta per la tua attività e per le tue esigenze.",
+    intro: "Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Socaf offre inoltre un servizio di consulenza che consente di identificare la lavasciuga pavimenti professionale adatta a ogni cliente.",
     piuRichieste: { giallo: "Le lavapavimenti più richieste" },
     usatoTesto: "Prima di far parte del parco usato, le lavapavimenti vengono ricondizionate in tutte le loro parti.",
     faq: [
@@ -820,7 +786,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Che assistenza è compresa?", "Nel noleggio, a breve e a lungo termine, sono comprese la formazione all'uso e l'assistenza tecnica. Il lungo termine, da 24 a 60 mesi, comprende anche consegna e manutenzione. Il pronto intervento, entro 48 ore, copre tutte le lavapavimenti Socaf."]
     ],
   },
-  "/lavapavimenti/i-mop/": {
+  "/lavapavimenti/lavapavimenti-verticali/": {
     briciola: "Lavapavimenti verticali",
     intro: "Le lavapavimenti verticali I-MOP uniscono la manovrabilità di un mocio alla potenza di pulizia di una lavapavimenti industriale. Leggere e agili, raggiungono angoli stretti e aree di difficile accesso; il motore a basso consumo e i sistemi di gestione dell'energia riducono al minimo l'uso di acqua e detergenti.",
     h2: "Le lavapavimenti verticali",
@@ -838,22 +804,22 @@ window.SOCAF_TESTI_PAGINE = {
       ["Conviene usata o nuova?", "Dipende dal budget. L'usato garantito Socaf è per chi cerca macchine più economiche senza rinunciare alla qualità: le lavapavimenti usate sono ricondizionate in tutte le loro parti, lavano come al primo utilizzo e sono garantite da 3 a 12 mesi."]
     ],
   },
-  "/lavapavimenti/i-mop/lavapavimenti-i-mop-36/": {
+  "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-36/": {
     sezioni: [
       null
     ],
   },
-  "/lavapavimenti/i-mop/lavapavimenti-i-mop-xl/": {
+  "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xl/": {
     sezioni: [
       null
     ],
   },
-  "/lavapavimenti/i-mop/lavapavimenti-i-mop-xxl/": {
+  "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xxl/": {
     sezioni: [
       null
     ],
   },
-  "/lavapavimenti/i-mop/socaf-i-mop/": {
+  "/lavapavimenti/lavapavimenti-verticali/socaf-i-mop/": {
     sezioni: [
       null
     ],
@@ -1322,13 +1288,18 @@ window.SOCAF_TESTI_PAGINE = {
       null
     ],
   },
-  "/macchine-del-ghiaccio/": {
+  /* 10/12/2026: la famiglia è diventata sottocategoria di Altri macchinari. Intro e titoli sono quelli che il copywriter
+     aveva scritto per la pagina famiglia (catalogo.js, 07/12/2026); « h2 » è nuovo (titolo dell'elenco prodotti), da rivedere. */
+  "/altri-macchinari/macchine-del-ghiaccio/": {
+    intro: "Socaf vende e noleggia fabbricatori di ghiaccio professionali per bar, ristoranti e hotel: modelli a cubetti, pieni o vuoti, e a scaglie granulari, con raffreddamento ad aria o ad acqua.",
+    h2: "Le macchine del ghiaccio",
+    approfondimento: "Caratteristiche delle macchine del ghiaccio",
     sezioni: [
       { h: "Cosa sono", b: ["Il fabbricatore di ghiaccio CP 20.6 è una macchina professionale per la produzione continua di ghiaccio: i cubetti sono compatti, cristallini e puri e rinfrescano le bevande senza alterarne il gusto."] },
       { h: "Dati tecnici", b: ["Il CP 20.6 produce fino a 20 kg di ghiaccio al giorno e ne conserva fino a 6 kg, per gestire i picchi di richiesta. Il raffreddamento ad aria o ad acqua permette un funzionamento costante anche in condizioni ambientali difficili; l'interfaccia è semplice e il design compatto ne consente l'installazione anche in spazi ristretti."] },
       { h: { giallo: "Tipi a confronto" }, b: [{ giallo: "I fabbricatori a cubetti producono ghiaccio pieno o vuoto. Quelli a scaglie producono ghiaccio granulare, indicato per granite e cocktail, per esporre pesce e frutta e per laboratori di ricerca e ospedali." }] },
       { h: "Per quali ambienti", b: ["Il CP 20.6 è progettato per ambienti come bar, ristoranti, hotel e locali con alti volumi di lavoro."] },
-      null,
+      /* tolta la voce vuota (costi): la pagina sottocategoria ha 5 sezioni; i costi restano nella FAQ « Quanto costa » */
       { h: "Manutenzione", b: ["Il CP 20.6 è in acciaio inossidabile AISI 304, resistente alla corrosione e facile da pulire. Il sistema di autodiagnosi monitora il funzionamento e riduce i tempi di manutenzione."] }
     ],
     faq: [
@@ -1981,8 +1952,8 @@ window.SOCAF_TESTI_PAGINE = {
   },
   "/usato/lavapavimenti-usate/": {
     sezioni: [
-      { h: "Prestazioni", b: ["Con controllo e manutenzione, le lavapavimenti usate Socaf mantengono le prestazioni nel tempo e lavano con la stessa efficacia di una macchina al primo utilizzo.", "Sono la scelta adatta a chi vuole alte prestazioni senza superare il budget.", "Socaf lavora nel settore del cleaning dal 1982."] },
-      { h: "Come sceglierla", b: ["Per scegliere la lavapavimenti usata adatta, valuta queste caratteristiche.", "Incidono sull'efficienza, sulla durata e sul rendimento complessivo della macchina, che deve adattarsi all'ambiente industriale in cui lavorerà.", ["Dimensioni e serbatoi: adatti alle aree da pulire e al volume di lavoro, per non fermarsi spesso a riempire e svuotare.", "Larghezza di lavoro: determina l'area pulita in un solo passaggio.", "Alimentazione: a batteria, a cavo o a gasolio, in base all'ambiente di lavoro e all'energia disponibile.", "Aspirazione: lascia il pavimento asciutto e riduce il rischio di scivolamenti.", "Tecnologie aggiuntive: su alcune lavapavimenti industriali usate si trovano programmi di pulizia personalizzati, regolazione della velocità e controllo automatico della pressione. Sono funzioni che possono migliorare efficienza operativa e qualità della pulizia.", "Condizioni generali e manutenzione: prima dell'acquisto va esaminato lo stato della macchina. Spazzole, rulli, sistemi di aspirazione e parti meccaniche devono risultare ben tenuti e pronti all'uso.", "Assistenza e supporto: un fornitore che offre assistenza tecnica, ricambi e manutenzione può incidere sulla durata e sull'affidabilità della macchina, soprattutto nel lungo periodo."]] },
+      { h: "Prestazioni", b: ["Con controllo e manutenzione, le lavapavimenti usate Socaf mantengono le prestazioni nel tempo e lavano con la stessa efficacia di una macchina al primo utilizzo.", "Sono la scelta adatta a chi vuole alte prestazioni senza superare il budget.", ""] },
+      { h: "Come sceglierla", b: ["Per scegliere la lavapavimenti usata adatta, valuta queste caratteristiche.", "", ["Dimensioni e serbatoi: adatti alle aree da pulire e al volume di lavoro, per non fermarsi spesso a riempire e svuotare.", "Larghezza di lavoro: determina l'area pulita in un solo passaggio.", "Alimentazione: a batteria, a cavo o a gasolio, in base all'ambiente di lavoro e all'energia disponibile.", "Aspirazione: lascia il pavimento asciutto e riduce il rischio di scivolamenti.", "", "", ""]] },
       { h: "Vantaggi dell'usato", b: ["Richiede un investimento iniziale contenuto, senza compromettere la qualità della pulizia. Ha già lavorato: capacità e rendimento sono noti. Riduce il consumo di nuove risorse.", "Con Socaf non scegli mai da solo: un consulente valuta con te la lavapavimenti usata giusta per la tua attività e per le tue esigenze."] }
     ],
     faq: [
@@ -1996,7 +1967,7 @@ window.SOCAF_TESTI_PAGINE = {
   "/usato/spazzatrici-usate/": {
     sezioni: [
       { h: "Quando conviene", b: ["La spazzatrice usata conviene quando lo spazio da pulire è ampio, nel parco macchine manca il modello giusto e vuoi contenere l'investimento iniziale.", "È adatta a un impiego regolare e non intensivo."] },
-      { h: "Come sceglierla", b: ["Tipologia: uomo a terra per la pulizia giornaliera di superfici medio-piccole, uomo a bordo per aree interne ed esterne, stradali per strade e spazi pubblici.", ["Pavimento e area: la spazzatrice deve essere adatta al tipo di pavimento (cemento, piastrelle, asfalto o altro). Le dimensioni dell'area da pulire influenzano la larghezza di lavoro.", "Raccolta: su aree molto grandi o molto sporche, una capacità di raccolta maggiore riduce la frequenza di svuotamento.", "Alimentazione: nei modelli a batteria l'autonomia deve coprire l'intera area senza ricariche frequenti. Esistono anche modelli elettrici, a benzina o diesel.", "Spazzole e filtri: le spazzole devono essere adatte al tipo di pavimento; i filtri trattengono le particelle di polvere.", "Guida: la spazzatrice deve essere facile da guidare, con regolazioni di altezza, sterzata agevole e comandi intuitivi.", "Manutenzione: controlla che i ricambi siano disponibili e che spazzole e filtri si sostituiscano con facilità."], "[DA DEFINIRE CON SOCAF: controlli specifici sull'usato, per esempio ore di lavoro e stato di spazzole, filtri e batterie]"] },
+      { h: "Come sceglierla", b: ["Tipologia: uomo a terra per la pulizia giornaliera di superfici medio-piccole, uomo a bordo per aree interne ed esterne, stradali per strade e spazi pubblici.", ["Pavimento e area: la spazzatrice deve essere adatta al tipo di pavimento (cemento, piastrelle, asfalto o altro). Le dimensioni dell'area da pulire influenzano la larghezza di lavoro.", "Raccolta: su aree molto grandi o molto sporche, una capacità di raccolta maggiore riduce la frequenza di svuotamento.", "Alimentazione: nei modelli a batteria l'autonomia deve coprire l'intera area senza ricariche frequenti. Esistono anche modelli elettrici, a benzina o diesel.", "Spazzole e filtri: le spazzole devono essere adatte al tipo di pavimento; i filtri trattengono le particelle di polvere.", "Guida: la spazzatrice deve essere facile da guidare, con regolazioni di altezza, sterzata agevole e comandi intuitivi.", ""], ""] },
       { h: "Usato o noleggio", b: ["Socaf propone le spazzatrici nuove, a noleggio e nella formula dell'usato garantito.", "Il noleggio conviene quando la spazzatrice serve per un periodo definito: a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe le formule. L'usato conviene quando vuoi la macchina in proprietà con un investimento contenuto."] }
     ],
     faq: [

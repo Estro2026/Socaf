@@ -8,7 +8,7 @@
 <!-- SEO (copy UX D16): title definitivo della pagina -->
 <meta name="title" content="Macchine per pulizia professionale, noleggio e usato | Socaf">
 <meta name="description" content="Macchine per pulizia professionale nuove, a noleggio o usate garantite, con detergenti, carta e consumabili. Chiama 800 480110.">
-<link rel="stylesheet" href="../assets/css/wireframe.css?v=526">
+<link rel="stylesheet" href="../assets/css/wireframe.css?v=535">
 </head>
 <body data-pagina="home">
 
@@ -45,11 +45,12 @@
             <a class="btn btn-glass" href="04-noleggio.html" data-url="/noleggio/">Scopri il noleggio</a>
           </div>
 
-          <div class="hero-stats">
-            <div><b>Dal 1982</b><span>specialisti nel cleaning</span></div>
+          <!-- 10/12/2026 (punto 2.1): quattro numeri, senza « 9 famiglie » e senza i collaboratori -->
+          <div class="hero-stats" data-modifica="2.1">
+            <div><b>+150</b><span>macchine</span></div>
+            <div><b>+5.000</b><span>prodotti</span></div>
             <div><b>5</b><span>sedi</span></div>
-            <div><b>Oltre 130</b><span>collaboratori</span></div>
-            <div><b>146</b><span>macchine<br>a catalogo</span></div>
+            <div><b>Dal 1982</b><span>specialisti nel cleaning</span></div>
           </div>
         </div>
 
@@ -103,14 +104,14 @@
   <div class="row" data-mood="macchine" data-fondo="rosso">
     <div class="macchine-scena" aria-hidden="true"></div>
     <section class="block">
-      <span class="block-id">BLOCCO 2 · Le nove famiglie</span>
-      <h2>Le macchine</h2>
+      <span class="block-id">BLOCCO 2 · Le otto famiglie</span>
+      <h2 data-modifica="2.2">Le macchine</h2>
       <p class="board-hint" aria-hidden="true">Trascina o scorri lateralmente</p>
       <div class="board" data-board><div class="board-track">
         <article class="card"><div class="card-media foto"><img src="../assets/images/home/fam-lavapavimenti.webp" alt="Operatore su una lavapavimenti uomo a bordo Socaf" loading="lazy"></div>
           <div class="card-body"><span class="card-name">Lavapavimenti</span>
             <p class="card-desc">Lavano e asciugano il pavimento in una sola passata, anche su grandi superfici.</p>
-            <span class="card-meta">23 macchine</span>
+            <span class="card-meta">22 macchine</span>
             <a class="card-link" href="03-famiglia.html?fam=lavapavimenti" data-url="/lavapavimenti/">Vedi</a></div></article>
         <article class="card"><div class="card-media foto"><img src="../assets/images/home/fam-spazzatrici.webp" alt="Operatore con una macchina Socaf uomo a terra" loading="lazy"></div>
           <div class="card-body"><span class="card-name">Spazzatrici</span>
@@ -137,11 +138,6 @@
             <p class="card-desc">Lavano stoviglie, bicchieri e vetreria. Sono indicate per l'Ho.Re.Ca. e l'industria alimentare.</p>
             <span class="card-meta">17 macchine</span>
             <a class="card-link" href="03-famiglia.html?fam=lavastoviglie" data-url="/lavastoviglie/">Vedi</a></div></article>
-        <article class="card"><div class="card-media foto"><img src="../assets/images/categorie/fam-macchine-del-ghiaccio.jpg" alt="Prodotti Socaf nello showroom (immagine segnaposto)" loading="lazy"></div>
-          <div class="card-body"><span class="card-name">Macchine del ghiaccio</span>
-            <p class="card-desc">Producono ghiaccio a cubetti per bar, ristoranti e hotel.</p>
-            <span class="card-meta" style="background:#fff176;outline:2px solid #f9a825" title="DA SOCAF">Prodotti da definire</span>
-            <a class="card-link" href="03-famiglia.html?fam=macchine-del-ghiaccio" data-url="/macchine-del-ghiaccio/">Vedi</a></div></article>
         <article class="card"><div class="card-media foto"><img src="../assets/images/categorie/fam-lavatrici.jpg" alt="Prodotti Socaf nello showroom (immagine segnaposto)" loading="lazy"></div>
           <div class="card-body"><span class="card-name">Lavatrici</span>
             <p class="card-desc">Lavano e asciugano i tessuti. Sono indicate per lavanderie industriali, Ho.Re.Ca. e ambienti sanitari.</p>
@@ -157,7 +153,7 @@
         <p>Con Socaf non scegli mai da solo: un consulente valuta con te la macchina giusta per la tua attività e per le tue esigenze.</p>
         <a class="btn btn-glass" href="#richiesta">Parla con un consulente</a>
       </div>
-      <p class="small" style="margin-top:14px"><b>Non esiste una pagina che contiene le nove famiglie.</b>
+      <p class="small" style="margin-top:14px"><b>Non esiste una pagina che contiene le otto famiglie.</b>
         Nel menu sono raccolte sotto la voce Macchine, ma quella voce non è cliccabile: non ci sono ricerche
         che giustifichino una pagina in più prima di arrivare alla macchina.</p>
     </section>
@@ -172,6 +168,44 @@
         <dt>Link</dt><dd>Alle <b>pagine</b> famiglia</dd>
       </dl>
       <div class="est">Stima 1 h</div>
+    </div>
+  </div>
+
+  <div class="row row-prodotti t-piena t-bianca" data-fondo="bianco" data-modifica="2.3">
+    <div class="prodotti-scena" aria-hidden="true"></div>
+    <section class="block">
+      <span class="block-id">BLOCCO 2b · Detergenti, attrezzature e consumabili — <span class="cond">spostato dopo le macchine (10/12/2026)</span></span>
+      <div class="grid grid-2" style="gap:26px;align-items:center">
+        <div>
+          <h2>Detergenti, attrezzature e consumabili</h2>
+          <p>Detergenti, carta, panni, sacchi, attrezzature e DPI per la pulizia professionale. Con Socaf non scegli mai da solo: un consulente valuta con te i prodotti giusti per la tua attività e per le tue esigenze.</p>
+          <a class="btn btn-glass" href="10-prodotti-pulizia.html" data-url="/prodotti-per-la-pulizia/">Vedi i prodotti</a>
+        </div>
+        <div class="foto-prodotti"><img src="../assets/images/home/prodotti-pulizia.webp" alt="Detergenti e prodotti in carta BClean" loading="lazy"></div>
+      </div>
+      <!-- 10/12/2026 (punto 2.3): le aree dell'offerta, ognuna con il suo collegamento -->
+      <ul class="home-aree" data-modifica="2.3">
+        <li><a href="11-categoria-prodotto.html?c=ecolabel" data-url="/prodotti-per-la-pulizia/ecolabel/"><b>Ecolabel</b><span>Detergenti con marchio Ecolabel UE</span></a></li>
+        <li><a href="11-categoria-prodotto.html?c=detergenti-pavimenti-parquet" data-url="/prodotti-per-la-pulizia/detergenti-pavimenti-parquet/"><b>Detergenti</b><span>Pavimenti, superfici, sgrassanti, disinfettanti</span></a></li>
+        <li><a href="11-categoria-prodotto.html?c=horeca" data-url="/prodotti-per-la-pulizia/horeca/"><b>Ho.Re.Ca.</b><span>Lavastoviglie, cucina e lavanderia</span></a></li>
+        <li><a href="11-categoria-prodotto.html?c=carta-e-dispenser" data-url="/prodotti-per-la-pulizia/carta-e-dispenser/"><b>Carta e dispenser</b><span>Bobine, asciugamani, carta igienica</span></a></li>
+        <li><a href="11-categoria-prodotto.html?c=attrezzature" data-url="/prodotti-per-la-pulizia/attrezzature/"><b>Attrezzature</b><span>Carrelli, panni, microfibra, sacchi</span></a></li>
+        <li><a href="11-categoria-prodotto.html?c=dispositivi-di-protezione-individuale" data-url="/prodotti-per-la-pulizia/dispositivi-di-protezione-individuale/"><b>DPI</b><span>Dispositivi di protezione individuale</span></a></li>
+      </ul>
+      <div class="cta-inline">
+        <p>Indica i detergenti e i consumabili che usi oggi: ti prepariamo un'offerta.</p>
+        <a class="btn btn-primary" href="#richiesta">Richiedi un'offerta</a>
+      </div>
+    </section>
+    <div class="devnote">
+      <div class="dn-h">DEV NOTE 118 — Prodotti in home</div>
+      <dl>
+        <dt>Origine</dt><dd>Blocco statico, un solo link</dd>
+        <dt>Condizione</dt><dd>Sempre</dd>
+        <dt>Nota</dt><dd>Un blocco solo, non le 13 categorie: la pagina hub ha domanda propria
+          (~4.500 ricerche/mese) ed è lei la destinazione.</dd>
+      </dl>
+      <div class="est">Stima 0,5 h</div>
     </div>
   </div>
 
@@ -229,7 +263,13 @@
           <span class="formula-body">
             <span class="kicker">Breve o lungo termine</span>
             <span class="formula-h">Noleggio</span>
-            <span class="formula-p">Tutte le macchine, a breve termine (da 1 giorno a 6 mesi) o a lungo termine (da 24 a 60 mesi). Formazione all'uso e assistenza incluse in entrambe; consegna e manutenzione nel lungo termine. Su richiesta anche il Full Rent: macchine e personale qualificato, chiavi in mano.</span>
+            <!-- 10/12/2026 (punto 2.5): testo del copywriter invariato, nel suo ordine; le due formule sono due riquadri distinti -->
+            <span class="formula-p formula-p-pre">Tutte le macchine,</span>
+            <span class="formula-due" data-modifica="2.5">
+              <span class="fd fd-breve"><b>a breve termine</b> <i>(da 1 giorno a 6 mesi)</i></span>
+              <span class="fd fd-lungo"><b>o a lungo termine</b> <i>(da 24 a 60 mesi).</i></span>
+            </span>
+            <span class="formula-p">Formazione all'uso e assistenza incluse in entrambe; consegna e manutenzione nel lungo termine. Su richiesta anche il Full Rent: macchine e personale qualificato, chiavi in mano.</span>
             <span class="formula-go">Scopri il noleggio</span>
           </span>
         </a>
@@ -298,34 +338,6 @@
     </div>
   </div>
 
-  <div class="row row-prodotti t-piena t-bianca" data-fondo="bianco">
-    <div class="prodotti-scena" aria-hidden="true"></div>
-    <section class="block">
-      <span class="block-id">BLOCCO 5 · Detergenti, attrezzature e consumabili</span>
-      <div class="grid grid-2" style="gap:26px;align-items:center">
-        <div>
-          <h2>Detergenti, attrezzature e consumabili</h2>
-          <p>Detergenti, carta, panni, sacchi, attrezzature e DPI per la pulizia professionale. Con Socaf non scegli mai da solo: un consulente valuta con te i prodotti giusti per la tua attività e per le tue esigenze.</p>
-          <a class="btn btn-glass" href="10-prodotti-pulizia.html" data-url="/prodotti-per-la-pulizia/">Vedi i prodotti</a>
-        </div>
-        <div class="foto-prodotti"><img src="../assets/images/home/prodotti-pulizia.webp" alt="Detergenti e prodotti in carta BClean" loading="lazy"></div>
-      </div>
-      <div class="cta-inline">
-        <p>Indica i detergenti e i consumabili che usi oggi: ti prepariamo un'offerta.</p>
-        <a class="btn btn-primary" href="#richiesta">Richiedi un'offerta</a>
-      </div>
-    </section>
-    <div class="devnote">
-      <div class="dn-h">DEV NOTE 118 — Prodotti in home</div>
-      <dl>
-        <dt>Origine</dt><dd>Blocco statico, un solo link</dd>
-        <dt>Condizione</dt><dd>Sempre</dd>
-        <dt>Nota</dt><dd>Un blocco solo, non le 13 categorie: la pagina hub ha domanda propria
-          (~4.500 ricerche/mese) ed è lei la destinazione.</dd>
-      </dl>
-      <div class="est">Stima 0,5 h</div>
-    </div>
-  </div>
 
   <!-- BLOCCO 5bis · Prodotti consigliati — sezione a parte (richiesta Socaf, 04/11/2026) -->
   <div class="row row-vetro row-consigliati-home t-outline" data-fondo="rosso">
@@ -382,7 +394,7 @@
       <p class="kicker">Assistenza</p>
       <h2>5 sedi <em style="font-style:normal;color:var(--red)">tra Lombardia, Veneto e Friuli</em></h2>
       <p class="lede" style="margin-bottom:26px">La centrale operativa è in costante contatto con le officine mobili. Il magazzino è sempre fornito di ricambi originali e i tecnici intervengono sul posto entro 48 ore dalla chiamata.</p>
-      <div data-sedi=""></div>
+      <div data-sedi="" data-modifica="2.6"></div>
     </section>
     <div class="devnote">
       <div class="dn-h">DEV NOTE 120 — Sedi in home</div>
@@ -451,10 +463,11 @@
 </div>
 
 <footer data-footer></footer>
-<script src="../assets/js/catalogo.js?v=142"></script>
-<script src="../assets/js/testi.js?v=126"></script>
+<script src="../assets/js/catalogo.js?v=144"></script>
+<script src="../assets/js/testi.js?v=128"></script>
 <script src="../assets/js/bclean.js?v=4"></script>
-<script src="../assets/js/testi-pagine.js?v=4"></script>
-<script src="../assets/js/wireframe.js?v=385"></script>
+<script src="../assets/js/testi-pagine.js?v=11"></script>
+<script src="../assets/js/wireframe.js?v=398"></script>
+<script src="../assets/js/revisione.js?v=8"></script>
 </body>
 </html>

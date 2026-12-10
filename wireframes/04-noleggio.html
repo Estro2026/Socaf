@@ -8,7 +8,7 @@
 <!-- SEO (copy UX D4) -->
 <meta name="title" content="Noleggio macchine pulizia industriale | Socaf">
 <meta name="description" content="Noleggio macchine pulizia per aziende: consulenza tecnica, consegna e assistenza. Richiedi un preventivo o chiama il numero verde 800 480110.">
-<link rel="stylesheet" href="../assets/css/wireframe.css?v=526">
+<link rel="stylesheet" href="../assets/css/wireframe.css?v=535">
 </head>
 <body data-fonte="/servizi/noleggio-macchine/">
 
@@ -92,14 +92,22 @@
       <span class="block-id">BLOCCO 4 · Le formule e le durate</span>
       <h2>Le formule e le durate</h2>
       <p class="wordcount">LUNGHEZZA PREVISTA · 200–350 PAROLE</p>
-      <p>Il noleggio Socaf ha due formule: a breve termine, per esigenze occasionali o temporanee, e a lungo termine. Per scegliere la formula adatta alla tua esigenza chiama il numero verde 800 480110.</p>
-      <div class="table-scroll">
-        <table class="specs">
-          <thead><tr><th style="width:26%">Formula</th><th style="white-space:normal">Durata</th><th style="white-space:normal">Cosa comprende</th></tr></thead>
+      <p>Il noleggio Socaf ha due formule: a breve termine, per esigenze occasionali o temporanee, e a lungo termine. Per scegliere la formula adatta alla tua esigenza chiama il numero verde <a class="tel-verde" href="tel:800480110" data-modifica="8.1">800 480110</a>.</p>
+      <!-- 10/12/2026 (punto 8): solo due formule (niente noleggio stagionale), affiancate -->
+      <div class="formule-due" data-modifica="8.2">
+        <div class="fdue fdue-breve"><span class="kicker">Formula 1</span><h3>Noleggio a breve termine</h3><p class="fdue-durata">Da 1 giorno a 6 mesi</p><p>Per esigenze occasionali o temporanee: un picco di lavoro, un cantiere, una prova prima dell'acquisto.</p></div>
+        <div class="fdue fdue-lungo"><span class="kicker">Formula 2</span><h3>Noleggio a lungo termine</h3><p class="fdue-durata">Da 24 a 60 mesi</p><p>Per un uso continuativo, con un canone costante e consegna e manutenzione comprese.</p></div>
+      </div>
+      <!-- 10/12/2026 (punto 8.3): righe e colonne invertite; si confrontano i servizi delle due formule (screenshot Basecamp del 02/12) -->
+      <div class="table-scroll tabella-formule" data-modifica="8.3">
+        <table class="specs specs-formule">
+          <caption class="sr-only">Cosa comprendono le due formule di noleggio</caption>
+          <thead><tr><th scope="col">Cosa comprende</th><th scope="col">Breve termine</th><th scope="col">Lungo termine</th></tr></thead>
           <tbody>
-            <tr><th>Noleggio a breve termine</th><td style="white-space:normal">Da 1 giorno a 6 mesi</td><td style="white-space:normal">Formazione all'uso e assistenza con i materiali di consumo</td></tr>
-            <tr><th>Noleggio stagionale</th><td style="white-space:normal">[da definire]</td><td style="white-space:normal">[da definire]</td></tr>
-            <tr><th>Noleggio a lungo termine</th><td style="white-space:normal">Da 24 a 60 mesi</td><td style="white-space:normal">Consegna, formazione all'uso, assistenza con i materiali di consumo e manutenzione</td></tr>
+            <tr><th scope="row">Consegna</th><td class="no">No</td><td class="si">Sì</td></tr>
+            <tr><th scope="row">Formazione all'uso</th><td class="si">Sì</td><td class="si">Sì</td></tr>
+            <tr><th scope="row">Assistenza (inclusi materiali di consumo)</th><td class="si">Sì</td><td class="si">Sì</td></tr>
+            <tr><th scope="row">Manutenzione</th><td class="no">No</td><td class="si">Sì</td></tr>
           </tbody>
         </table>
       </div>
@@ -141,6 +149,15 @@
             <p class="card-desc">Si noleggiano lavamoquette, lavatappezzeria e lavatessuti.</p>
             <span class="card-meta"><span class="openpoint">OP-02 · indirizzo da confermare</span></span>
             <a class="card-link" href="05-noleggio-famiglia.html" data-url="/noleggio/lavamoquette/">Vedi</a></div></article>
+        <!-- 10/12/2026 (punto 8.4): due pagine nuove, stessa impostazione delle altre -->
+        <article class="card" data-modifica="8.4"><div class="card-media foto"><img src="../assets/images/categorie/fam-lavatrici.jpg" alt="Prodotti Socaf nello showroom (immagine segnaposto)" loading="lazy"></div>
+          <div class="card-body"><span class="card-name">Noleggio lavatrici</span>
+            <p class="card-desc" data-da-scrivere="noleggio-lavatrici-card">Si noleggiano lavatrici, lavacentrifughe ed essiccatoi professionali.</p>
+            <a class="card-link" href="05-noleggio-famiglia.html?fam=lavatrici" data-url="/noleggio/lavatrici/">Vedi</a></div></article>
+        <article class="card" data-modifica="8.4"><div class="card-media foto"><img src="../assets/images/categorie/fam-lavastoviglie.jpg" alt="Prodotti Socaf nello showroom (immagine segnaposto)" loading="lazy"></div>
+          <div class="card-body"><span class="card-name">Noleggio lavastoviglie</span>
+            <p class="card-desc" data-da-scrivere="noleggio-lavastoviglie-card">Si noleggiano lavastoviglie, lavabicchieri, lavapiatti e lavaoggetti professionali.</p>
+            <a class="card-link" href="05-noleggio-famiglia.html?fam=lavastoviglie" data-url="/noleggio/lavastoviglie/">Vedi</a></div></article>
       </div>
       <div class="notice" style="margin-top:18px">
         <p class="mb0 small"><span class="openpoint">OP-03</span>
@@ -212,7 +229,7 @@
     <section class="block">
       <span class="block-id">BLOCCO 8 · Dove ritirare e consegnare — le 5 sedi</span>
       <h2>Le nostre sedi</h2>
-      <div data-sedi="Osio Sotto è la sede principale e sta sempre per prima."></div>
+      <div data-sedi="" data-modifica="8.5"></div>
     </section>
     <div class="devnote">
       <div class="dn-h">DEV NOTE 38 — Blocco sedi</div>
@@ -303,10 +320,11 @@
 </div>
 
 <footer data-footer></footer>
-<script src="../assets/js/catalogo.js?v=142"></script>
-<script src="../assets/js/testi.js?v=126"></script>
+<script src="../assets/js/catalogo.js?v=144"></script>
+<script src="../assets/js/testi.js?v=128"></script>
 <script src="../assets/js/bclean.js?v=4"></script>
-<script src="../assets/js/testi-pagine.js?v=4"></script>
-<script src="../assets/js/wireframe.js?v=385"></script>
+<script src="../assets/js/testi-pagine.js?v=11"></script>
+<script src="../assets/js/wireframe.js?v=398"></script>
+<script src="../assets/js/revisione.js?v=8"></script>
 </body>
 </html>

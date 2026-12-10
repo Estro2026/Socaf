@@ -27,16 +27,15 @@
     { label: 'Macchine', type: 'drop', note: 'Nessuna pagina propria', items: [
       ['Lavapavimenti', '/lavapavimenti/'], ['Spazzatrici', '/spazzatrici/'],
       ['Idropulitrici', '/idropulitrici/'], ['Aspiratori', '/aspiratori/'],
-      ['Robot', '/robot/'], ['Lavastoviglie', '/lavastoviglie/'], ['Macchine del ghiaccio', '/macchine-del-ghiaccio/'],
+      ['Robot', '/robot/'], ['Lavastoviglie', '/lavastoviglie/'],
       ['Lavatrici', '/lavatrici/'],
       ['Altri macchinari', '/altri-macchinari/']
     ]},
     { label: 'Noleggio', type: 'flat', href: '/noleggio/' },
-    /* settori in ordine alfabetico; Officine e Edilizia sono dentro il macrosettore Industria (richiesta Socaf, novembre 2026) */
+    /* settori in ordine alfabetico; 10/12/2026 (punto 9): Officine ed Edilizia escono, sono comprese in Industria */
     { label: 'Settori', type: 'drop', note: 'Nessuna pagina nel menu', items: [
       ['Sanità', '/settori/assistenza-sociosanitaria/'], ['Ho.Re.Ca.', '/settori/horeca/'],
       ['Imprese di pulizia', '/settori/imprese-di-pulizia/'], ['Industria', '/settori/industria/'],
-      ['Officine e metalmeccanica', '/settori/officine-metalmeccanica/', 1], ['Edilizia e cantieri', '/settori/edilizia-cantieri/', 1],
       ['Logistica', '/settori/logistica/'], ['Pubblica Amministrazione', '/settori/pubblica-amministrazione/'],
       ['Retail', '/settori/retail/']
     ]},
@@ -48,7 +47,7 @@
     ]},
     { label: 'Azienda', type: 'drop', note: 'Nessuna pagina propria', items: [
       ['Chi siamo', '/azienda/chi-siamo/'], ['Innovazione tecnologica', '/azienda/innovazione-tecnologica/'],
-      ['Il nostro impegno', '/azienda/il-nostro-impegno/'], ['Referenze', '/azienda/referenze/'], ['Certificazioni', '/azienda/certificazioni/'],
+      ['Il nostro impegno', '/azienda/il-nostro-impegno/'], ['Certificazioni', '/azienda/certificazioni/'],
       ['Lavora con noi', '/azienda/lavora-con-noi/'], ['Contatti', '/contatti/']
     ]}
   ];
@@ -105,7 +104,8 @@
   }
   function param(n) {
     var m = location.search.match(new RegExp('[?&]' + n + '=([^&]*)'));
-    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+    if (!m) return '';
+    try { return decodeURIComponent(m[1].replace(/\+/g, ' ')); } catch (e) { return m[1]; }
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
@@ -170,17 +170,17 @@
       '</div>' +
       '<div class="footer-grid">' +
       '<div><h4>Dove siamo</h4><ul>' +
-      SEDI.map(function (s) { return '<li>' + a('/sedi/' + s.slug + '/', (s.slug === 'osio-sotto' ? 'Bergamo' : s.city) + (s.main ? ' <span class="f-tag">sede principale</span>' : '')) + '</li>'; }).join('') +
+      SEDI.map(function (s) { return '<li>' + a('/sedi/' + s.slug + '/', (s.slug === 'osio-sotto' ? 'Bergamo' : s.city) + ''/* 10/12/2026: « sede principale » tolta come nella consegna del copywriter */) + '</li>'; }).join('') +
       '</ul></div>' +
       '<div><h4>Catalogo</h4><ul>' +
-      (CAT ? Object.keys(CAT.FAMIGLIE) : ['lavapavimenti','spazzatrici','idropulitrici','aspiratori','robot','lavastoviglie','macchine-del-ghiaccio','lavatrici','altri-macchinari']).map(function (f) {
+      (CAT ? Object.keys(CAT.FAMIGLIE) : ['lavapavimenti','spazzatrici','idropulitrici','aspiratori','robot','lavastoviglie','lavatrici','altri-macchinari']).map(function (f) {
         return '<li>' + a('/' + f + '/', CAT && CAT.FAMIGLIE[f] ? CAT.FAMIGLIE[f].nome : f) + '</li>';
       }).join('') +
       '<li>' + a('/prodotti-per-la-pulizia/', 'Detergenti, attrezzature e consumabili') + '</li></ul></div>' +
       '<div><h4>Formule e servizi</h4><ul>' +
       '<li>' + a('/noleggio/', 'Noleggio') + '</li><li>' + a('/usato/', 'Usato garantito') + '</li>' +
       '<li>' + a('/servizi/', 'Servizi') + '</li><li>' + a('/settori/', 'Settori') + '</li>' +
-      '<li>' + a('/azienda/referenze/', 'Referenze') + '</li><li>' + a('/azienda/certificazioni/', 'Certificazioni') + '</li><li>' + a('/news/', 'Approfondimenti') + '</li>' +
+      '<li>' + a('/azienda/certificazioni/', 'Certificazioni') + '</li><li>' + a('/news/', 'Approfondimenti') + '</li>' +
       '<li>' + a('/contatti/', 'Contatti') + '</li>' +
       '<li>' + a('/azienda/lavora-con-noi/', 'Lavora con noi · posizioni aperte') + '</li></ul></div>' +
       '<div><h4>I marchi del gruppo</h4><ul>' +
@@ -200,13 +200,12 @@
   }
 
   function blocoSedi(escludi) {
-    /* Elenco statico: un Listing Grid del CPT `sede`, nessun filtro e nessuna
-       interazione. La sede principale è la prima e più larga. */
-    return '<div class="sedi">' + SEDI.filter(function (s) { return s.slug !== escludi; }).map(function (s) {
-      return '<div class="sede' + (s.main ? ' is-main' : '') + '">' +
-        '<div class="main-flag' + (s.main ? '' : ' alt') + '">' + (s.main ? 'Sede principale' : 'Sede del gruppo') + '</div>' +
+    /* Elenco statico: un Listing Grid del CPT `sede`, nessun filtro e nessuna interazione.
+       10/12/2026 (punti 2.6 e 8.5): schede semplificate, identiche ovunque: provincia, indirizzo, telefono, e-mail, « Vedi la sede ».
+       Niente più badge sede principale / sede del gruppo, ragione sociale, loghi di Bottoni e Tecno Clean; tutte le schede uguali. */
+    return '<div class="sedi sedi-semplici">' + SEDI.filter(function (s) { return s.slug !== escludi; }).map(function (s) {
+      return '<div class="sede">' +
         '<div class="city">' + esc(s.city) + '</div>' +
-        '<div class="co">' + esc(s.co) + '</div>' +
         '<address>' + esc(s.addr) + '</address>' +
         '<p class="sede-rec"><a href="tel:' + s.tel.replace(/\s/g, '') + '">' + esc(s.tel) + '</a>' +
         '<a href="mailto:' + s.mail + '">' + s.mail + '</a></p>' +
@@ -218,6 +217,8 @@
   /* nome e descrizione di una macchina che cambiano secondo la pagina:
      m.per = { D2: { desc: '…' }, 'D1:<scheda>': { … }, scheda: { … } }; null = senza descrizione; gialli = testi DA SOCAF */
   var GIALLO = 'background:#fff176;outline:2px solid #f9a825';
+  /* 10/12/2026: segno di una parte TOLTA dalle modifiche di struttura (si vede solo con i segni di revisione accesi) */
+  function tolto(punto, testo) { return '<p class="rev-tolto" data-modifica="' + punto + '">Tolto: ' + esc(testo) + '</p>'; }
   function perM(m, d) {
     var b = document.querySelector('[data-devbar]'), c = d || (b ? b.getAttribute('data-code') : '');
     var q = decodeURIComponent((location.search.match(/=([^&]*)/) || [])[1] || '');
@@ -243,7 +244,9 @@
         (m.noleggio ? '<span class="tag tag-nol">Noleggio</span>' : '') +
         (m.usata ? '<span class="tag tag-usa">Usato</span>' : '') + '</div>';
     }
-    return '<article class="card">' + img + '<div class="card-body">' +
+    /* 10/12/2026: card nuove o spostate dalle modifiche di struttura = segno « da approvare » (revisione.js) */
+    var mod = m.daApprovare || m.nuovo;
+    return '<article class="card"' + (mod ? ' data-modifica="' + mod + '"' : '') + '>' + img + '<div class="card-body">' +
       '<span class="card-name"' + gialloM(m, 'nome') + '>' + esc(testoM(m, 'nome')) + '</span>' +
       (testoM(m, 'desc') != null ? '<p class="card-desc"' + gialloM(m, 'desc') + '>' + esc(testoM(m, 'desc')) + '</p>' : '') + tags +
       '<a class="card-link" href="' + route(m.url) + '" data-url="' + m.url + '" title="' + m.url + '">Vedi</a>' +
@@ -370,6 +373,26 @@
      e restano allineati. Nel sito vero: widget Google Maps con marcatori multipli (DEV NOTE 112). */
   var COORD_SEDI = { 'osio-sotto': [45.6386, 9.6012], 'brescia': [45.4703, 10.3009], 'milano': [45.5146, 9.0543],
     'verona': [45.4947, 10.8558], 'pordenone': [45.9808, 12.7013] };
+  /* Contatti (13.3): chiamata dopo il disegno delle schede delle sedi */
+  function sediSottoMappa() {
+    var box = document.querySelector('.sedi-mappa .mappa-sedi'); if (!box) return;
+    /* Contatti (13.3): le schede delle sedi sotto la mappa, da ovest a est come i marcatori; scheda e marcatore si accendono insieme */
+    var wrapSM = box.closest('.sedi-mappa');
+    if (wrapSM) {
+      var sedi = wrapSM.querySelector('.sedi');
+      var slugDi = function (card) { var l = card.querySelector('[data-url^="/sedi/"]'); return l ? l.getAttribute('data-url').split('/')[2] : ''; };
+      if (sedi) {
+        [].slice.call(sedi.children).sort(function (x, y) { return ((COORD_SEDI[slugDi(x)] || [0, 0])[1]) - ((COORD_SEDI[slugDi(y)] || [0, 0])[1]); })
+          .forEach(function (card) { card.setAttribute('data-sede', slugDi(card)); sedi.appendChild(card); });
+      }
+      var accendi = function (slug, si) {
+        wrapSM.querySelectorAll('[data-sede="' + slug + '"]').forEach(function (e) { e.classList.toggle('is-attiva', si); });
+        box.classList.toggle('ha-attiva', si);
+      };
+      ['mouseover', 'focusin'].forEach(function (ev) { wrapSM.addEventListener(ev, function (e) { var t = e.target.closest && e.target.closest('[data-sede]'); if (t) accendi(t.getAttribute('data-sede'), true); }); });
+      ['mouseout', 'focusout'].forEach(function (ev) { wrapSM.addEventListener(ev, function (e) { var t = e.target.closest && e.target.closest('[data-sede]'); if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) accendi(t.getAttribute('data-sede'), false); }); });
+    }
+  }
   function renderMappaSedi() {
     /* scheda sede · « Come arrivare »: Google Maps sull'indirizzo della sede (embed senza chiave API) */
     var phSede = document.querySelector('.ph-map[data-mappa-sede]');
@@ -387,10 +410,15 @@
     }
     var ph = document.querySelector('.ph-map[data-mappa-sedi]');
     if (!ph) return;
-    var CENTRO = [42.1, 12.6];   /* centro dell'Italia, così entra tutta la penisola */
+    /* 10/12/2026 (punto 13.1): mappa più vicina, inquadrata sulle cinque sedi (prima: tutto il Nord Italia, zoom 7).
+       Centro e zoom si calcolano dal riquadro che contiene le sedi, con lo spazio per le etichette dei marcatori. */
+    var lat = [], lon = [];
+    Object.keys(COORD_SEDI).forEach(function (k) { lat.push(COORD_SEDI[k][0]); lon.push(COORD_SEDI[k][1]); });
+    var NORD = Math.max.apply(null, lat), SUD = Math.min.apply(null, lat), OVEST = Math.min.apply(null, lon), EST = Math.max.apply(null, lon);
+    var CENTRO = [(NORD + SUD) / 2 + 0.12, (OVEST + EST) / 2];   /* un po' più a nord: le etichette stanno sopra i marcatori */
     var box = document.createElement('div');
     box.className = 'mappa-sedi';
-    box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Mappa delle cinque sedi Socaf');
+    box.setAttribute('data-modifica', '13.1'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Mappa delle cinque sedi Socaf');
     ph.replaceWith(box);
     function merc(lat, lon, z) {
       var s = 256 * Math.pow(2, z), r = lat * Math.PI / 180;
@@ -399,20 +427,20 @@
     var zoomFatto = null;
     function disegna() {
       var w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
-      /* zoom più alto che contiene tutta l'Italia (lat 36.6–47.1, lon 6.6–18.6) */
-      var z = 7;
-      while (z > 3) {
-        var a = merc(47.1, 6.6, z), b = merc(36.6, 18.6, z);
-        if (b[0] - a[0] <= w * 1.02 && b[1] - a[1] <= h * 1.02) break;
+      /* zoom più alto (al massimo 9) in cui le cinque sedi stanno nel riquadro, lasciando ai lati lo spazio delle etichette */
+      var z = 9;
+      while (z > 4) {
+        var p = merc(NORD, OVEST, z), q = merc(SUD, EST, z);
+        if (q[0] - p[0] <= w - Math.min(140, w * .15) && q[1] - p[1] <= h - Math.min(130, h * .3)) break;
         z--;
       }
       if (z !== zoomFatto) {
-        zoomFatto = z;
-        box.innerHTML = '<iframe title="Mappa Google dell\'Italia con le sedi Socaf" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" ' +
-          'src="https://maps.google.com/maps?ll=' + CENTRO[0] + ',' + CENTRO[1] + '&z=' + z + '&t=m&hl=it&output=embed"></iframe>' +
+        zoomFatto = z; box.setAttribute('data-zoom', z);
+        box.innerHTML = '<iframe title="Mappa Google del Nord Italia con le sedi Socaf" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1" ' +
+          'src="https://maps.google.com/maps?ll=' + CENTRO[0].toFixed(4) + ',' + CENTRO[1].toFixed(4) + '&z=' + z + '&t=m&hl=it&output=embed"></iframe>' +
           SEDI.map(function (s) {
             return COORD_SEDI[s.slug] ? '<a class="mappa-pin' + (s.main ? ' is-main' : '') + '" data-sede="' + s.slug + '" href="' + route('/sedi/' + s.slug + '/') + '" data-url="/sedi/' + s.slug + '/" aria-label="Sede di ' + esc(s.city) + '">' +
-              '<span class="mappa-punto" aria-hidden="true"></span><span class="mappa-nome">' + esc(s.city) + (s.main ? ' <small>sede principale</small>' : '') + '</span></a>' : '';
+              '<span class="mappa-punto" aria-hidden="true"></span><span class="mappa-nome">' + esc(s.city) + '' + '</span></a>' : '';
           }).join('');
       }
       var c = merc(CENTRO[0], CENTRO[1], z);
@@ -423,6 +451,7 @@
       });
     }
     disegna();
+    if (window.ResizeObserver) new ResizeObserver(function () { disegna(); }).observe(box);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(disegna, 150); });
   }
 
@@ -528,7 +557,7 @@
   /* Pagina Certificazioni (revisione 04/11/2026): sigilli in alto, ISO 9001 in evidenza con il certificato,
      poi tre gruppi. Solo per ISO 9001 c'è un documento: le altre voci dichiarano che gli estremi vanno confermati. */
   var CERT_GRUPPI = [
-    { t: 'Ambiente e sicurezza', ids: ['iso-14001', 'iso-45001'] },
+    /* 10/12/2026 (C.2): ISO 14001 e 45001 tolte come nella consegna del copywriter — DA APPROVARE */
     { t: 'Prodotti', ids: ['ecolabel'] }
   ];
   function certSigillo(c, grande) {
@@ -555,14 +584,14 @@
     var az = (c.link || []).map(function (l) { return a(l[1], l[0], 'cert-link'); });
     return '<article class="cert-card" id="' + c.id + '">' + certSigillo(c) +
       '<div class="cert-corpo"><h3>' + esc(c.nome) + '</h3><p class="cert-sub">' + esc(c.sub) + '</p><p>' + esc(c.testo) + '</p>' +
-      '<p class="cert-stato cert-da">[DA CONFERMARE: estremi e certificato]</p>' +
+      '<p class="cert-stato cert-da"></p>' +
       (az.length ? '<p class="cert-azioni">' + az.join('') + '</p>' : '') + '</div></article>';
   }
   function righeCertificazioni() {
     var per = function (id) { return CERT.filter(function (c) { return c.id === id; })[0]; };
     return '<div class="row row-cert"><section class="block">' +
       '<span class="block-id">BLOCCO · Le certificazioni — <span class="cond">richiesta Socaf, novembre 2026</span></span>' +
-      '<nav class="cert-sigilli" aria-label="Le certificazioni">' + CERT.map(function (c) {
+      '<nav class="cert-sigilli" aria-label="Le certificazioni">' + CERT.filter(function (c) { return !/^iso-(14001|45001)$/.test(c.id); }).map(function (c) {
         return '<a class="cert-sigillo" href="#' + c.id + '">' + certSigillo(c) + '<span>' + esc(c.nome) + '</span></a>';
       }).join('') + '</nav>' +
       certFeature(per('iso-9001')) +
@@ -619,13 +648,15 @@
       (home ? '<p class="fusione-cta"><a class="btn btn-primary" href="' + route('/azienda/chi-siamo/') + '#integrazione" data-url="/azienda/chi-siamo/#integrazione">Scopri chi siamo</a></p>'
             : '<p><span class="todo">Il percorso di fusione è stato annunciato il 21 maggio 2025.</span></p>') +
       '</div>' +
-      '<div class="fusione-stage" role="img" aria-label="Socaf, Bottoni e Tecno Clean si uniscono in un\'unica azienda">' +
+      /* 10/12/2026 (punto 2.4): bolla Socaf in primo piano e più grande (classe fusione-socaf) */
+      '<div class="fusione-stage fusione-socaf" role="img" aria-label="Socaf, Bottoni e Tecno Clean si uniscono in un\'unica azienda"' + (home ? ' data-modifica="2.4"' : '') + '>' +
       '<span class="fc fc-1"><img src="' + BASE + 'assets/logo/socaf21-payoff-rgb-white.svg" alt=""></span>' +
       '<span class="fc fc-2"><img src="' + BASE + 'assets/logo/bottoni-bianco.svg" alt=""></span>' +
       '<span class="fc fc-3"><img src="' + BASE + 'assets/logo/tecnoclean-bianco.svg" alt=""></span>' +
       '<span class="fc-core"><b>1</b><small>azienda dal<br>1° gennaio 2027</small></span></div>' +
       '<div class="fusione-dati">' +
-      '<p class="dato"><small>Oltre</small><b data-count="50000">50.000</b><span>clienti attivi</span></p>' +
+      /* 10/12/2026: « Oltre » tolto come nella consegna del copywriter (C.1) */
+      '<p class="dato" data-modifica="C.1"><b data-count="50000">50.000</b><span>clienti attivi</span></p>' +
       '<p class="dato"><b data-count="5">5</b><span>sedi tra Lombardia,<br>Veneto e Friuli</span></p>' +
       '<p class="dato"><b data-count="3">3</b><span>' + (home ? 'storie: 1982, 1983, 1992' : 'storie, un\'unica azienda') + '</span></p>' +
       (home ? '<p class="dato-nota"><span class="todo"></span></p>' : '') + '</div>' +
@@ -776,7 +807,8 @@
 
     var tFam = tp('famiglia');
     set('[data-sub-crumb-fam]', a('/' + s.fam + '/', tFam !== undefined ? tpHtml(tFam) : fam.nome));
-    tpSet('[data-sub-crumb]', 'briciola', esc(fam.nuova ? s.nome : fam.nome + ' ' + s.nome.toLowerCase()));
+    tpSet('[data-sub-crumb]', 'briciola', esc(fam.nuova || s.nuovo ? s.nome : fam.nome + ' ' + s.nome.toLowerCase()));
+    if (s.nuovo) { var h1n = document.querySelector('h1'); if (h1n) h1n.setAttribute('data-modifica', s.nuovo); }
     tpSet('[data-sub-h1]', 'h1', esc(s.h1));
     var CS = COPY_UX_SUB[key];
     if (CS) {
@@ -792,6 +824,8 @@
     tpSet('[data-sub-intro]', 'intro', CS ? segnaposto(esc(CS.intro)) : esc(fam.intro));
     tpSet('[data-sub-h2]', 'h2', CS ? esc(CS.h2) : fam.nuova ? esc(s.h1) : 'Le ' + esc(fam.nome.toLowerCase()) + ' ' + esc(s.nome.toLowerCase()));
     set('[data-sub-list]', list.map(cardMacchina).join(''));
+    /* sottocategoria in attesa di prodotti (Macchine del ghiaccio): riquadro giallo del copywriter */
+    if (!list.length) { var sl = document.querySelector('[data-sub-list]'); if (sl) { sl.className = ''; sl.innerHTML = riquadro('Elenco dei prodotti: da fornire.', 'elencoProdotti'); } }
     set('[data-sub-count]', list.length ? list.length + (list.length === 1 ? ' macchina' : ' macchine') : 'Prodotti da definire');
     tpSet('[data-sub-approf]', 'approfondimento', CS ? esc(CS.h2Approf) : 'Come si sceglie: ' + esc(s.h1.toLowerCase()));
     set('[data-sub-faq-title]', 'Domande frequenti');
@@ -799,7 +833,9 @@
                                     : 'LUNGHEZZA PREVISTA · 200–300 PAROLE — sottocategoria senza domanda misurabile');
     document.querySelectorAll('[data-sub-skel]').forEach(function (el, i) {
       el.dataset.lines = s.lungo ? [6, 7, 6, 7, 5][i % 5] : [5, 5, 4][i % 3];
-      if (!s.lungo && i > 2) el.closest('[data-sub-par]') && el.closest('[data-sub-par]').remove();
+      /* 10/12/2026: si tengono tante sezioni quante ne ha scritte il copywriter (es. Macchine del ghiaccio: 5) */
+      var nSez = (tp('sezioni') || []).length;
+      if (!s.lungo && i > Math.max(2, nSez - 1)) el.closest('[data-sub-par]') && el.closest('[data-sub-par]').remove();
     });
     set('[data-sub-siblings]', fratelli.map(function (f) {
       var t = CAT.SOTTO[f];
@@ -826,7 +862,7 @@
       intro: 'Le lavapavimenti Socaf aspirano i liquidi e lasciano il pavimento asciutto e pulito in una sola passata. Sono macchine professionali progettate per grandi superfici, come magazzini, fabbriche, centri commerciali e altri ambienti industriali: silenziose, efficaci e veloci. Socaf offre inoltre un servizio di consulenza che consente di identificare la lavasciuga pavimenti professionale adatta a ogni cliente.',
       h2Sub: 'Tipi di lavasciuga pavimenti',
       h2Approf: 'Qual è la miglior lavapavimenti?',
-      alt: { 'lavapavimenti/lavapavimenti-combinate': 'Lavapavimenti combinate', 'lavapavimenti/i-mop': 'Lavasciuga i-mop Socaf' },
+      alt: { 'lavapavimenti/lavapavimenti-combinate': 'Lavapavimenti combinate', 'lavapavimenti/lavapavimenti-verticali': 'Lavasciuga i-mop Socaf' },
       schede: [
         { h: 'Cinque tipologie', b: ['La lavapavimenti giusta dipende dalla superficie e dall\'ambiente da pulire. Socaf propone cinque tipologie: piccole e verticali per gli spazi ristretti, uomo a terra e uomo a bordo per le grandi superfici, combinate per spazzare e lavare nello stesso passaggio.'] },
         { h: null, b: ['Le lavapavimenti piccole servono per la pulizia quotidiana di superfici ridotte, dove lavare a mano è faticoso. Lavano pavimenti di cucine, bagni, corridoi e aree di passaggio in uffici, negozi, ristoranti, hotel e ospedali. Compatte e leggere, si manovrano negli spazi stretti e raggiungono angoli e zone difficili da pulire con altri strumenti, così gli ambienti restano puliti e accoglienti per visitatori e clienti.'] },
@@ -929,10 +965,10 @@
           'Le monospazzole sono disponibili anche a noleggio e usate, con garanzia da 3 a 12 mesi sull\'usato.'] },
         { h: null, b: ['Le vasche lavapezzi ad alta pressione lavano pezzi di varie dimensioni e di diversi settori merceologici. Nelle officine si usano per lavare i prodotti prima della consegna al cliente.',
           'Il processo di lavaggio si sceglie con i consulenti Socaf, dopo un\'analisi delle tue esigenze. Tra i processi c\'è il lavaggio ad acqua calda con detergenti biodegradabili o ad acqua fredda, meccanico o manuale.',
-          'Scopri tutti i modelli di vasche lavapezzi.'] },
+          /* C.5: tolta « Scopri tutti i modelli di vasche lavapezzi. » */] },
         { h: null, b: ['La lavatappezzeria professionale tratta ogni tipo di moquette e unisce due funzioni: estrae lo sporco, sciogliendo con il vapore quello più difficile, e lava i tessuti con la spazzolatura.',
-          'È indicata per i grandi ambienti e, negli autolavaggi, per la pulizia degli interni auto.',
-          'Scopri tutti i modelli per moquette, tessuti e interni auto.'] },
+          'È indicata per i grandi ambienti e, negli autolavaggi, per la pulizia degli interni auto.'
+          /* C.5: tolta « Scopri tutti i modelli per moquette, tessuti e interni auto. » */] },
         { h: null, b: ['I generatori di vapore Socaf igienizzano e puliscono senza bagnare, con vapore fino a 180 °C. Sono indicati per la pulizia e disinfezione degli ambienti industriali.'] },
         { h: null, b: ['La pulizia periodica dei pannelli fotovoltaici ne mantiene l\'efficienza nel tempo ed evita una perdita di resa dall\'8% al 30%.',
           'Si lavano senza detergenti: l\'acqua purificata o demineralizzata evita i residui calcarei.'] },
@@ -994,7 +1030,9 @@
     set('[data-fam-h2]', C.h2Sub ? esc(C.h2Sub) : f.titoli ? esc(f.titoli.tip) : 'Le tipologie di ' + esc(f.plur || f.nome.toLowerCase()));
     set('[data-fam-subs]', subs.map(function (sk) {
       var s = CAT.SOTTO[sk], n = (CAT.MACCHINE[sk] || []).length;
-      return '<article class="card">' + (FOTO_SOTTO[sk] ? '<div class="card-media foto"><img src="' + BASE + 'assets/images/categorie/sub-' + sk.split("/")[1] + '.jpg" alt="' + esc((C.alt && C.alt[sk]) || s.h1) + '" loading="lazy"></div>' : '<div class="card-media ph ph-wide">Immagine sottocategoria</div>') +
+      /* 10/12/2026 (punto 7): immagine rappresentativa delle lavatappezzerie = modello SABRINA */
+      var fotoSabrina = sk === 'altri-macchinari/lavatappezzeria' ? '<div class="card-media foto" data-modifica="7.4"><img src="https://www.datocms-assets.com/60899/1770047059-sabrina.png?auto=format&w=788" alt="Lavatappezzeria SABRINA" loading="lazy" style="width:100%;height:100%;object-fit:contain"></div>' /* foto da socaf.it (collegata, non scaricata) */ : '';
+      return '<article class="card"' + (s.nuovo ? ' data-modifica="' + s.nuovo + '"' : '') + '>' + (fotoSabrina ? fotoSabrina : FOTO_SOTTO[sk] ? '<div class="card-media foto"><img src="' + BASE + 'assets/images/categorie/sub-' + sk.split("/")[1] + '.jpg" alt="' + esc((C.alt && C.alt[sk]) || s.h1) + '" loading="lazy"></div>' : '<div class="card-media ph ph-wide">Immagine sottocategoria</div>') +
         '<div class="card-body"><span class="card-name">' + esc(s.h1) + '</span>' +
         '<span class="card-meta">' + (n ? n + (n === 1 ? ' macchina' : ' macchine') : 'Prodotti da definire') + '</span>' +
         '<a class="card-link" href="' + route('/' + sk + '/') + '" data-url="/' + sk + '/">Vedi tutte</a></div></article>';
@@ -1140,7 +1178,7 @@
      .formule, così valgono le stesse regole e la stessa gelatina della home. */
   /* sottocategorie con una fotografia reale (assets/STATICHE → assets/images/categorie) */
   var FOTO_SOTTO = { 'lavapavimenti/lavapavimenti-piccole': 1, 'lavapavimenti/lavapavimenti-uomo-terra': 1,
-    'lavapavimenti/lavapavimenti-uomo-bordo': 1, 'lavapavimenti/lavapavimenti-combinate': 1, 'lavapavimenti/i-mop': 1,
+    'lavapavimenti/lavapavimenti-uomo-bordo': 1, 'lavapavimenti/lavapavimenti-combinate': 1, 'lavapavimenti/lavapavimenti-verticali': 1,
     'spazzatrici/spazzatrici-uomo-terra': 1, 'spazzatrici/spazzatrici-uomo-bordo': 1,
     'idropulitrici/idropulitrici-ad-acqua-fredda': 1,
     /* Famiglie nuove: foto Socaf generiche (scaffali prodotti), SEGNAPOSTO in attesa di foto delle macchine */
@@ -1378,7 +1416,7 @@
 
   /* ======================================================================
      5c · TESTI DELLE PAGINE — assets/js/testi-pagine.js
-     Chiave = indirizzo della pagina sul sito nuovo (« /lavapavimenti/i-mop/ »).
+     Chiave = indirizzo della pagina sul sito nuovo (« /lavapavimenti/lavapavimenti-verticali/ »).
      Ogni testo ha un nome fisso (intro, h2, faq, sezioni…) e il modello lo legge
      mentre costruisce la pagina: niente ricerche per posizione o per testo a
      pagina montata. Un valore { giallo: '…' } esce evidenziato in giallo
@@ -1423,6 +1461,7 @@
   function tpSet(sel, nome, html) {
     var v = tp(nome);
     document.querySelectorAll(sel).forEach(function (e) {
+      e.setAttribute('data-tp', nome);   /* 10/12/2026: nome del testo, per il pennino (revisione.js) */
       if (v === undefined) { e.innerHTML = html; return; }
       e.innerHTML = tpHtml(v);
       if (tpGiallo(v)) segnaGiallo(e);
@@ -1514,11 +1553,34 @@
     "D1 /aspiratori/elettroventilatori/aspiratore-zefiro-ev-ap-560/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri elettroventilatori"]]]]}},
     "D1 /idropulitrici/idropulitrici-alte-prestazioni/idropulitrice-af-ind-200-30-ind-250-21-ind-350-18/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre idropulitrici alte prestazioni"]]]]}},
     "D1 /idropulitrici/idropulitrici-alte-prestazioni/idropulitrice-autonoma-a-benzina-blitz-cwp/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altre idropulitrici alte prestazioni"]]]]}},
-    "D1 /lavapavimenti/i-mop/lavapavimenti-i-mop-36/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
-    "D1 /lavapavimenti/i-mop/lavapavimenti-i-mop-xl/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
-    "D1 /lavapavimenti/i-mop/lavapavimenti-i-mop-xxl/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
-    "D1 /lavapavimenti/i-mop/socaf-i-mop/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-36/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xl/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xxl/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-tags":[[0,[[1,""]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-verticali/socaf-i-mop/": {"agganci":{"data-m-crumb-sub":[[0,[[0,"Verticali"]]]],"data-m-tags":[[0,[[1,""]]]],"data-m-correlate-title":[[0,[[0,"Altre lavapavimenti verticali"]]]]}},
     "D1 /lavapavimenti/lavapavimenti-uomo-terra/lavapavimenti-socaf-la-511-40-bt/": {"agganci":{"data-m-tags":[[0,[[0,"Disponibile a noleggio"]]]]}},
+    /* 10/12/2026: rimesse le toppe del copywriter che tolgono l'etichetta « Disponibile usata » (consegna 07/12, richiesta di Sara) */
+    "D1 /idropulitrici/idropulitrici-ad-acqua-calda/idropulitrice-pw-e100-12kw-24-kw/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /idropulitrici/idropulitrici-ad-acqua-calda/idropulitrice-tl-150-ts-plus/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /idropulitrici/idropulitrici-ad-acqua-calda/idropulitrici-spl-180-tsi-spl-200-tsi-spl-201-tsi/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /idropulitrici/idropulitrici-ad-acqua-fredda/idropulitrice-af-inox-200-15-200-21-250-15/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /idropulitrici/idropulitrici-autonome/idropulitrice-ad-acqua-fredda-hc-pro-10-d/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /idropulitrici/idropulitrici-autonome/idropulitrice-hc-pro-13-l-h/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /idropulitrici/idropulitrici-impianti-fissi/idropulitrici-serie-hot-modus-2015-tst-2021-tst/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-combinate/lavapavimenti-socaf-la-700-110-r/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-piccole/lavapavimenti-socaf-mini/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-piccole/lavapavimenti-socaf-viva/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-uomo-bordo/lavapavimenti-mg-pro-e-mg-pro-cylindrical/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-uomo-bordo/lavapavimenti-socaf-1020-110-b/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-uomo-bordo/lavapavimenti-uomo-a-bordo-mmg-base-e-mmg-cylindrical/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /lavapavimenti/lavapavimenti-uomo-terra/lavapavimenti-industriale-uomo-a-terra-la-430-30-la-500-30/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-stradali/spazzatrice-stradale-electra-2-0/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-stradali/spazzatrice-stradale-elettrica-electra-1-0/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-uomo-bordo/spazzatrice-pb-115e/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-uomo-bordo/spazzatrice-socaf-sp-1300/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-uomo-bordo/spazzatrice-socaf-sp-1500-e-sp-1500-sa/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-uomo-bordo/spazzatrici-pb-160e-pb-160dk/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-uomo-terra/spazzatrice-socaf-tk-506/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
+    "D1 /spazzatrici/spazzatrici-uomo-terra/spazzatrice-socaf-tk-706/": {"agganci":{"data-m-tags":[[0,[[1,""]]]]}},
     "D1 /lavastoviglie/lavabicchieri/aristarco-as40-30-epi-prs-sd/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri modelli di lavabicchieri"]]]]}},
     "D1 /lavastoviglie/lavabicchieri/meiko-m-iclean-us/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri modelli di lavabicchieri"]]]]}},
     "D1 /lavastoviglie/lavapiatti/aristarco-as50-35-epi-prs-sd-s-tf/": {"agganci":{"data-m-correlate-title":[[0,[[0,"Altri modelli di lavapiatti"]]]]}},
@@ -1527,6 +1589,7 @@
     "D1 /prodotti-per-la-pulizia/bclean/ecolabel/green-clean-pavimenti-agrumi/": {"agganci":{"data-m-crumb-fam":[[0,[[0,"Bclean"]]]]}},
     "D1 /prodotti-per-la-pulizia/bclean/linea-lavanderia/b-clean-cloractive/": {"approfondimenti":null},
     "D20 /azienda/lavora-con-noi/": {"linguette":[["Crescita condivisa","Academy","Formazione continua","Onboarding","Feedback strutturati","Idea Box","Smart Working","Sede accogliente","Attenzione al territorio","Welfare aziendale","Attività extra","Entra nel team","Tecnico riparatore","Venditore tecnico commerciale","Socaf Academy Tech","Candidati",""]],"agganci":{"data-p-lede":[[0,[[0,"In Socaf lavorano oltre 130 persone in 5 sedi tra Lombardia, Veneto e Friuli. Ognuna porta competenze, passioni e storie che arricchiscono il lavoro di ogni giorno."]]]]}},
+    "D12 ": {"agganci":{"data-demo-form":[[0,[[18,": Noleggio lavapavimenti: con Socaf conviene"]]]]}},
     "D8 ": {"agganci":{"data-demo-form":[[0,[[18,": Prodotti e macchine per la pulizia per settore"]]]]}}
   };
   function chiavePagina() {
@@ -1618,6 +1681,10 @@
   /* ritocchi per pagina: testi in comune tra più pagine che cambiano in una sola, e testi DA SOCAF da
      evidenziare. Ogni voce: [tag, testo attuale dell'elemento, occorrenza, testi nuovi (0 = invariato), giallo] */
   var RITOCCHI = {
+    /* 10/12/2026: ritocchi del copywriter che tolgono un testo, rimessi (consegna 07/12) */
+    "D16 ": [["EM","tra Lombardia, Veneto e Friuli",0,[""],0]],
+    "D8 ": [["DIV","—",0,[""],0]],
+    "D9 imprese-di-pulizia": [["P","La consulenza personalizzata ti porta alla soluzione più adatta alle esigenze di ogni commessa.",0,[""],0]],
     "D1 /lavastoviglie/lavaoggetti/dihr-lp1-800/": [["H2","Altri modelli in Lavaoggetti",0,["Altri modelli di lavaoggetti"],0]],
     "D1 /lavastoviglie/lavaoggetti/dihr-lp1-s5-plus/": [["H2","Altri modelli in Lavaoggetti",0,["Altri modelli di lavaoggetti"],0]],
     "D1 /lavastoviglie/lavaoggetti/meiko-premium-class-m-iclean-pf-s/": [["H2","Altri modelli in Lavaoggetti",0,["Altri modelli di lavaoggetti"],0]],
@@ -1661,7 +1728,6 @@
     "D3 altri-macchinari": [["SPAN","7 macchine",0,["5 macchine"],0],["SPAN","Retail",0,["Industria"],0]],
     "D3 lavastoviglie": [["SPAN","Retail",0,["Ho.Re.Ca."],0],["P","A cappottina. Scheda in arrivo: contenuti da Socaf.",0,["A cappottina."],1]],
     "D3 lavatrici": [["SPAN","Essiccatoi Small Pro",0,0,1],["SPAN","Retail",0,["Ho.Re.Ca."],0]],
-    "D3 macchine-del-ghiaccio": [["SPAN","Retail",0,["Ho.Re.Ca."],0]],
     "D5 idropulitrici": [["P","",1,["[DA DEFINIRE CON SOCAF: accessori, detergenti e carburante per le macchine autonome compresi nel noleggio]"],1],["SPAN","[DA DEFINIRE CON SOCAF: accessori, detergenti e carburante per le macchine autonome compresi nel noleggio]",0,[""],0]],
     "D5 lavamoquette": [["P","",0,["[DA DEFINIRE CON SOCAF: periodicità del canone, detergente e accessori compresi nel noleggio della lavamoquette]"],1],["SPAN","[DA DEFINIRE CON SOCAF: periodicità del canone, detergente e accessori compresi nel noleggio della lavamoquette]",0,[""],0]],
     "D5 lavapavimenti": [["P","",0,["[DA DEFINIRE CON SOCAF: batterie, caricabatterie e detergente compresi nel noleggio delle lavapavimenti]"],1],["SPAN","[DA DEFINIRE CON SOCAF: batterie, caricabatterie e detergente compresi nel noleggio delle lavapavimenti]",0,[""],0]],
@@ -1724,44 +1790,43 @@
       /* Settore nuovo (richiesta Socaf, novembre 2026). Selezione di macchine = PROPOSTA, da confermare con Socaf; testi da fornire. */
       'assistenza-sociosanitaria': { nome: 'Sanità', h1: "Prodotti e macchine per la pulizia nella sanità", per: "l'assistenza sociosanitaria", in: "I prodotti più usati nella sanità",
         approf: 'La pulizia nelle strutture sanitarie', fonte: null, nuovo: true,
-        subs: ['lavatrici/fx', 'lavatrici/essiccatoi', 'lavapavimenti/lavapavimenti-uomo-terra', 'aspiratori/aspiratori-professionali', 'lavastoviglie/lavapiatti'], ref: [] },
+        subs: ['lavatrici/fx', 'lavatrici/essiccatoi', 'lavapavimenti/lavapavimenti-uomo-terra', 'aspiratori/aspiratori-professionali', 'lavastoviglie/lavapiatti'], ref: [], ordine: 'prodotti' },
       'horeca': { nome: 'Ho.Re.Ca.', h1: 'Macchine per la pulizia nel settore Ho.Re.Ca.', per: "hotel, ristoranti e bar", in: "nell'Ho.Re.Ca.",
         approf: 'La pulizia di hotel, ristoranti e bar', fonte: '/settore/macchine-per-la-pulizia-dedicate-al-settore-horeca/',
-        subs: ['lavapavimenti/lavapavimenti-piccole', 'lavapavimenti/i-mop', 'altri-macchinari/lavatappezzeria', 'altri-macchinari/generatori-di-vapore'],
-        ref: ['lupo-srl'] },
+        subs: ['lavastoviglie/lavapiatti', 'lavastoviglie/lavabicchieri', 'altri-macchinari/macchine-del-ghiaccio', 'lavapavimenti/lavapavimenti-piccole', 'lavapavimenti/lavapavimenti-verticali', 'altri-macchinari/lavatappezzeria'],
+        nuoviSubs: ['lavastoviglie/lavapiatti', 'lavastoviglie/lavabicchieri', 'altri-macchinari/macchine-del-ghiaccio'],
+        ref: [], ordine: 'prodotti' },
       'imprese-di-pulizia': { nome: 'Imprese di pulizia', h1: 'Macchine per la pulizia per imprese di pulizia', per: 'le imprese di pulizia', in: 'tra le imprese di pulizia',
         approf: 'Prodotti e servizi per le imprese di pulizia', fonte: '/settore/macchine-per-la-pulizia-dedicate-imprese-di-pulizia/',
         subs: ['lavapavimenti/lavapavimenti-uomo-terra', 'lavapavimenti/lavapavimenti-piccole', 'spazzatrici/spazzatrici-uomo-terra', 'altri-macchinari/monospazzole'],
-        ref: ['progect-srl'] },
+        ref: [], ordine: 'prodotti' },
       'industria': { nome: 'Industria', h1: 'Macchine per la pulizia industriale', per: "l'industria", in: "nell'industria",
         approf: 'Pulizie industriali con Socaf', fonte: '/settore/macchine-per-la-pulizia-dedicate-all-industria/',
         subs: ['lavapavimenti/lavapavimenti-uomo-bordo', 'aspiratori/aspiratori-industriali', 'idropulitrici/idropulitrici-ad-acqua-calda', 'aspiratori/aspiratori-certificati-atex'],
-        ref: ['amica-chips-s-p-a'] },
+        ref: [] },
       'logistica': { nome: 'Logistica', h1: 'Macchine per la pulizia nel settore logistica', per: 'la logistica', in: 'nella logistica',
         approf: 'La pulizia di capannoni e magazzini', fonte: '/settore/macchine-per-la-pulizia-dedicate-alla-logistica/',
         subs: ['lavapavimenti/lavapavimenti-uomo-bordo', 'spazzatrici/spazzatrici-uomo-bordo', 'robot/robot-spazzatrici', 'spazzatrici/spazzatrici-stradali'],
-        ref: ['xpo-logistics'] },
+        ref: [] },
       /* Settore nuovo (richiesta Socaf, novembre 2026). Selezione di macchine = PROPOSTA, da confermare con Socaf; testi da fornire. */
       'pubblica-amministrazione': { nome: 'Pubblica Amministrazione', h1: 'Macchine per la pulizia nella Pubblica Amministrazione', per: 'la Pubblica Amministrazione', in: 'nella Pubblica Amministrazione',
         approf: 'La pulizia negli enti pubblici', fonte: null, nuovo: true,
         subs: ['lavapavimenti/lavapavimenti-uomo-terra', 'spazzatrici/spazzatrici-uomo-terra', 'spazzatrici/spazzatrici-stradali', 'aspiratori/aspiratori-professionali', 'robot/robot-lavapavimenti'], ref: [] },
       'retail': { nome: 'Retail', h1: 'Macchine per la pulizia nel settore retail', per: 'il retail e la GDO', in: 'nel retail',
         approf: 'La pulizia delle superfici di vendita', fonte: '/settore/macchine-per-la-pulizia-dedicate-al-settore-retail/',
-        subs: ['lavapavimenti/lavapavimenti-uomo-terra', 'lavapavimenti/i-mop', 'robot/robot-lavapavimenti', 'spazzatrici/spazzatrici-uomo-terra'],
-        ref: ['il-gigante', 'cisalfa'] },
-      'officine-metalmeccanica': { nome: 'Officine e metalmeccanica', h1: 'Macchine per la pulizia di officine e metalmeccanica', per: 'officine e metalmeccanica', in: 'in officina',
-        approf: 'La pulizia in officina', fonte: null, nuovo: true, padre: 'industria',
-        subs: ['altri-macchinari/vasche-lavapezzi', 'aspiratori/aspiratori-per-olio-e-trucioli', 'idropulitrici/idropulitrici-ad-acqua-calda'], ref: [] },
-      'edilizia-cantieri': { nome: 'Edilizia e cantieri', h1: 'Macchine per la pulizia in edilizia e cantieri', per: 'edilizia e cantieri', in: 'in cantiere',
-        approf: 'La pulizia in cantiere', fonte: null, nuovo: true, padre: 'industria',
-        subs: ['aspiratori/aspiratori-industriali', 'idropulitrici/idropulitrici-autonome', 'spazzatrici/spazzatrici-stradali'], ref: [] }
+        subs: ['lavapavimenti/lavapavimenti-uomo-terra', 'lavapavimenti/lavapavimenti-verticali', 'robot/robot-lavapavimenti', 'spazzatrici/spazzatrici-uomo-terra'],
+        ref: [], ordine: 'prodotti' },
+      /* 10/12/2026 (punto 9): « Officine e meccanica » ed « Edilizia e cantieri » escono, compresi in Industria */
     }},
     noleggio: { param: 'fam', base: '/noleggio/', def: 'lavapavimenti', lista: {
       'lavapavimenti': { nome: 'Lavapavimenti', h1: 'Noleggio lavapavimenti e lavasciuga pavimenti', plur: 'lavapavimenti', sing: 'una lavapavimenti', famcat: 'lavapavimenti', usato: 'lavapavimenti-usate' },
       'idropulitrici': { nome: 'Idropulitrici', h1: 'Noleggio idropulitrici professionali', plur: 'idropulitrici', sing: "un'idropulitrice", famcat: 'idropulitrici', usato: 'idropulitrici-usate' },
       'spazzatrici': { nome: 'Spazzatrici', h1: 'Noleggio spazzatrici industriali', plur: 'spazzatrici', sing: 'una spazzatrice', famcat: 'spazzatrici', usato: 'spazzatrici-usate' },
       'lavamoquette': { nome: 'Lavamoquette', h1: 'Noleggio lavamoquette e lavatappezzeria', plur: 'lavamoquette', sing: 'una lavamoquette', famcat: 'altri-macchinari', usato: 'altri-macchinari-usati',
-        subs: ['altri-macchinari/lavatappezzeria'] }
+        subs: ['altri-macchinari/lavatappezzeria'] },
+      /* 10/12/2026 (punto 8.4): pagine nuove, stessa impostazione delle altre famiglie a noleggio; testi da scrivere (copywriter) */
+      'lavatrici': { nome: 'Lavatrici', h1: 'Noleggio lavatrici professionali', plur: 'lavatrici', sing: 'una lavatrice', famcat: 'lavatrici', nuovo: '8.4' },
+      'lavastoviglie': { nome: 'Lavastoviglie', h1: 'Noleggio lavastoviglie professionali', plur: 'lavastoviglie', sing: 'una lavastoviglie', famcat: 'lavastoviglie', nuovo: '8.4' }
     }},
     usato: { param: 'u', base: '/usato/', def: 'lavapavimenti-usate', lista: {
       'lavapavimenti-usate': { nome: 'Lavapavimenti usate', h1: 'Lavapavimenti industriali usate e lavasciuga usate', sing: 'una lavapavimenti', famcat: 'lavapavimenti' },
@@ -1771,8 +1836,10 @@
       'altri-macchinari-usati': { nome: 'Altri macchinari usati', h1: 'Altri macchinari usati', sing: 'una macchina', famcat: 'altri-macchinari' }
     }},
     categoria: { param: 'c', base: '/prodotti-per-la-pulizia/', def: 'detergenti-pavimenti-parquet', lista: {
+      /* 10/12/2026 (punto 10): Ecolabel per prima; via « Detergenti enzimatici »; nuova categoria Ho.Re.Ca. (prodotti oggi solo nelle linee BClean) */
+      'ecolabel': { nome: 'Ecolabel', fonte: '/prodotti-per-la-pulizia/ecolabel/' },
+      'horeca': { nome: 'Prodotti Ho.Re.Ca.', h1: 'Prodotti per la pulizia Ho.Re.Ca.', fonte: null, nuovo: '10.3', pdf: 'Nuovo catalogo Socaf' },
       'detergenti-pavimenti-parquet': { nome: 'Detergenti per pavimenti e parquet', h1: 'Detergente professionale per pavimenti e prodotti per parquet', fonte: '/prodotti-per-la-pulizia/detergenti/', pdf: 'Catalogo Detergenti 2023' },
-      'detergenti-enzimatici': { nome: 'Detergenti enzimatici', fonte: '/prodotti-per-la-pulizia/detergenti/', pdf: 'Catalogo Detergenti 2023' },
       'detergenti-disinfettanti': { nome: 'Detergenti disinfettanti e igienizzanti', fonte: '/prodotti-per-la-pulizia/detergenti/', pdf: 'Catalogo Detergenti 2023' },
       'detergenti-multiuso-sgrassanti': { nome: 'Detergenti multiuso e sgrassanti', fonte: '/prodotti-per-la-pulizia/detergenti/', pdf: 'Catalogo Detergenti 2023' },
       'detersivi-lavanderia-industriale': { nome: 'Detersivi per lavanderia industriale', fonte: null },
@@ -1782,8 +1849,7 @@
       'panni-stracci-microfibra': { nome: 'Panni, stracci e microfibra', fonte: '/prodotti-per-la-pulizia/panni-e-spugne/' },
       'carta-e-dispenser': { nome: 'Carta e dispenser', fonte: ['/prodotti-per-la-pulizia/carta/', { fonte: '/prodotti-per-la-pulizia/dispenser/', h: 'Dispenser' }] },
       'sacchi': { nome: 'Sacchi', fonte: '/prodotti-per-la-pulizia/sacchi/' },
-      'dispositivi-di-protezione-individuale': { nome: 'Dispositivi di protezione individuale', fonte: '/prodotti-per-la-pulizia/dispositivi-di-protezione-individuale/' },
-      'ecolabel': { nome: 'Ecolabel', fonte: '/prodotti-per-la-pulizia/ecolabel/' }
+      'dispositivi-di-protezione-individuale': { nome: 'Dispositivi di protezione individuale', fonte: '/prodotti-per-la-pulizia/dispositivi-di-protezione-individuale/' }
     }},
     sede: { param: 'sede', base: '/sedi/', def: 'osio-sotto', lista: {} }
   };
@@ -1878,7 +1944,7 @@
         meta: 'Noleggio idropulitrici Socaf: ad acqua fredda, ad acqua calda e autonome, con ritiro e consegna dalle cinque sedi. Chiama il numero verde 800 480110.',
         lede: 'Con il noleggio Socaf hai l\'idropulitrice professionale adatta al lavoro: ad acqua fredda o calda, con motore elettrico o a scoppio. La noleggi a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all\'uso e assistenza tecnica, con i materiali di consumo, sono incluse in entrambe le formule; nel noleggio a lungo termine anche consegna e manutenzione.',
         formule: ['Il noleggio di idropulitrici ha due formule: a breve termine, da 1 giorno a 6 mesi, e a lungo termine, da 24 a 60 mesi.',
-          'Durante il noleggio hai assistenza per tutta la durata e pronto intervento. In genere la manutenzione è compresa. Il canone è costante, senza sorprese. Con il noleggio non diventi proprietario della macchina.',
+          '',
           'Formazione all\'uso e assistenza, con i materiali di consumo, sono comprese in entrambe le formule. Il noleggio a lungo termine comprende anche consegna e manutenzione.'],
         q: [['Il noleggio di un\'idropulitrice conviene per un lavoro preciso o per un periodo limitato: hai la macchina solo quando serve, senza un investimento iniziale significativo.',
             'In officine e capannoni noleggi l\'idropulitrice per il periodo che serve e la restituisci a lavoro completato.',
@@ -1997,21 +2063,34 @@
     var grid = document.querySelector('[data-grid]');
     if (grid && CAT) {
       var subs = v.subs || (v.famcat ? CAT.sottoDiFamiglia(v.famcat) : []), list = [];
-      subs.forEach(function (sk) { list = list.concat((CAT.MACCHINE[sk] || []).slice(0, tipo === 'settore' ? 2 : 1)); });
+      subs.forEach(function (sk) {
+        var mm = (CAT.MACCHINE[sk] || []).slice(0, tipo === 'settore' ? 2 : 1);
+        /* 10/12/2026: sottocategoria ancora senza prodotti (es. macchine del ghiaccio) = una card verso la sua pagina */
+        if (!mm.length && tipo === 'settore' && CAT.SOTTO[sk]) mm = [{ url: '/' + sk + '/', nome: CAT.SOTTO[sk].nome, desc: 'Prodotti in arrivo: informazioni e materiali da Socaf.', gialli: ['desc'], sub: sk }];
+        if (v.nuoviSubs && v.nuoviSubs.indexOf(sk) > -1) mm = mm.map(function (m) { return Object.assign({}, m, { daApprovare: '9.5' }); });
+        list = list.concat(mm);
+      });
       if (tipo === 'noleggio' || tipo === 'usato') { list = []; subs.forEach(function (sk) { list = list.concat(CAT.MACCHINE[sk] || []); }); }
       grid.innerHTML = list.slice(0, 8).map(cardMacchina).join('');
     }
     /* macrosettore Industria e acquisti verdi PA (richiesta Socaf, novembre 2026) */
     if (tipo === 'settore' && grid) {
       var rowG = grid.closest('.row');
-      if (rowG && key === 'industria') rowG.insertAdjacentHTML('afterend', righeMacroIndustria(I));
+      /* 10/12/2026 (punto 9): eliminato il blocco delle specializzazioni di Industria (righeMacroIndustria) */
+      if (rowG && key === 'industria') rowG.insertAdjacentHTML('afterend', tolto('9.7', 'il blocco delle specializzazioni (Officine e metalmeccanica, Edilizia e cantieri)'));
       if (rowG && key === 'pubblica-amministrazione') rowG.insertAdjacentHTML('afterend', righePAVerdi());
     }
+    /* 10/12/2026 (punto 9): ordine dei blocchi per settore. Industria e Logistica: macchine, poi prodotti; gli altri: prodotti, poi macchine */
+    if (tipo === 'settore' && grid && v.ordine === 'prodotti') {
+      var rowM = grid.closest('.row'), hP = document.querySelector('[data-testo="prodotti"]'), rowP = hP && hP.closest('.row');
+      if (rowM && rowP) { rowM.parentNode.insertBefore(rowP, rowM); rowP.setAttribute('data-modifica', '9.3'); }
+    }
+    if (tipo === 'settore' && key === 'horeca') { var ld0 = document.querySelector('.row-testata .lede'); if (ld0) ld0.setAttribute('data-modifica', '9.6'); }
     /* referenze del settore */
     var rg = document.querySelector('[data-referenze]');
     if (rg) {
       if (v.ref && v.ref.length) rg.innerHTML = v.ref.map(cardReferenza).join('');
-      else { var rw = rg.closest('.row'); if (rw) rw.remove(); }
+      else { var rw = rg.closest('.row'); if (rw) { if (tipo === 'settore' && key !== 'assistenza-sociosanitaria' && key !== 'pubblica-amministrazione') rw.insertAdjacentHTML('beforebegin', tolto('9.2', 'il blocco delle referenze del settore')); rw.remove(); } }
     }
     /* le altre istanze */
     var ch = document.querySelector('[data-altri]');
@@ -2025,9 +2104,9 @@
     /* sede */
     if (v.sede) {
       var s = v.sede, m = document.querySelector('[data-sede-main]');
-      if (m && !s.main) m.remove();
+      if (m) m.remove(); /* 10/12/2026: niente « Sede principale » (consegna del copywriter) */
       var ad = document.querySelector('[data-sede-addr]');
-      if (ad) ad.innerHTML = esc(s.co) + '<br>' + s.addr.split(/, (?=\d{5})/).map(esc).join('<br>') + '<br>Italia';
+      if (ad) ad.innerHTML = s.addr.split(/, (?=\d{5})/).map(esc).join('<br>') + '<br>Italia';
       var te = document.querySelector('[data-sede-tel]');
       if (te) te.innerHTML = '<a href="tel:' + s.tel.replace(/\s/g, '') + '">' + esc(s.tel) + '</a><br><a href="mailto:' + s.mail + '">' + s.mail + '</a>';
       var sc = document.querySelector('[data-sedi-corrente]'); if (sc) sc.dataset.sedi = s.slug;
@@ -2043,7 +2122,7 @@
     '/servizi/soluzioni-finanziarie/': { fonte: '/servizi/soluzioni-finanziarie/', sez: 'Servizi', form: 'Richiedi maggiori informazioni' },
     '/servizi/supervalutazione-dell-usato/': { h1: "Supervalutazione dell'usato", fonte: '/servizi/supervalutazione-dell-usato/', sez: 'Servizi', form: 'Richiedi la supervalutazione del tuo usato' },
     '/azienda/': { h1: 'Azienda', sez: 'Azienda', corpo: false, lede: 'Dal 1982 Socaf distribuisce soluzioni per la pulizia professionale. Dal 1° gennaio 2027 è un\'unica azienda con Bottoni e Tecno Clean: 5 sedi tra Lombardia, Veneto e Friuli e 50.000 clienti attivi.',
-      figli: ['/azienda/chi-siamo/', '/azienda/innovazione-tecnologica/', '/azienda/il-nostro-impegno/', '/azienda/referenze/', '/azienda/certificazioni/', '/azienda/lavora-con-noi/'] },
+      figli: ['/azienda/chi-siamo/', '/azienda/innovazione-tecnologica/', '/azienda/il-nostro-impegno/', '/azienda/certificazioni/', '/azienda/lavora-con-noi/'] },
     '/azienda/chi-siamo/': { h1: 'Chi siamo', fonte: ['/socaf/', { fonte: '/aziende/', h: 'Socaf, Bottoni e Tecno Clean' }], sez: 'Azienda', sedi: true, form: 'Richiedi maggiori informazioni', integrazione: true },
     '/azienda/innovazione-tecnologica/': { fonte: '/servizi/innovazione-tecnologica/', sez: 'Azienda', form: 'Richiedi maggiori informazioni' },
     '/azienda/il-nostro-impegno/': { fonte: '/il-nostro-impegno/', sez: 'Azienda' },
@@ -2051,13 +2130,9 @@
       lede: 'Socaf ha un sistema di gestione per la qualità certificato ISO 9001 e distribuisce prodotti Ecolabel UE.' },
     '/prodotti-per-la-pulizia/bclean/': { h1: 'BClean', sez: 'Prodotti', sezNome: 'Detergenti, attrezzature e consumabili', corpo: false, bclean: true, form: 'Richiedi informazioni sui prodotti Bclean',
       lede: 'Bclean è il marchio Socaf di detergenti professionali e prodotti in carta.' },
-    '/azienda/lavora-con-noi/': { h1: 'Lavora con noi', fonte: ['/careers/', { fonte: '/lavora-con-noi/', h: 'Candidati' }], sez: 'Azienda', form: 'Invia la tua candidatura' },
-    '/azienda/referenze/': { h1: 'Referenze', sez: 'Azienda', corpo: false, referenze: true,
-      lede: 'Alcune delle aziende che hanno scelto Socaf per le macchine, i prodotti e l\'assistenza.' }
+    '/azienda/lavora-con-noi/': { h1: 'Lavora con noi', fonte: ['/careers/', { fonte: '/lavora-con-noi/', h: 'Candidati' }], sez: 'Azienda', form: 'Invia la tua candidatura' }
+    /* 10/12/2026 (punto 12.1): tolte la pagina Referenze e le 6 schede referenza (redirect 301 verso /azienda/chi-siamo/) */
   };
-  Object.keys(REFERENZE).forEach(function (k) {
-    PAGINE['/azienda/referenze/' + k + '/'] = { h1: REFERENZE[k].nome, fonte: '/referenze/' + k + '/', sez: 'Azienda', ref: k };
-  });
 
   function renderPagina() {
     if (!document.body || document.body.dataset.tpl !== 'pagina') return;
@@ -2122,11 +2197,30 @@
     } else drop('elenco');
 
     if (!P.macchine) drop('macchine');
+    /* 10/12/2026 (punto 11.4): blocco Grenke, segnaposto giallo finché Socaf non manda le informazioni */
+    if (url === '/servizi/soluzioni-finanziarie/') {
+      var rM = document.querySelector('[data-p-if="sedi"]') || document.querySelector('.wrap > .row:last-child');
+      if (rM) rM.insertAdjacentHTML('beforebegin', '<div class="row"><section class="block" data-modifica="11.4" data-da-scrivere="grenke">' +
+        '<h2>Il finanziamento con Grenke</h2>' + serveInfoGiallo('Informazioni su Grenke (formule, durate, a chi si rivolge, logo): da Socaf.') + '</section></div>');
+    }
     if (!P.sedi) drop('sedi');
     if (!P.form) drop('form'); else set('[data-p-form]', esc(P.form));
     /* Chi siamo: sezione delle persone (fotografie quadrate, composizione editoriale).
        Foto segnaposto ritagliate dagli scatti Socaf; nomi e ruoli da fornire (vedi open points) */
     if (url === '/azienda/chi-siamo/') {
+      /* 10/12/2026 (punto 12, PROPOSTA): subito dopo l'apertura, i numeri dell'azienda (gli stessi della home) e le tappe */
+      var rT = document.querySelector('.wrap > .row');
+      if (rT) rT.insertAdjacentHTML('afterend', '<div class="row row-chi-numeri"><section class="block">' +
+        '<h2 class="sr-only">Socaf in numeri</h2>' +
+        '<ul class="chi-numeri" data-modifica="12.2">' +
+          '<li><b>+150</b><span>macchine</span></li><li><b>+5.000</b><span>prodotti</span></li>' +
+          '<li><b>5</b><span>sedi</span></li><li><b>Dal 1982</b><span>specialisti nel cleaning</span></li></ul>' +
+        '<h2>Le tappe</h2>' +
+        '<ol class="chi-tappe" data-modifica="12.3">' +
+          '<li><b>1982</b><span>Nasce Socaf.</span></li>' +
+          '<li><b>1983 · 1992</b><span ' + 'title="DA SOCAF" style="' + GIALLO + '">Nascono Bottoni e Tecno Clean: anni e nomi da confermare con Socaf.</span></li>' +
+          '<li><b>1° gennaio 2027</b><span>Socaf, Bottoni e Tecno Clean diventano un\'unica azienda.</span></li></ol>' +
+        '</section></div>');
       var rc = document.querySelector('[data-p-if="corpo"]');
       if (rc) {
         var pers = ['p1', 'p2', 'p4', 'p3', 'p6', 'p8'];
@@ -2165,6 +2259,17 @@
       if (P.integrazione) ancoraNovita.insertAdjacentHTML('afterend', righeIntegrazione());
       if (P.certificazioni) ancoraNovita.insertAdjacentHTML('afterend', righeCertificazioni());
       if (P.bclean) { ancoraNovita.insertAdjacentHTML('afterend', righeBclean()); bcleanTab(); }
+    }
+    /* 10/12/2026 (punto 12, PROPOSTA): Chi siamo si legge come un racconto — numeri e tappe, la fusione,
+       che cosa cambia, poi i dettagli (punti di forza e le tre aziende), le persone, le sedi.
+       La sezione a schede scende dopo la fusione e ha un titolo suo (prima ripeteva « Chi siamo » del titolo). */
+    if (url === '/azienda/chi-siamo/') {
+      var rCorpo = document.querySelector('[data-p-if="corpo"]'), rPers = document.querySelector('.row-persone');
+      if (rCorpo && rPers) {
+        rPers.insertAdjacentElement('beforebegin', rCorpo);
+        var dc = rCorpo.querySelector('[data-p-corpo]');
+        if (dc) dc.insertAdjacentHTML('afterbegin', '<h2 class="titolo-sezione" data-modifica="12.4">Punti di forza e storia delle tre aziende</h2>');
+      }
     }
     var pm = tp('paginaModulo');
     document.querySelectorAll('[data-p-hidden]').forEach(function (e) { e.dataset.hiddenField = 'pagina di provenienza|' + (pm !== undefined ? tpTesto(pm) : h1); });
@@ -2222,7 +2327,7 @@
       title: 'Pulizie in hotel: macchine per l\'Ho.Re.Ca. | Socaf',
       meta: 'Pulizie in hotel, ristoranti e bar: lavapavimenti, spazzatrici, idropulitrici e noleggio Socaf. Chiedi consulenza ai nostri tecnici.',
       h1: 'Pulizie in hotel, ristoranti e bar con Socaf',
-      lede: ['Igiene e pulizia contano in ogni settore e ambiente di lavoro, e ancora di più nell\'Ho.Re.Ca., che riunisce hotel, ristoranti, bar e aziende di catering. Per le pulizie in hotel e negli altri locali Socaf propone prodotti chimici detergenti, attrezzature e macchine per la pulizia e l\'igienizzazione quotidiana di ogni tipo di superficie.', 'Chi lavora a contatto con il pubblico deve accogliere i clienti e convincerli, curando ogni aspetto dell\'immagine del locale. Per chi entra, ordine, igiene e pulizia sono il primo indizio di un ambiente rassicurante, dove cenare con amici, gustare un piatto o dormire fuori casa. Il cliente che si sente sicuro e soddisfatto della scelta fatta torna più volentieri nello stesso locale.'],
+      lede: ['Igiene e pulizia contano in ogni settore e ambiente di lavoro, e ancora di più nell\'Ho.Re.Ca., che riunisce hotel, ristoranti, bar e aziende di catering. Per le pulizie in hotel e negli altri locali Socaf propone prodotti chimici detergenti, attrezzature e macchine per la pulizia e l\'igienizzazione quotidiana di ogni tipo di superficie.', ''],
       tab: [
         { h: 'Macchine e prodotti Socaf per chi possiede o gestisce hotel, ristoranti e bar', b: ['Per il settore Ho.Re.Ca. Socaf propone detergenti, attrezzature e macchine. Per la cucina ci sono detergenti e brillantanti per lavastoviglie professionali, sgrassanti per piani e attrezzature e disincrostanti per la manutenzione delle macchine. In cucina e al bar servono lavastoviglie, lavabicchieri, lavapentole e macchine del ghiaccio. Per pavimenti e superfici ci sono lavapavimenti, spazzatrici, idropulitrici e robot lavapavimenti; per moquette e tessuti, le lavatappezzeria.'] },
         { h: 'Pulizia di fondo anche in cucina, con Socaf', b: ['Le cucine sono gli ambienti con lo sporco più ostinato: oltre all\'igiene quotidiana serve una pulizia di fondo. Gli sgrassanti tolgono il grasso da piani e attrezzature, le idropulitrici ad acqua calda sciolgono grasso e incrostazioni, i generatori di vapore igienizzano le superfici. I tecnici Socaf indicano prodotti, dosaggi e frequenze adatti alla tua cucina e installano anche gli impianti industriali.'] },
@@ -2440,6 +2545,134 @@
       (C.altProd ? '<dt>Alt dei prodotti</dt><dd>immagini decorative: alt vuoto</dd>' : '') + '</dl></div>');
   }
 
+  /* 10/12/2026: parti tolte dal copywriter (consegna « Copy nuovi » del 07/12/2026), rimesse il 09/12 e tolte di nuovo
+     su richiesta di Sara (« oltre alle modifiche che ti ho mandato attieniti alle modifiche del copywriter »).
+     Sono le sue voci null di TESTI_PAGINA (Socaf-copy-nuovi, wireframe.js), copiate senza i testi:
+     approfondimenti null = sezione tolta, [0, null] = card tolta; info/faq/linguette: null = riquadro, domanda
+     o linguetta tolta, 0 = resta. Le linguette si tolgono a linguette costruite, prima del conteggio « 1 / N ».
+     Al posto di ogni parte tolta resta il segno « Tolto » (C.6; 9.2 per le referenze dei settori). */
+  var TOLTI_CW = {
+    "D1 /prodotti-per-la-pulizia/bclean/bagni/gel-bagno/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/biocidi/biocide-descaler-wc/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/biocidi/biocide-lct/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/biocidi/bionatural-universal/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/detergenti-vari/clor-press/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/detergenti-vari/desan/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/linea-horeca/new-tec-extra/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/linea-horeca/new-tec-strong/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/linea-lavanderia/b-clean-fibra/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/linea-lavanderia/b-clean-textil/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/linea-lavanderia/bclean-vortex/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/pavimenti/pavitec-3423-armonia/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/pavimenti/pavitec-sky85/": {"approfondimenti":null},
+    "D1 /prodotti-per-la-pulizia/bclean/superfici/master-vetri-vet-potenziato/": {"approfondimenti":null},
+    "D11 attrezzature": {"info":[0,null]},
+    "D11 carrelli-per-pulizie": {"info":[0,0,null]},
+    "D11 carta-e-dispenser": {"info":[0,null]},
+    "D11 detergenti-disinfettanti": {"info":[0,null]},
+    "D11 detergenti-multiuso-sgrassanti": {"info":[0,null]},
+    "D11 detersivi-lavanderia-industriale": {"info":[0,0,null]},
+    "D11 dispositivi-di-protezione-individuale": {"info":[0,null]},
+    "D11 ecolabel": {"info":[0,null]},
+    "D11 igiene-mani": {"info":[0,0,null]},
+    "D11 panni-stracci-microfibra": {"info":[0,null]},
+    "D11 sacchi": {"info":[0,null]},
+    "D2 altri-macchinari/battitappeti": {"approfondimenti":null,"faq":[0,0,null,null,0]},
+    "D2 altri-macchinari/generatori-di-vapore": {"approfondimenti":null},
+    "D2 altri-macchinari/lavatappezzeria": {"faq":[0,0,0,null,0]},
+    "D2 altri-macchinari/monospazzole": {"approfondimenti":[0,0,null],"faq":[0,0,0,null,0]},
+    "D2 altri-macchinari/nebulizzatori": {"approfondimenti":null,"faq":[0,0,0,null,0]},
+    "D2 altri-macchinari/pulizia-pannelli-solari": {"approfondimenti":null},
+    "D2 altri-macchinari/vasche-lavapezzi": {"approfondimenti":null,"faq":[0,0,null,null,0]},
+    "D2 aspiratori/elettroventilatori": {"approfondimenti":[0,0,null]},
+    "D2 lavastoviglie/lavabicchieri": {"approfondimenti":null},
+    "D2 lavastoviglie/lavaoggetti": {"approfondimenti":null,"faq":[0,null,0,0,0]},
+    "D2 lavastoviglie/lavapiatti": {"approfondimenti":null,"faq":[0,null,null,0,0]},
+    "D2 lavastoviglie/lavastoviglie-a-traino": {"approfondimenti":null,"faq":[null,null,null,0,0]},
+    "D2 lavastoviglie/trattamento-acqua": {"approfondimenti":null,"faq":[0,null,null,0,null]},
+    "D2 lavatrici/essiccatoi": {"approfondimenti":null,"faq":[null,0,0,0,0]},
+    "D2 lavatrici/fx": {"approfondimenti":null,"faq":[null,0,0,0,0]},
+    "D2 lavatrici/lavacentrifughe": {"approfondimenti":null,"faq":[null,0,0,0,0]},
+    "D2 lavatrici/small-pro": {"approfondimenti":null,"faq":[null,null,null,0,0]},
+    "D2 robot/robot-lavapavimenti": {"approfondimenti":[0,0,null],"faq":[0,0,0,0,null]},
+    "D2 robot/robot-spazzatrici": {"approfondimenti":[0,null,null]},
+    "D3 altri-macchinari": {"linguette":[[0,0,0,0,0,null]]},
+    "D3 lavastoviglie": {"approfondimenti":null,"faq":[0,0,null,0,0],"linguette":[[0,null,0,0,null,0]]},
+    "D3 lavatrici": {"approfondimenti":null},
+    "D2 altri-macchinari/macchine-del-ghiaccio": {"approfondimenti":null,"faq":[0,0,null,0,0]},
+    "D3 robot": {"approfondimenti":[0,0,null],"linguette":[[0,0,0,0,0,null]]},
+    "D7 altri-macchinari-usati": {"linguette":[[0,null,0]]},
+    "D9 horeca": {"faq":[0,null,0,0],"linguette":[[0,0,0,0,null,0]]},
+    "D9 imprese-di-pulizia": {"linguette":[[0,0,0,0,0,null]]},
+    "D9 industria": {"linguette":[[0,0,0,null,0,0]]},
+    "D9 logistica": {"linguette":[[0,0,0,0,null,0]]},
+    "D9 retail": {"linguette":[[0,0,0,null,null,0]]}
+  };
+  var RE_REF = new RegExp('\\b(' + Object.keys(REFERENZE).map(function (k) { return REFERENZE[k].nome.replace(/ S\.r\.l\.| S\.p\.A\.| Sport/, ''); }).join('|') + ')\\b');
+  function toltiCopywriter() {
+    var d = TOLTI_CW[chiavePagina()]; window.SOCAF_TOLTI_CW = [];
+    var segna = function (el, punto, cosa) { if (el && el.parentNode) el.insertAdjacentHTML('beforebegin', tolto(punto, cosa)); window.SOCAF_TOLTI_CW.push(cosa); };
+    var nn = function (x) { return (x || '').replace(/\s+/g, ' ').trim(); };
+    if (d && d.linguette) {
+      var boxes = [].slice.call(document.querySelectorAll('.t-tabs'));
+      d.linguette.forEach(function (l, k) {
+        var bx = boxes[k]; if (!l || !bx) return;
+        var bb = [].slice.call(bx.querySelectorAll('[role=tab]')), pp = [].slice.call(bx.querySelectorAll('.t-pane'));
+        l.forEach(function (x, i) {
+          if (x !== null || !bb[i]) return;
+          var ref = RE_REF.test(pp[i] ? pp[i].textContent : '');
+          segna(bx, ref ? '9.2' : 'C.6', 'la linguetta « ' + nn(bb[i].textContent).replace(/^\d+\s*/, '') + ' »');
+          bb[i].remove(); if (pp[i]) pp[i].remove();
+        });
+      });
+    }
+    if (d && d.faq) {
+      var dd = [].slice.call(document.querySelectorAll('.faq details'));
+      d.faq.forEach(function (x, i) {
+        if (x !== null || !dd[i]) return;
+        var sm = dd[i].querySelector('summary'); segna(dd[i].closest('.faq'), 'C.6', 'la domanda « ' + nn(sm && sm.textContent) + ' »'); dd[i].remove();
+      });
+    }
+    if (d && d.info) {
+      var ni = [].slice.call(document.querySelectorAll('.need-info')).filter(function (e) { return !e.closest('.faq'); });
+      d.info.forEach(function (x, i) {
+        var el = ni[i]; if (x !== null || !el) return;
+        var pa = el.parentElement; segna(el, 'C.6', 'il riquadro « ' + nn(el.textContent).slice(0, 80) + ' »'); el.remove();
+        if (pa && pa.classList.contains('testo') && !pa.children.length && !pa.textContent.trim()) pa.remove();
+      });
+    }
+    if (d && d.approfondimenti !== undefined) {
+      var sx = [].slice.call(document.querySelectorAll('section.block')).filter(function (b) { var h = b.querySelector('h2'); return h && /approfondiment/i.test(h.textContent); })[0];
+      if (sx && d.approfondimenti === null) {
+        var rw = sx.closest('.row'), via = rw && rw.querySelectorAll('section.block').length === 1 ? rw : sx;
+        segna(via, 'C.6', 'la sezione « ' + nn(sx.querySelector('h2').textContent) + ' »'); via.remove();
+      } else if (sx) {
+        var cc = [].slice.call(sx.querySelectorAll('.card'));
+        d.approfondimenti.forEach(function (x, i) {
+          if (x !== null || !cc[i]) return;
+          var cn = cc[i].querySelector('.card-name'), gr = cc[i].parentElement && cc[i].parentElement.closest('.grid');
+          segna(gr || cc[i], 'C.6', 'la card « ' + nn(cn && cn.textContent) + ' »'); cc[i].remove();
+        });
+      }
+    }
+    /* punto 9.2: nei settori le storie delle referenze (linguette « XPO Logistics », « Lupo Srl », …) escono anche dove il copywriter non le aveva tolte */
+    if (/09-settore/.test(location.pathname)) document.querySelectorAll('.t-tabs').forEach(function (bx) {
+      [].slice.call(bx.querySelectorAll('.t-pane')).forEach(function (p) {
+        var m = p.textContent.match(RE_REF); if (!m) return;
+        var b = bx.querySelector('[aria-controls="' + p.id + '"]');
+        segna(bx, '9.2', 'la linguetta con la referenza ' + m[1]); if (b) b.remove(); p.remove();
+      });
+    });
+    document.querySelectorAll('.t-tabs').forEach(function (bx) {
+      var b0 = bx.querySelector('[role=tab]');
+      if (b0 && !bx.querySelector('[role=tab][aria-selected=true]')) {
+        b0.setAttribute('aria-selected', 'true');
+        bx.querySelectorAll('.t-pane').forEach(function (p) { p.hidden = p.id !== b0.getAttribute('aria-controls'); });
+      }
+    });
+    if (window.SOCAF_TOLTI_CW.length) console.info('[tolti copywriter] ' + chiavePagina() + ': ' + window.SOCAF_TOLTI_CW.join(' · '));
+  }
+
   function schedeTesti() {
     document.querySelectorAll('section.block').forEach(function (blk) {
       var pezzi = [].slice.call(blk.querySelectorAll('.testo, .need-info')).filter(function (el) {
@@ -2508,6 +2741,7 @@
       });
     }
     linguettePagina();
+    toltiCopywriter();
     document.querySelectorAll('.t-tabs').forEach(function (bx) { impostaVista(bx, vistaSalvata(), false); contaTab(bx); });
     aggiornaFg(); setTimeout(aggiornaFg, 1500); setTimeout(aggiornaFg, 4000); window.addEventListener('load', aggiornaFg);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(aggiornaFg);
@@ -3920,7 +4154,7 @@
       [/lavapavimenti.*piccol|piccole/i, 'sub-lavapavimenti-piccole'],
       [/lava.*uomo a terra|lavasciuga.*terra/i, 'sub-lavapavimenti-uomo-terra'],
       [/lava.*uomo a bordo/i, 'sub-lavapavimenti-uomo-bordo'],
-      [/combinat/i, 'sub-lavapavimenti-combinate'], [/i-mop/i, 'sub-i-mop'],
+      [/combinat/i, 'sub-lavapavimenti-combinate'], [/i-mop|verticali/i, 'sub-i-mop'],
       [/acqua fredda/i, 'sub-idropulitrici-ad-acqua-fredda'],
       [/lavapavimenti|lavasciuga/i, 'fam-lavapavimenti'], [/spazzatric/i, 'fam-spazzatrici'],
       [/idropulitric/i, 'fam-idropulitrici'], [/aspirator/i, 'fam-aspiratori'],
@@ -4058,6 +4292,7 @@
           'uomo-bordo': '<path d="M8 11V7h4l1 4"/><rect x="4" y="11" width="16" height="6" rx="2"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/>',
           'combinate': '<rect x="4" y="9" width="16" height="7" rx="2"/><path d="M6 19h12M8 19l-1 2M12 19v2M16 19l1 2"/><path d="M12 2.5s-2 2.4-2 3.8a2 2 0 0 0 4 0c0-1.4-2-3.8-2-3.8z"/>',
           'i-mop': '<path d="M12 3v12M10 3h4"/><path d="M6 15h12l1 3H5z"/><path d="M7 21h10"/>',
+          'verticali': '<path d="M12 3v12M10 3h4"/><path d="M6 15h12l1 3H5z"/><path d="M7 21h10"/>',
           'stradali': '<path d="M8 3L4 21M16 3l4 18M12 5v2M12 11v2M12 17v2"/>',
           'acqua-fredda': '<path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>',
           'acqua-calda': '<path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/>',
@@ -4552,6 +4787,7 @@
     }
 
     document.querySelectorAll('[data-sedi]').forEach(function (el) { el.innerHTML = blocoSedi(el.dataset.sedi); });
+    sediSottoMappa();
     document.querySelectorAll('[data-hidden-field]').forEach(function (el) {
       var p = el.dataset.hiddenField.split('|');
       el.outerHTML = '<div class="hidden-field">Campo nascosto — <b>' + p[0] + '</b>: ' + p[1] + '</div>';
@@ -4567,7 +4803,8 @@
     schedeTesti();
     /* tabelle a tre colonne (es. « Le formule e le durate »): su schermi stretti diventano schede con le etichette sopra ogni valore */
     document.querySelectorAll('table.specs').forEach(function (tb) {
-      var th = [].slice.call(tb.querySelectorAll('thead th')); if (th.length < 3) return;
+      /* 10/12/2026 (punto 8.3): la tabella dei servizi del noleggio resta tabella anche su mobile (3 colonne strette, si confronta meglio) */
+      var th = [].slice.call(tb.querySelectorAll('thead th')); if (th.length < 3 || tb.classList.contains('specs-formule')) return;
       tb.classList.add('specs-carte');
       [].slice.call(tb.querySelectorAll('tbody tr')).forEach(function (tr) {
         [].slice.call(tr.children).forEach(function (c, i) { if (c.tagName === 'TD' && th[i]) c.setAttribute('data-label', th[i].textContent.trim()); });
@@ -4913,11 +5150,66 @@
     }
   }
 
+  /* 10/12/2026: pagine tolte o spostate con le modifiche di struttura. Sul sito vero sono redirect 301 (elenco per lo
+     sviluppo in docs/modifiche-struttura-2026-12-10-stato.md); nel wireframe il vecchio indirizzo porta alla pagina nuova
+     e la pagina nuova lo dice in una nota DEV. Destinazioni: CLIENTE dove la richiesta indica il sostituto, PROPOSTA le altre. */
+  var REDIRECT = {
+    '/lavapavimenti/i-mop/': '/lavapavimenti/lavapavimenti-verticali/',
+    '/lavapavimenti/i-mop/socaf-i-mop/': '/lavapavimenti/lavapavimenti-verticali/socaf-i-mop/',
+    '/lavapavimenti/i-mop/lavapavimenti-i-mop-36/': '/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-36/',
+    '/lavapavimenti/i-mop/lavapavimenti-i-mop-xl/': '/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xl/',
+    '/lavapavimenti/i-mop/lavapavimenti-i-mop-xxl/': '/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xxl/',
+    '/lavapavimenti/lavapavimenti-piccole/lavapavimenti-v1/': '/lavapavimenti/lavapavimenti-piccole/',
+    '/lavapavimenti/lavapavimenti-uomo-terra/lavapavimenti-emx-50-bt-pro/': '/lavapavimenti/lavapavimenti-uomo-terra/maxima-55-bt-pro/',
+    '/altri-macchinari/generatori-di-vapore/generatore-di-vapore-professionale-metis/': '/altri-macchinari/generatori-di-vapore/',
+    '/altri-macchinari/generatori-di-vapore/generatore-di-vapore-kolumbo/': '/altri-macchinari/generatori-di-vapore/',
+    '/altri-macchinari/purificatori-aria/': '/altri-macchinari/',
+    '/altri-macchinari/purificatori-aria/aeramax-pro-am2/': '/altri-macchinari/',
+    '/altri-macchinari/purificatori-aria/generatore-di-ozono-storm-pro-20/': '/altri-macchinari/',
+    '/altri-macchinari/battitappeti/': '/aspiratori/battitappeti/',
+    '/altri-macchinari/battitappeti/battitappeto-sebo/': '/aspiratori/battitappeti/battitappeto-sebo/',
+    '/macchine-del-ghiaccio/': '/altri-macchinari/macchine-del-ghiaccio/',
+    '/settori/officine-metalmeccanica/': '/settori/industria/',
+    '/settori/edilizia-cantieri/': '/settori/',
+    '/prodotti-per-la-pulizia/detergenti-enzimatici/': '/prodotti-per-la-pulizia/',
+    '/azienda/referenze/': '/azienda/chi-siamo/'
+  };
+  ['amica-chips-s-p-a', 'cisalfa', 'il-gigante', 'lupo-srl', 'progect-srl', 'xpo-logistics'].forEach(function (k) { REDIRECT['/azienda/referenze/' + k + '/'] = '/azienda/chi-siamo/'; });
+  /* indirizzo del sito nuovo della pagina aperta, dal modello e dal parametro */
+  function percorsoPagina() {
+    var f = (location.pathname.match(/(\d\d)-[^/]*\.html$/) || [])[1], v;
+    if (f === '01') return param('m');
+    if (f === '02') return (v = param('sub')) ? '/' + v + '/' : '';
+    if (f === '03') return (v = param('fam')) ? '/' + v + '/' : '';
+    if (f === '09') return (v = param('s')) ? '/settori/' + v + '/' : '';
+    if (f === '11') return (v = param('c')) ? '/prodotti-per-la-pulizia/' + v + '/' : '';
+    if (f === '20') return param('p');
+    if (f === '08') return '/settori/';
+    if (f === '10') return '/prodotti-per-la-pulizia/';
+    return '';
+  }
+  function redirectTolto() {
+    var da = percorsoPagina(), a = REDIRECT[da];
+    if (!a) return false;
+    try { sessionStorage.setItem('socaf-redirect', JSON.stringify({ da: da, a: a })); } catch (e) {}
+    location.replace(route(a));
+    return true;
+  }
+  function notaRedirect() {
+    var r; try { r = JSON.parse(sessionStorage.getItem('socaf-redirect') || 'null'); sessionStorage.removeItem('socaf-redirect'); } catch (e) {}
+    if (!r || r.a !== percorsoPagina()) return;
+    var dn = document.querySelector('.devnote') || document.querySelector('main');
+    if (dn) dn.insertAdjacentHTML('beforebegin', '<div class="devnote"><div class="dn-h">DEV NOTE — Redirect 301</div><dl><dt>Da</dt><dd><code>' + esc(r.da) +
+      '</code> (pagina tolta o spostata il 10/12/2026)</dd><dt>A</dt><dd><code>' + esc(r.a) + '</code>, questa pagina</dd></dl></div>');
+  }
+
   function avvia() {
+    if (redirectTolto()) return;
     boot();
     approfondimentiTolti();
     ritocchiPagina();
     tpControlla();
+    notaRedirect();
     /* La pagina si mostra solo a montaggio finito: niente comparsa a pezzi */
     document.body.classList.add('wf-pronto');
   }
