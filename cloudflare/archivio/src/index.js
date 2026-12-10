@@ -1,9 +1,10 @@
 /* Archivio della revisione del mockup Socaf: Worker + database D1.
    Parla lo stesso dialetto che assets/js/revisione.js usava con Supabase (tabelle rev_stati, rev_commenti, rev_testi):
-     GET    /rev_stati?select=*              (anche rev_commenti, rev_testi)
-     POST   /rev_stati?on_conflict=punto     corpo: lista di righe; aggiunge o aggiorna
-     DELETE /rev_commenti?id=in.("a","b")
-     DELETE /rev_testi?pagina=eq.X&chiave=eq.Y
+     GET    /rev_stati?select=*&progetto=eq.P   (anche rev_commenti, rev_testi)
+     POST   /rev_stati?on_conflict=progetto,punto   corpo: lista di righe; aggiunge o aggiorna
+     DELETE /rev_commenti?progetto=eq.P&id=in.("a","b")
+     DELETE /rev_testi?progetto=eq.P&pagina=eq.X&chiave=eq.Y
+   Un solo archivio per più mockup: ogni riga ha il suo « progetto » (senza indicazione: « socaf »).
    Nessuna chiave nel codice del sito: l'accesso è limitato ai siti elencati in ORIGINI e ai campi/lunghezze previsti. */
 
 const ORIGINI = [
@@ -11,9 +12,9 @@ const ORIGINI = [
   /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/,
 ];
 const TABELLE = {
-  rev_stati: { chiave: ['punto'], campi: { punto: 120, s: 20, chi: 120, quando: 40 } },
-  rev_commenti: { chiave: ['id'], campi: { id: 60, pagina: 400, sel: 1000, x: 'n', y: 'n', risolto: 'b', msg: 'j', aggiornato: 40 } },
-  rev_testi: { chiave: ['pagina', 'chiave'], campi: { pagina: 400, chiave: 200, prima: 20000, dopo: 20000, nome: 200, indirizzo: 400, chi: 120, quando: 40 } },
+  rev_stati: { chiave: ['progetto', 'punto'], campi: { progetto: 60, punto: 120, s: 20, chi: 120, quando: 40 } },
+  rev_commenti: { chiave: ['id'], campi: { progetto: 60, id: 60, pagina: 400, sel: 1000, x: 'n', y: 'n', risolto: 'b', msg: 'j', aggiornato: 40 } },
+  rev_testi: { chiave: ['progetto', 'pagina', 'chiave'], campi: { progetto: 60, pagina: 400, chiave: 200, prima: 20000, dopo: 20000, nome: 200, indirizzo: 400, chi: 120, quando: 40 } },
 };
 const MAX_RIGHE = 500;
 const MAX_CORPO = 600000;
@@ -46,6 +47,7 @@ function pulisci(tab, riga) {
   for (const [c, lim] of Object.entries(def.campi)) {
     let v = riga[c];
     if (v === undefined) v = null;
+    if (c === 'progetto' && v == null) v = 'socaf';
     if (lim === 'n') v = v == null ? 0 : Number(v) || 0;
     else if (lim === 'b') v = v ? 1 : 0;
     else if (lim === 'j') { v = JSON.stringify(Array.isArray(v) ? v : []); if (v.length > 20000) throw new Error('msg troppo lungo'); }
@@ -76,7 +78,8 @@ export default {
 
     try {
       if (req.method === 'GET') {
-        const { results } = await env.DB.prepare('SELECT * FROM ' + tab + (tab === 'rev_commenti' ? ' ORDER BY id ASC' : '')).all();
+        const prog = valoreEq(url.searchParams.get('progetto')) || 'socaf';
+        const { results } = await env.DB.prepare('SELECT * FROM ' + tab + ' WHERE progetto = ?' + (tab === 'rev_commenti' ? ' ORDER BY id ASC' : '')).bind(prog).all();
         return risposta(200, results.map((r) => inUscita(tab, r)), o);
       }
       if (req.method === 'POST') {
@@ -95,11 +98,13 @@ export default {
         if (tab === 'rev_commenti') {
           const ids = valoriIn(url.searchParams.get('id'));
           if (!ids || !ids.length || ids.length > MAX_RIGHE) return risposta(400, { errore: 'id mancanti' }, o);
-          await env.DB.batch(ids.map((i) => env.DB.prepare('DELETE FROM rev_commenti WHERE id = ?').bind(i)));
+          const prog = valoreEq(url.searchParams.get('progetto')) || 'socaf';
+          await env.DB.batch(ids.map((i) => env.DB.prepare('DELETE FROM rev_commenti WHERE progetto = ? AND id = ?').bind(prog, i)));
         } else if (tab === 'rev_testi') {
           const pg = valoreEq(url.searchParams.get('pagina')), ch = valoreEq(url.searchParams.get('chiave'));
           if (!pg || !ch) return risposta(400, { errore: 'pagina e chiave obbligatorie' }, o);
-          await env.DB.prepare('DELETE FROM rev_testi WHERE pagina = ? AND chiave = ?').bind(pg, ch).run();
+          const prog = valoreEq(url.searchParams.get('progetto')) || 'socaf';
+          await env.DB.prepare('DELETE FROM rev_testi WHERE progetto = ? AND pagina = ? AND chiave = ?').bind(prog, pg, ch).run();
         } else return risposta(405, { errore: 'non consentito' }, o);
         return risposta(204, null, o);
       }
