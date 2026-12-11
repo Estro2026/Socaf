@@ -1183,7 +1183,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/lavastoviglie-a-traino/": {
-    intro: { giallo: "Le lavastoviglie a traino sono lavastoviglie professionali per la ristorazione. Socaf ne cura l'assistenza tecnica, con interventi rapidi, ricambi originali e piani di manutenzione programmata.", nota: "[DA DEFINIRE CON SOCAF: come funzionano e per quali volumi di lavaggio]" },
+    intro: "Le lavastoviglie a traino sono lavastoviglie professionali per la ristorazione. Socaf ne cura l'assistenza tecnica, con interventi rapidi, ricambi originali e piani di manutenzione programmata.",
     sezioni: [
       { h: "Cosa sono", b: [{ giallo: "Su socaf.it non c'è un testo per « Cosa sono »: da scrivere con Socaf." }] },
       { h: "Acqua e detergenti", b: ["Il risultato del lavaggio dipende anche dall'acqua: con acqua dura la lavastoviglie si abbina a un addolcitore o a un impianto a osmosi."] },

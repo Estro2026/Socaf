@@ -4802,8 +4802,16 @@
       var FAM = [['Lavapavimenti', '/lavapavimenti/'], ['Spazzatrici', '/spazzatrici/'], ['Idropulitrici', '/idropulitrici/'], ['Aspiratori', '/aspiratori/'], ['Robot', '/robot/'],
         ['Lavastoviglie', '/lavastoviglie/'], ['Lavabicchieri', '/lavastoviglie/lavabicchieri/'], ['Lavapentole', '/lavastoviglie/lavaoggetti/'], ['Lavatrici industriali', '/lavatrici/']];
       /* 11/12/2026: l'elenco del copywriter per famiglia (le descrizioni) torna sotto la striscia; il cliente non ne ha chiesto la rimozione */
-      out += strisciaMac('Famiglie di macchine', pF.map(html).join(''), FAM,
-        vF.length ? '<ul class="rd-fam-elenco">' + vF.map(function (v) { return '<li>' + v.innerHTML + '</li>'; }).join('') + '</ul>' : '');
+      /* 11/12/2026 (Sara): l'elenco diventa sei card (icona, nome, descrizione, collegamento), non più un elenco puntato */
+      var FAMC = [['Lavapavimenti', 'lavapavimenti.webp', '/lavapavimenti/'], ['Spazzatrici', 'spazzatrici.webp', '/spazzatrici/'], ['Idropulitrici', 'idropulitrici.webp', '/idropulitrici/'],
+        ['Aspiratori', 'aspiratori.webp', '/aspiratori/'], ['Robot', 'robot.webp', '/robot/'], ['Lavastoviglie e lavatrici', 'lavapiatti.svg', '/lavastoviglie/']];
+      var cardsF = vF.length ? vF.slice(0, 6).map(function (v, i) {
+        var t = v.textContent.trim().replace(/[;.]$/, '').replace(/^./, function (c) { return c.toUpperCase(); }) + '.';
+        return cardMac(FAMC[i][0], FAMC[i][1], FAMC[i][2], esc(t));
+      }).join('') : '';
+      out += '<div class="row rd-row rd-macchine" data-striscia="1"><section class="block" data-modifica="11.2"><h2>Famiglie di macchine</h2>' + pF.map(html).join('') +
+        (cardsF ? '<div class="rd-fam-card rd-griglia-fam">' + cardsF + '</div>' : '') +
+        '<p class="rd-fam-altre"><span>Vai anche a</span>' + FAM.slice(6).map(function (m) { return '<a href="' + route(m[1]) + '" data-url="' + m[1] + '">' + esc(m[0]) + '</a>'; }).join('') + '</p></section></div>';
     }
 
     if (slug === '/servizi/soluzioni-finanziarie/') {

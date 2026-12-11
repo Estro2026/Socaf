@@ -10375,7 +10375,7 @@ body.pagina-interna .row-testata.testata-video > .testata-foto img{position:abso
 :is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);max-width:1100px;margin-top:clamp(28px,3.4vw,48px)}
 :is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali li.ct-verde{grid-column:auto}
 :is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali li{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-/* 11/12/2026: « Cerchi altro? » rimesso accanto al modulo (la regola display:block lo toglieva) */
+.ct-scrivi{display:block !important}   /* 11/12/2026: il modulo resta a tutta larghezza; « Cerchi altro? » sta sotto, in due schede */
 .ct-scrivi > .form{max-width:none !important;margin:0 !important}
 @media (max-width:1100px){:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali{grid-template-columns:1fr 1fr}:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali li.ct-verde{grid-column:1 / -1}}
 @media (max-width:560px){:is(#_cf1,body):is(#_cf2,body):is(#_cf3,body):is(#_cf4,body):is(#_cf5,body):is(#_cf6,body) .row-testata:has(.ct-canali) .ct-canali{grid-template-columns:1fr}}
@@ -10634,8 +10634,6 @@ body[data-pagina="home"] .row-formule .settori-nel-blocco > .block.settori-inclu
   box-shadow:inset 0 0 0 1px rgba(0,30,42,.1),0 16px 30px -24px rgba(0,30,42,.35) !important;
   border-radius:40px !important;margin:0 !important}
 
-/* 11/12/2026: Consulenza tecnica, elenco delle famiglie di macchine sotto la striscia */
-.rd-macchine .rd-fam-elenco{margin:24px auto 0;padding-left:1.2em;display:grid;gap:10px;max-width:78ch;text-align:left}
 
 /* 11/12/2026 · Regola condivisa per le schede delle sedi: con cinque schede nessuna resta sola sull'ultima riga.
    ≥1360 px: cinque in fila · 761–1359 px: 3 + 2, la seconda riga centrata · ≤760 px: 2 + 2 e la quinta a tutta larghezza · ≤480 px: una per riga.
@@ -10664,3 +10662,20 @@ body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column
 /* 11/12/2026 · « Vedi la sede » sulla fascia rossa della Home: stesso colore del testo della scheda (bianco), non rosso su rosso */
 :is(#_sv1,body):is(#_sv2,body):is(#_sv3,body):is(#_sv4,body):is(#_sv5,body):is(#_sv6,body):is(#_sv7,body):is(#_sv8,body):is(#_sv9,body):is(#_sv10,body):is(#_sv11,body):is(#_sv12,body):is(#_sv13,body):is(#_sv14,body):is(#_sv15,body):is(#_sv16,body)[data-pagina="home"] .row-sedi .sede a.btn-link{color:#fff !important;-webkit-text-fill-color:#fff !important}
 :is(#_sv1,body):is(#_sv2,body):is(#_sv3,body):is(#_sv4,body):is(#_sv5,body):is(#_sv6,body):is(#_sv7,body):is(#_sv8,body):is(#_sv9,body):is(#_sv10,body):is(#_sv11,body):is(#_sv12,body):is(#_sv13,body):is(#_sv14,body):is(#_sv15,body):is(#_sv16,body)[data-pagina="home"] .row-sedi .sede a.btn-link::before{border-left-color:#fff !important}
+
+/* 11/12/2026 · Consulenza tecnica: famiglie di macchine in sei card */
+.rd-macchine .rd-fam-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(24px,3vw,36px);text-align:left}
+.rd-macchine .rd-fam-card .rd-mac-desc{font-size:14.5px}
+.rd-macchine .rd-fam-altre{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:24px 0 0}
+.rd-macchine .rd-fam-altre > span{font-weight:700;font-size:14px}
+:is(#_fa1,body):is(#_fa2,body) .rd-macchine .rd-fam-altre a{display:inline-block;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.85);color:#fff !important;-webkit-text-fill-color:#fff !important;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}
+:is(#_fa1,body):is(#_fa2,body) .rd-macchine .rd-fam-altre a:hover{background:rgba(255,255,255,.18)}
+/* 11/12/2026 · Contatti: « Cerchi altro? » sotto il modulo, in due schede affiancate */
+.row-ct-scrivi .ct-altro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin-top:clamp(28px,3.4vw,48px)}
+.row-ct-scrivi .ct-altro > h2{grid-column:1 / -1;margin:0}
+.row-ct-scrivi .ct-link{align-items:center;padding:20px 24px;border-radius:26px}
+@media (max-width:640px){.row-ct-scrivi .ct-altro{grid-template-columns:1fr}}
+/* le pillole « Vai anche a » seguono il fondo della fascia: azzurre su bianco, bianche sul rosso */
+:is(#_fa1,body):is(#_fa2,body) .rd-macchine.t-bianca .rd-fam-altre a{border-color:#0085cf;color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
+:is(#_fa1,body):is(#_fa2,body) .rd-macchine.t-bianca .rd-fam-altre a:hover{background:rgba(0,133,207,.1)}
+:is(#_fa1,body):is(#_fa2,body) .rd-macchine.t-bianca .rd-fam-altre > span{color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
