@@ -10624,3 +10624,12 @@ html.fit-video .hero-vimeo iframe{left:0;top:0;transform:none;width:100%;height:
    si anima solo il contenuto. */
 body[data-pagina="home"].ha-ingressi .wrap > .row.t-bianca.t-piena:not(.in-vista) > .block{
   opacity:1 !important;filter:none !important;transform:none !important}
+
+/* ================= HOME · Settori dentro il riquadro di Noleggio e usato =================
+   Una sola riga: sfondo, ingresso e cambio di colore sono quelli di « Noleggio e usato garantito »,
+   quindi non si muovono più a parte. Settori è un pannello come le due formule. */
+body[data-pagina="home"] .row-formule .settori-nel-blocco{margin-top:34px}
+body[data-pagina="home"] .row-formule .settori-nel-blocco > .block.settori-incluso{
+  background:linear-gradient(rgba(0,30,42,.035),rgba(0,30,42,.055)) !important;
+  box-shadow:inset 0 0 0 1px rgba(0,30,42,.1),0 16px 30px -24px rgba(0,30,42,.35) !important;
+  border-radius:40px !important;margin:0 !important}

@@ -8,7 +8,7 @@
 <!-- SEO (copy UX D16): title definitivo della pagina -->
 <meta name="title" content="Macchine per pulizia professionale, noleggio e usato | Socaf">
 <meta name="description" content="Macchine per pulizia professionale nuove, a noleggio o usate garantite, con detergenti, carta e consumabili. Chiama 800 480110.">
-<link rel="stylesheet" href="../assets/css/wireframe.css?v=613">
+<link rel="stylesheet" href="../assets/css/wireframe.css?v=614">
 </head>
 <body data-pagina="home">
 
@@ -295,6 +295,25 @@
         <b>Due decisioni aperte</b>: il peso relativo di noleggio e usato (qui il noleggio è più largo)
         e se il blocco vada <b>prima</b> o <b>dopo</b> le nove famiglie (qui dopo).
         Entrambe le alternative valgono circa un'ora di lavoro.</p>
+      <!-- 11/12/2026 (Sara): Settori e Noleggio/usato sono un solo riquadro (prima due righe, con il cambio di sfondo separato) -->
+      <div class="row-settori settori-nel-blocco">
+      <section class="block settori-incluso">
+        <span class="block-id">BLOCCO 4 · I settori</span>
+        <h2>Settori</h2>
+        <div class="tiles" data-tiles>
+          <a class="tile" href="09-settore.html" data-url="/settori/assistenza-sociosanitaria/"><img class="tile-ico tile-img" src="../assets/images/settori/assistenzasociosanitariaV01.webp?v=2" alt="" aria-hidden="true"><span>Sanità</span></a>
+          <a class="tile" href="09-settore.html" data-url="/settori/horeca/"><img class="tile-ico tile-img" src="../assets/images/settori/HORECAV01.webp?v=2" alt="" aria-hidden="true"><span>Ho.Re.Ca.</span></a>
+          <a class="tile" href="09-settore.html" data-url="/settori/imprese-di-pulizia/"><img class="tile-ico tile-img" src="../assets/images/settori/imppulizieV01.webp?v=2" alt="" aria-hidden="true"><span>Imprese di pulizia</span></a>
+          <a class="tile" href="09-settore.html" data-url="/settori/industria/"><img class="tile-ico tile-img" src="../assets/images/settori/industriaV01.webp?v=2" alt="" aria-hidden="true"><span>Industria</span></a>
+          <a class="tile" href="09-settore.html" data-url="/settori/logistica/"><img class="tile-ico tile-img" src="../assets/images/settori/logisticaV01.webp?v=2" alt="" aria-hidden="true"><span>Logistica</span></a>
+          <a class="tile" href="09-settore.html" data-url="/settori/pubblica-amministrazione/"><img class="tile-ico tile-img" src="../assets/images/settori/pubblicaamministrazioneV01.webp?v=2" alt="" aria-hidden="true"><span>Pubblica Amministrazione</span></a>
+          <a class="tile" href="09-settore.html" data-url="/settori/retail/"><img class="tile-ico tile-img" src="../assets/images/settori/retailV01.webp?v=2" alt="" aria-hidden="true"><span>Retail</span></a>
+        </div>
+
+        <p class="small" style="margin-top:14px">I sette settori, in ordine alfabetico, portano <b>direttamente</b> alle loro pagine. Officine e metalmeccanica ed Edilizia e cantieri sono dentro Industria.
+          La pagina che li raccoglie (<code>/settori/</code>) non si raggiunge dalla home.</p>
+      </section>
+      </div>
     </section>
     <div class="devnote">
       <div class="dn-h">DEV NOTE 116 — Noleggio e usato in home</div>
@@ -308,26 +327,6 @@
       </dl>
       <div class="est">Stima 1 h</div>
     </div>
-  </div>
-
-  <!-- 10/12/2026 (Sara): sulla stessa fascia bianca di Noleggio e usato, in un riquadro suo -->
-  <div class="row row-settori t-5 t-piena t-bianca" data-fondo="bianco">
-    <section class="block">
-      <span class="block-id">BLOCCO 4 · I settori</span>
-      <h2>Settori</h2>
-      <div class="tiles" data-tiles>
-        <a class="tile" href="09-settore.html" data-url="/settori/assistenza-sociosanitaria/"><img class="tile-ico tile-img" src="../assets/images/settori/assistenzasociosanitariaV01.webp?v=2" alt="" aria-hidden="true"><span>Sanità</span></a>
-        <a class="tile" href="09-settore.html" data-url="/settori/horeca/"><img class="tile-ico tile-img" src="../assets/images/settori/HORECAV01.webp?v=2" alt="" aria-hidden="true"><span>Ho.Re.Ca.</span></a>
-        <a class="tile" href="09-settore.html" data-url="/settori/imprese-di-pulizia/"><img class="tile-ico tile-img" src="../assets/images/settori/imppulizieV01.webp?v=2" alt="" aria-hidden="true"><span>Imprese di pulizia</span></a>
-        <a class="tile" href="09-settore.html" data-url="/settori/industria/"><img class="tile-ico tile-img" src="../assets/images/settori/industriaV01.webp?v=2" alt="" aria-hidden="true"><span>Industria</span></a>
-        <a class="tile" href="09-settore.html" data-url="/settori/logistica/"><img class="tile-ico tile-img" src="../assets/images/settori/logisticaV01.webp?v=2" alt="" aria-hidden="true"><span>Logistica</span></a>
-        <a class="tile" href="09-settore.html" data-url="/settori/pubblica-amministrazione/"><img class="tile-ico tile-img" src="../assets/images/settori/pubblicaamministrazioneV01.webp?v=2" alt="" aria-hidden="true"><span>Pubblica Amministrazione</span></a>
-        <a class="tile" href="09-settore.html" data-url="/settori/retail/"><img class="tile-ico tile-img" src="../assets/images/settori/retailV01.webp?v=2" alt="" aria-hidden="true"><span>Retail</span></a>
-      </div>
-
-      <p class="small" style="margin-top:14px">I sette settori, in ordine alfabetico, portano <b>direttamente</b> alle loro pagine. Officine e metalmeccanica ed Edilizia e cantieri sono dentro Industria.
-        La pagina che li raccoglie (<code>/settori/</code>) non si raggiunge dalla home.</p>
-    </section>
     <div class="devnote">
       <div class="dn-h">DEV NOTE 117 — I settori in home</div>
       <dl>
@@ -339,7 +338,6 @@
       <div class="est">Stima 0,5 h</div>
     </div>
   </div>
-
 
   <!-- BLOCCO 5bis · Prodotti consigliati — sezione a parte (richiesta Socaf, 04/11/2026) -->
   <div class="row row-vetro row-consigliati-home t-outline" data-fondo="rosso">
