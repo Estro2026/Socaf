@@ -10703,3 +10703,5 @@ body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column
 
 /* versione per il cliente: nessuna nota di sviluppo, nessun segno di revisione */
 body.modo-cliente :is(.devbar,.devnote,.dn-drawer,.dn-pin,.rev-tag,#rev-panel){display:none !important}
+body.modo-cliente [data-modifica]{outline:none !important}
+body.modo-cliente .rev-tolto{display:none !important}
