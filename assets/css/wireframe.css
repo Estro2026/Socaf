@@ -10679,3 +10679,24 @@ body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column
 :is(#_fa1,body):is(#_fa2,body) .rd-macchine.t-bianca .rd-fam-altre a{border-color:#0085cf;color:#0085cf !important;-webkit-text-fill-color:#0085cf !important}
 :is(#_fa1,body):is(#_fa2,body) .rd-macchine.t-bianca .rd-fam-altre a:hover{background:rgba(0,133,207,.1)}
 :is(#_fa1,body):is(#_fa2,body) .rd-macchine.t-bianca .rd-fam-altre > span{color:#001e2a !important;-webkit-text-fill-color:#001e2a !important}
+
+/* 12/12/2026 · Consulenza tecnica: card famiglie con l'icona grande in un pannello a tutta altezza (a sinistra), testo a destra */
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac{display:grid;grid-template-columns:clamp(120px,13vw,168px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:0;row-gap:6px;padding:0;overflow:hidden;align-items:start}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-ico{grid-column:1;overflow:hidden;grid-row:1 / span 3;align-self:stretch;height:auto;min-height:150px;margin:0;border-radius:0;background:linear-gradient(160deg,rgba(0,133,207,.14),rgba(0,133,207,.04))}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-ico img{width:clamp(120px,12vw,160px);height:clamp(120px,12vw,160px)}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-ico img[src$=".svg"]{width:clamp(80px,7.5vw,104px);height:clamp(80px,7.5vw,104px)}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac :is(.rd-mac-nome,.rd-mac-desc,.rd-mac-link){grid-column:2;padding-inline:clamp(16px,1.8vw,24px)}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-nome{padding-top:clamp(16px,1.8vw,22px);font-size:18px}
+:is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac .rd-mac-link{padding-bottom:clamp(16px,1.8vw,22px);align-self:end}
+@media (max-width:760px){
+  :is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card{grid-template-columns:1fr !important}
+  :is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac{grid-template-columns:104px minmax(0,1fr)}
+  :is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-ico{grid-row:1 / span 3;min-height:0}
+  :is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-ico img{width:112px;height:112px;max-width:none}
+  :is(#_fc1,body):is(#_fc2,body) .rd-macchine .rd-fam-card .rd-mac-ico img[src$=".svg"]{width:64px;height:64px}
+}
+/* niente sottolineatura al passaggio del mouse su queste card e sui collegamenti « Cerchi altro? » */
+:is(#_fc1,body):is(#_fc2,body) :is(.rd-fam-card .rd-mac,.ct-altro .ct-link,.rd-fam-altre a):is(:hover,:focus-visible),
+:is(#_fc1,body):is(#_fc2,body) :is(.rd-fam-card .rd-mac,.ct-altro .ct-link,.rd-fam-altre a):is(:hover,:focus-visible) *{text-decoration:none !important}
+:is(#_fc1,body):is(#_fc2,body) :is(.rd-fam-card .rd-mac,.ct-altro .ct-link){text-decoration:none !important}
