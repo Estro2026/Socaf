@@ -97,3 +97,13 @@ Nel wireframe il vecchio indirizzo porta alla pagina nuova, che mostra la nota D
 5. **Servizi (11.1, 11.3)**: immagini, icone e consulenza in passaggi non fatte; servono foto vere e una scelta di Graphic.
 6. **Testi delle pagine tolte**: restano nei file, non si vedono; si tolgono dopo l'approvazione.
 7. **Commenti e modifiche condivisi tra persone**: servirebbe un servizio esterno (decisione di scope).
+
+## Aggiornamento dell'11/12/2026 (sostituisce le voci contrarie qui sopra)
+- **Parti tolte dal copywriter (C.6)**: FAQ, linguette, riquadri, sezioni « Approfondimenti », ISO 14001/45001 e frasi sulle vasche sono tolte come nella sua consegna. L'unica divergenza rimasta (due punti elenco di Idropulitrici usate) è stata tolta. Le parti tolte di Battitappeti seguono il nuovo indirizzo `aspiratori/battitappeti`.
+- **Toppe dei testi**: `TESTI_PAGINA` e `RITOCCHI` non esistono più in `wireframe.js`. Stanno in `assets/js/testi-pagine.js`, una voce per indirizzo: testi con nome (`correlateTitolo`, `crumbSottocategoria`, `crumbFamiglia`, `pillolaUsata`, `catalogoNuovo`, `senzaApprofondimenti`, `linguetteGruppi`) e, per poche pagine, `ritocchi` e `agganci` legati al testo esatto (la console avvisa se non lo trovano più).
+- **Allineati al copywriter**: frase del rendiconto in Pronto intervento; frase sul catalogo delle pagine dell'usato (con numeri calcolati); pillola « usata » delle I-MOP XXL tolta.
+- **LA 511-40 BT**: il nome in elenco torna « LA 511-40 BT » come nella consegna del copywriter (il cliente non si è espresso). Il dubbio sul noleggio/usato resta aperto (punto 2 sopra).
+- **Home**: le tessere bianche sono visibili subito (niente lampo del fondale rosso); Settori è dentro la stessa riga di « Noleggio e usato garantito »; tolta la nota sotto i settori.
+- **Redirect**: aggiunto `/referenze/` (indirizzo attuale) e le sue 6 schede. Elenco completo in `docs/sitemap-2026-12-11.md`. Verificati 25 redirect e 339 collegamenti.
+- **Commenti e modifiche condivisi**: esiste l'archivio su Cloudflare (Worker `socaf-revisione` + D1, cartella `cloudflare/archivio`); il punto 7 qui sopra è superato.
+- **Da confermare**: Noleggio lavatrici e Noleggio lavastoviglie (pagine nuove) — se farle o no.
