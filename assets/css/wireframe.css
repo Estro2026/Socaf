@@ -10705,3 +10705,6 @@ body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column
 body.modo-cliente :is(.devbar,.devnote,.dn-drawer,.dn-pin,.rev-tag,#rev-panel){display:none !important}
 body.modo-cliente [data-modifica]{outline:none !important}
 body.modo-cliente .rev-tolto{display:none !important}
+
+/* sfondo della hero della home: video ospitato nel sito (12/12/2026) */
+.hero-vimeo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
