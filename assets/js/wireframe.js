@@ -4945,6 +4945,7 @@
         '<ul class="rd-forza-lista">' + vPF.map(function (li) { var t = testo(li), k = (ICO_PF.filter(function (x) { return x[0].test(t); })[0] || [0, 'stella'])[1]; return '<li>' + icoRd(k) + '<span>' + esc(t) + '</span></li>'; }).join('') + '</ul>';
       var vant = document.querySelector('.row-vantaggi-chi');
       if (vant) vant.insertAdjacentHTML('afterend', riga('rd-storie', '12.3', storie) + riga('rd-forza', '12.5', forza));
+      caroselloForza(document.querySelector('.rd-forza-lista'));
       out += riga('rd-cosa', '12.5', cosa);
       if (nb) nb.remove();
     }
@@ -4952,6 +4953,35 @@
     if (out) { corpo.insertAdjacentHTML('afterend', out); corpo.remove(); }
     /* sulle sezioni bianche le icone delle macchine passano all'azzurro (regola colore): i toni si assegnano dopo, al montaggio */
     setTimeout(function () { document.querySelectorAll('.t-bianca .rd-mac-ico img').forEach(function (im) { im.src = im.src.replace('/rosse/', '/azzurre/'); }); }, 0);
+  }
+
+  /* 11/12/2026 (Sara, 12.6): su mobile i punti di forza sono un carosello esplicito, una scheda alla volta.
+     La lista resta una <ul> (CSS: scorrimento con aggancio sotto i 600px); qui frecce, contatore e tastiera. Sopra i 600px i comandi sono nascosti. */
+  function caroselloForza(ul) {
+    if (!ul || ul.dataset.car) return;
+    ul.dataset.car = '1';
+    var li = [].slice.call(ul.children), n = li.length; if (n < 2) return;
+    ul.setAttribute('role', 'group'); ul.setAttribute('aria-roledescription', 'carosello'); ul.setAttribute('aria-label', 'Punti di forza di Socaf'); ul.tabIndex = 0;
+    li.forEach(function (e, i) { e.setAttribute('role', 'group'); e.setAttribute('aria-roledescription', 'scheda'); e.setAttribute('aria-label', (i + 1) + ' di ' + n); });
+    var nav = document.createElement('div'); nav.className = 'rd-car-nav';
+    nav.innerHTML = '<button type="button" class="rd-car-prev" aria-label="Punto di forza precedente">‹</button>' +
+      '<span class="rd-car-conta" aria-live="polite"></span><button type="button" class="rd-car-next" aria-label="Punto di forza successivo">›</button>';
+    ul.insertAdjacentElement('afterend', nav);
+    var pr = nav.querySelector('.rd-car-prev'), nx = nav.querySelector('.rd-car-next'), co = nav.querySelector('.rd-car-conta');
+    function passo() { return li[1].offsetLeft - li[0].offsetLeft || ul.clientWidth; }
+    function indice() { return Math.max(0, Math.min(n - 1, Math.round(ul.scrollLeft / passo()))); }
+    function aggiorna() { var i = indice(); co.textContent = (i + 1) + ' / ' + n; pr.disabled = i === 0; nx.disabled = i === n - 1; }
+    function vai(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      var fermo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      ul.scrollTo({ left: i * passo(), behavior: fermo ? 'auto' : 'smooth' });
+    }
+    pr.addEventListener('click', function () { vai(indice() - 1); });
+    nx.addEventListener('click', function () { vai(indice() + 1); });
+    ul.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); vai(indice() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); vai(indice() - 1); } });
+    ul.addEventListener('scroll', function () { clearTimeout(ul._t); ul._t = setTimeout(aggiorna, 40); }, { passive: true });
+    window.addEventListener('resize', aggiorna);
+    aggiorna();
   }
 
   /* 10/12/2026 (Sara): nelle strisce a icone i simboli delle macchine devono sembrare tutti della stessa grandezza.

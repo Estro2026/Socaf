@@ -10333,15 +10333,25 @@ body[data-pagina="home"] .row-settori.t-bianca > .block > .tiles{margin:0 !impor
 :is(.t-outline,.t-vetro) .rd-forza-lista li{border-top-color:rgba(255,255,255,.3)}
 :is(#_ri,body) :is(.t-outline,.t-vetro) .rd-forza-lista .rd-ico{--rd-c:#e4002b;background:#fff}
 @media (max-width:1100px){.rd-forza-lista{grid-template-columns:1fr 1fr}}
-/* 11/12/2026 (Sara: su mobile i dodici punti allungavano troppo lo scroll): sotto i 600px diventano due file di schede
-   che scorrono di lato, ognuna aggancia il bordo; la scheda successiva resta in parte visibile e invita a scorrere (da approvare 12.6). */
+/* 11/12/2026 (Sara: su mobile i dodici punti di forza allungavano lo scroll; « un carosello esplicito, card by card »):
+   sotto i 600px una scheda alla volta, con frecce, contatore e scorrimento con il dito (da approvare 12.6). */
+.rd-car-nav{display:none}
 @media (max-width:600px){
-  .rd-forza-lista{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:min(78%,290px);gap:10px;
-    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad,16px);-webkit-overflow-scrolling:touch;
-    margin-inline:calc(var(--pad,16px) * -1);padding:2px var(--pad,16px) 12px;scrollbar-width:thin}
-  .rd-forza-lista li{scroll-snap-align:start;align-items:flex-start;gap:12px;padding:14px;border:1px solid rgba(0,30,42,.12);border-radius:14px;background:#fff;font-size:15px;line-height:1.35}
+  .rd-forza-lista{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;gap:12px;margin:clamp(20px,5vw,28px) 0 0;padding:0;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rd-forza-lista::-webkit-scrollbar{display:none}
+  .rd-forza-lista:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .rd-forza-lista li{box-sizing:border-box;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;align-items:center;gap:14px;padding:18px 16px;min-height:104px;
+    border:1px solid rgba(0,30,42,.12);border-radius:16px;background:#fff;font-size:17px;line-height:1.35;overflow-wrap:break-word}
+  .rd-forza-lista li > span:last-child{min-width:0}
   .rd-forza-lista .rd-ico{flex:none}
   :is(.t-outline,.t-vetro) .rd-forza-lista li{border-color:rgba(255,255,255,.3);background:transparent}
+  .rd-car-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .rd-car-nav button{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+  .rd-car-nav button:disabled{opacity:.35;cursor:default}
+  .rd-car-nav button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+  .rd-car-conta{font-size:15px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
+}
 }
 .rd-elenco{text-align:left;max-width:980px;margin-left:auto;margin-right:auto}
 /* mappa delle sedi: il nome della città si vede sempre nell'ovale (prima il testo bianco su bianco lo svuotava) */
