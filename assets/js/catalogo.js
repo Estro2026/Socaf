@@ -206,7 +206,9 @@
     var fam = SOTTO[s] ? SOTTO[s].fam : '';
     MACCHINE[s].forEach(function (m) {
       var f = flags(m.url);
-      m.noleggio = f.noleggio && !!(FAMIGLIE[fam] && FAMIGLIE[fam].noleggio);
+      /* 12/12/2026 (CLIENTE, REWORK SITO 3: « il noleggio comprende tutte le tipologie di macchine »): tutte le macchine hanno l'etichetta Noleggio.
+         I dati reali per singolo modello li darà Socaf. */
+      m.noleggio = true;
       m.usata = f.usata && !!(FAMIGLIE[fam] && FAMIGLIE[fam].usato);
       m.sub = s;
       m.fam = fam;

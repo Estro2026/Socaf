@@ -1184,7 +1184,9 @@
     document.querySelectorAll('[data-m-if-nol]').forEach(function (e) { if (!m.noleggio) e.remove(); });
     document.querySelectorAll('[data-m-if-usa]').forEach(function (e) { if (!m.usata) e.remove(); });
     document.querySelectorAll('[data-m-nol-link]').forEach(function (e) {
-      e.setAttribute('href', route('/noleggio/' + m.fam + '/')); e.dataset.url = '/noleggio/' + m.fam + '/';
+      /* la pagina di famiglia a noleggio esiste solo per alcune famiglie (e Lavatrici/Lavastoviglie non sono collegate): le altre rimandano a Noleggio */
+      var pgN = ISTANZE.noleggio.lista[m.fam], uN = pgN && !pgN.nuovo ? '/noleggio/' + m.fam + '/' : '/noleggio/';
+      e.setAttribute('href', route(uN)); e.dataset.url = uN;
     });
     document.querySelectorAll('[data-m-usa-link]').forEach(function (e) {
       var u = '/usato/' + (f.usato || '') + '/';
