@@ -288,7 +288,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -1518,7 +1518,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },
@@ -2549,7 +2549,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },
@@ -2713,7 +2713,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -2954,7 +2954,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -2973,7 +2973,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -2992,7 +2992,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -3011,7 +3011,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -3048,7 +3048,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -3067,7 +3067,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -3086,7 +3086,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -5759,7 +5759,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },
@@ -6193,7 +6193,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },
@@ -7093,7 +7093,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },
@@ -8189,7 +8189,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },
@@ -8404,7 +8404,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -8440,7 +8440,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -8512,7 +8512,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -8549,7 +8549,7 @@
   "pdf": null,
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    }
@@ -12187,7 +12187,7 @@
   ],
   "settori": [
    {
-    "nome": "Sanità",
+    "nome": "Assistenza sociosanitaria",
     "url": "/settori/assistenza-sociosanitaria/",
     "s": "assistenza-sociosanitaria"
    },

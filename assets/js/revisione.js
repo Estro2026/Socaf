@@ -45,7 +45,7 @@
     '8.5': { t: '« Dove ritirare e consegnare »: schede sede come in home', f: 'CLIENTE' },
     '9.1': { t: 'Settori: via Officine e meccanica, Edilizia e cantieri (menu e collegamenti)', f: 'CLIENTE' },
     '9.2': { t: 'Settori: via tutti i blocchi delle referenze', f: 'CLIENTE' },
-    '9.3': { t: 'Ordine dei blocchi: prima i prodotti, poi le macchine (Sanità, Ho.Re.Ca., Imprese di pulizia, Retail)', f: 'CLIENTE' },
+    '9.3': { t: 'Ordine dei blocchi: prima i prodotti, poi le macchine (Assistenza sociosanitaria, Ho.Re.Ca., Imprese di pulizia, Retail)', f: 'CLIENTE' },
     '9.5': { t: 'Ho.Re.Ca.: lavastoviglie, lavabicchieri e macchine del ghiaccio tra le macchine', f: 'CLIENTE' },
     '9.6': { t: 'Ho.Re.Ca.: stessa dimensione del testo in tutta la descrizione', f: 'CLIENTE' },
     '9.7': { t: 'Industria: via il blocco delle specializzazioni', f: 'CLIENTE' },

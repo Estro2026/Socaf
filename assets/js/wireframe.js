@@ -51,7 +51,7 @@
     { label: 'Noleggio', type: 'flat', href: '/noleggio/' },
     /* settori in ordine alfabetico; 10/12/2026 (punto 9): Officine ed Edilizia escono, sono comprese in Industria */
     { label: 'Settori', type: 'drop', note: 'Nessuna pagina nel menu', items: [
-      ['Sanità', '/settori/assistenza-sociosanitaria/'], ['Ho.Re.Ca.', '/settori/horeca/'],
+      ['Assistenza sociosanitaria', '/settori/assistenza-sociosanitaria/'], ['Ho.Re.Ca.', '/settori/horeca/'],
       ['Imprese di pulizia', '/settori/imprese-di-pulizia/'], ['Industria', '/settori/industria/'],
       ['Logistica', '/settori/logistica/'], ['Pubblica Amministrazione', '/settori/pubblica-amministrazione/'],
       ['Retail', '/settori/retail/']
@@ -1724,7 +1724,7 @@
   var ISTANZE = {
     settore: { param: 's', base: '/settori/', def: 'industria', lista: {
       /* Settore nuovo (richiesta Socaf, novembre 2026). Selezione di macchine = PROPOSTA, da confermare con Socaf; testi da fornire. */
-      'assistenza-sociosanitaria': { nome: 'Sanità', h1: "Prodotti e macchine per la pulizia nella sanità", per: "l'assistenza sociosanitaria", in: "I prodotti più usati nella sanità",
+      'assistenza-sociosanitaria': { nome: 'Assistenza sociosanitaria', h1: "Prodotti e macchine per la pulizia nell'assistenza sociosanitaria", per: "l'assistenza sociosanitaria", in: "I prodotti più usati nell'assistenza sociosanitaria",
         approf: 'La pulizia nelle strutture sanitarie', fonte: null, nuovo: true,
         subs: ['lavatrici/fx', 'lavatrici/essiccatoi', 'lavapavimenti/lavapavimenti-uomo-terra', 'aspiratori/aspiratori-professionali', 'lavastoviglie/lavapiatti'], ref: [], ordine: 'prodotti' },
       'horeca': { nome: 'Ho.Re.Ca.', h1: 'Macchine per la pulizia nel settore Ho.Re.Ca.', per: "hotel, ristoranti e bar", in: "nell'Ho.Re.Ca.",
@@ -5625,9 +5625,9 @@
 
 /* 10/12/2026 (Sara, APPROVATO): i settori in ordine alfabetico ovunque (icone, « Dove si usano », menu, footer, elenchi),
    come chiesto dal cliente in « modifiche sito 2.0 » (OP-20). Ordine per il nome che si legge sul sito:
-   Ho.Re.Ca., Imprese di pulizia, Industria, Logistica, Pubblica Amministrazione, Retail, Sanità (assistenza-sociosanitaria). Sostituisce l'ordine provvisorio del 10/12. */
+   Assistenza sociosanitaria, Ho.Re.Ca., Imprese di pulizia, Industria, Logistica, Pubblica Amministrazione, Retail. 12/12/2026: il nome del cliente « Assistenza sociosanitaria » (modifiche sito 1) sostituisce « Sanità » del copywriter e va in testa all'ordine alfabetico. */
 (function ordineSettori() {
-  var ORD = ['horeca', 'imprese-di-pulizia', 'industria', 'logistica', 'pubblica-amministrazione', 'retail', 'assistenza-sociosanitaria'];
+  var ORD = ['assistenza-sociosanitaria', 'horeca', 'imprese-di-pulizia', 'industria', 'logistica', 'pubblica-amministrazione', 'retail'];
   function slug(a) { var u = a.getAttribute('data-url') || a.getAttribute('href') || '', m = u.match(/\/settori\/([a-z-]+)\/?$/); return m ? m[1] : null; }
   function f() {
     var gruppi = new Map();
