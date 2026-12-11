@@ -862,6 +862,7 @@ window.SOCAF_TESTI_PAGINE = {
   },
   "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xl/": {
     crumbSottocategoria: "Verticali",
+    pillolaUsata: "",
     correlateTitolo: "Altre lavapavimenti verticali",
     sezioni: [
       null
@@ -1184,9 +1185,9 @@ window.SOCAF_TESTI_PAGINE = {
   "/lavastoviglie/lavastoviglie-a-traino/": {
     intro: { giallo: "Le lavastoviglie a traino sono lavastoviglie professionali per la ristorazione. Socaf ne cura l'assistenza tecnica, con interventi rapidi, ricambi originali e piani di manutenzione programmata.", nota: "[DA DEFINIRE CON SOCAF: come funzionano e per quali volumi di lavaggio]" },
     sezioni: [
-      { h: "Cosa sono", b: [{ giallo: "" }] },
+      { h: "Cosa sono", b: [{ giallo: "Su socaf.it non c'è un testo per « Cosa sono »: da scrivere con Socaf." }] },
       { h: "Acqua e detergenti", b: ["Il risultato del lavaggio dipende anche dall'acqua: con acqua dura la lavastoviglie si abbina a un addolcitore o a un impianto a osmosi."] },
-      { h: "Dove si usano", b: [{ giallo: "" }] }
+      { h: "Dove si usano", b: [{ giallo: "Su socaf.it non c'è un testo per « Dove si usano »: da scrivere con Socaf." }] }
     ],
     faq: [
       ["Come funziona una lavastoviglie a traino?", null],

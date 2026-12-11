@@ -189,10 +189,16 @@
 
   /* Flag noleggio / usato: SEGNAPOSTO deterministico, in attesa del data entry
      dei 238 valori. Serve solo a far vedere le etichette nel wireframe. */
-  function flags(url) {
+  function hashUrl(url) {
     var h = 0, i;
     for (i = 0; i < url.length; i++) h = (h * 31 + url.charCodeAt(i)) >>> 0;
-    return { noleggio: h % 10 < 5, usata: (h >> 3) % 10 < 4 };
+    return h;
+  }
+  function flags(url) {
+    /* 11/12/2026: il segnaposto « noleggio » resta quello di prima del cambio di indirizzo i-mop → verticali (le schede I-MOP tornano come prima);
+       « usata » segue l'indirizzo nuovo, come nella consegna del copywriter (che ha già tolto l'etichetta dove serviva) */
+    var h = hashUrl(url), hn = hashUrl(url.replace('/lavapavimenti-verticali/', '/i-mop/'));
+    return { noleggio: hn % 10 < 5, usata: (h >> 3) % 10 < 4 };
   }
 
   Object.keys(MACCHINE).forEach(function (s) {

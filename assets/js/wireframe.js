@@ -4801,8 +4801,9 @@
         '<ul class="rd-pillole"><li>' + icoRd('prova') + 'Gratis</li><li>' + icoRd('contratto') + 'Senza obbligo d\'acquisto</li><li>' + icoRd('furgone') + 'Trasporto a carico di Socaf</li></ul></div>');
       var FAM = [['Lavapavimenti', '/lavapavimenti/'], ['Spazzatrici', '/spazzatrici/'], ['Idropulitrici', '/idropulitrici/'], ['Aspiratori', '/aspiratori/'], ['Robot', '/robot/'],
         ['Lavastoviglie', '/lavastoviglie/'], ['Lavabicchieri', '/lavastoviglie/lavabicchieri/'], ['Lavapentole', '/lavastoviglie/lavaoggetti/'], ['Lavatrici industriali', '/lavatrici/']];
-      /* 10/12/2026 (Sara): tolti i paragrafi sotto la striscia (elenco del copywriter per famiglia) */
-      out += strisciaMac('Famiglie di macchine', pF.map(html).join(''), FAM);
+      /* 11/12/2026: l'elenco del copywriter per famiglia (le descrizioni) torna sotto la striscia; il cliente non ne ha chiesto la rimozione */
+      out += strisciaMac('Famiglie di macchine', pF.map(html).join(''), FAM,
+        vF.length ? '<ul class="rd-fam-elenco">' + vF.map(function (v) { return '<li>' + v.innerHTML + '</li>'; }).join('') + '</ul>' : '');
     }
 
     if (slug === '/servizi/soluzioni-finanziarie/') {
