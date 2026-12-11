@@ -63,6 +63,7 @@
     '12.2': { t: 'Chi siamo: i numeri dell’azienda, gli stessi della home', f: 'PROPOSTA', d: 'Revisione strutturale chiesta al punto 12.' },
     '12.3': { t: 'Chi siamo: « Tre storie, un’unica azienda », linea del tempo 1982 · 1983 · 1992 · 2027 con le tre aziende', f: 'PROPOSTA', d: 'Al posto delle tappe e delle linguette Socaf, Bottoni, Tecno Clean (stessi testi). Anni di Bottoni e Tecno Clean da confermare con Socaf.' },
     '12.6': { t: 'Chi siamo su mobile: i dodici punti di forza in un carosello, una scheda alla volta', f: 'CLIENTE', d: 'Prima erano 12 righe in colonna (circa 900 px di scroll). Ora: una scheda per volta, frecce avanti e indietro, contatore (es. 3 / 12) e scorrimento con il dito. Su computer e tablet non cambia nulla.' },
+    '16.1': { t: 'Menu su mobile: si vede tutto appena si apre, senza scorrere', f: 'CLIENTE', d: 'Voci più compatte che seguono l’altezza dello schermo; con il menu aperto la barra Modifiche · Commenta · Pennino si nasconde. Corretto anche il pulsante che mostrava « Chiudi » a menu chiuso (un testo salvato per sbaglio dal pennino) e il pennino non lo modifica più.' },
     '15.1': { t: 'Lavastoviglie e Lavatrici: tolte le sezioni « Anche a noleggio » e « Anche usata »', f: 'CLIENTE', d: 'Per ora le pagine Noleggio lavastoviglie e Noleggio lavatrici (8.4) non sono più collegate dalla pagina Noleggio: esistono ancora, ma non si raggiungono da lì.' },
     '12.5': { t: 'Chi siamo: « Che cosa facciamo » con foto e numeri, punti di forza in dodici schede con icona', f: 'PROPOSTA', d: 'Revisione grafica e strutturale chiesta il 10/12/2026. Ordine: fusione, che cosa cambia, tre storie, che cosa facciamo, punti di forza, persone, sedi, modulo. Numeri: aggiunto « +130 collaboratori » dal testo del copywriter.' },
     '13.1': { t: 'Contatti: mappa più vicina, inquadrata sulle cinque sedi', f: 'CLIENTE', d: 'Zoom 8 su desktop e laptop (prima 7), 7 su tablet, 6 su mobile: il più vicino in cui le cinque sedi stanno nel riquadro.' },
@@ -258,7 +259,8 @@
   /* 10/12/2026 (Sara: « ogni testo, qualsiasi testo può essere modificato con il pennino »).
      Unità modificabile = l'elemento più esterno che ha testo proprio (non solo figli): un paragrafo con un link dentro è un'unità,
      il testo di una card, di un pulsante, del menu o del footer è un'unità. I contenitori di sezione non lo diventano mai. */
-  var ESCLUDI = '.devnote,.dn-drawer,#rev-bar,#rev-panel,#rev-filo,.block-id,[data-devbar],.rev-tag,.rev-pin,script,style,noscript,svg,template,select,option,textarea';
+  /* .burger = pulsante del menu su mobile: il suo testo cambia da solo (Menu / Chiudi), non è un testo da correggere */
+  var ESCLUDI = '.devnote,.dn-drawer,#rev-bar,#rev-panel,#rev-filo,.block-id,[data-devbar],.rev-tag,.rev-pin,.burger,script,style,noscript,svg,template,select,option,textarea';
   var CONTENITORI = /^(HTML|BODY|MAIN|SECTION|ARTICLE|ASIDE|HEADER|FOOTER|NAV|FORM|UL|OL|DL|TABLE|THEAD|TBODY|TFOOT|TR|DETAILS|FIELDSET|FIGURE)$/;
   function haTesto(el) { for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && /\S/.test(n.nodeValue)) return true; return false; }
   function unita(el) {
@@ -320,7 +322,7 @@
   function applicaTesti() {
     var t = leggi(K_TESTI, {})[pagina()] || {};
     Object.keys(t).forEach(function (k) {
-      var el = trova(k); if (!el || testoPulito(el) !== t[k].prima) return;
+      var el = trova(k); if (!el || el.closest('.burger') || testoPulito(el) !== t[k].prima) return;
       el.setAttribute('data-rev-prima', t[k].prima);
       applicaUno(el, t[k].prima, t[k].dopo);
       el.classList.add('rev-cambiato');

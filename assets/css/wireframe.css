@@ -10547,3 +10547,19 @@ body.pagina-interna .row-testata.testata-video > .testata-foto img{position:abso
   :is(#_fn1,body):is(#_fn2,body):is(#_fn3,body):is(#_fn4,body):is(#_fn5,body):is(#_fn6,body):is(#_fn7,body):is(#_fn8,body):is(#_fn9,body):is(#_fn10,body):is(#_fn11,body):is(#_fn12,body):is(#_fn13,body):is(#_fn14,body):is(#_fn15,body) .tabella-formule .specs-formule tbody th .rd-ico svg{width:18px !important;height:18px !important}
   :is(#_fn1,body):is(#_fn2,body):is(#_fn3,body):is(#_fn4,body):is(#_fn5,body):is(#_fn6,body):is(#_fn7,body):is(#_fn8,body):is(#_fn9,body):is(#_fn10,body):is(#_fn11,body):is(#_fn12,body):is(#_fn13,body):is(#_fn14,body):is(#_fn15,body) .tabella-formule .specs-formule thead th[data-corto]::after{font-size:11px !important}
 }
+
+/* 11/12/2026 (Sara): il menu su mobile deve vedersi tutto appena si apre, senza scorrere (da approvare 16.1).
+   Voci più compatte, con altezza che segue lo schermo, e pannello che può arrivare quasi in fondo; lo scorrimento resta solo
+   come rete di sicurezza per schermi molto bassi o con più voci aperte. */
+@media (max-width:1279px){
+  :is(#_m1,body):is(#_m2,body) .site-header .mobile-panel{padding:8px !important;
+    max-height:calc(100vh - var(--devbar-h,0px) - 100px);max-height:calc(100dvh - var(--devbar-h,0px) - 100px)}
+  .mobile-panel .acc + .acc{margin-top:0 !important}
+  .mobile-panel .acc > button,.mobile-panel .acc > a{min-height:clamp(38px,5.8dvh,50px);padding:0 16px !important;font-size:16px !important;line-height:1.25}
+  .mobile-panel .mp-extra{margin:6px 4px 2px;padding-top:8px;gap:6px}
+  .mobile-panel .mp-extra a{min-height:clamp(36px,5.4dvh,44px)}
+}
+/* sullo scorrimento: niente animazione automatica (al ritorno su una pagina il browser rimette la posizione e non deve scivolare) */
+@media (max-width:1279px){html{scroll-behavior:auto}}
+/* con il menu aperto la barra di revisione (Modifiche · Commenta · Pennino) non deve coprire le ultime voci */
+body:has(.mobile-panel[data-open="true"]) #rev-bar{display:none !important}
