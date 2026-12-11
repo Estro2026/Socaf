@@ -13,6 +13,11 @@
    Riquadri con nome: comprende, panoramica, articoliElenco, elencoProdotti, domandeRiquadro (testo al posto del riquadro « Servono informazioni »).
    linguette: [titoli] dei settori; null = titolo del modello.
    Un paragrafo è una stringa; un elenco puntato è un array di stringhe.
+   Testi delle schede macchina: correlateTitolo (titolo dei correlati), crumbSottocategoria / crumbFamiglia (briciole),
+   pillolaUsata (testo della pillola « usata »; stringa vuota = pillola vuota), catalogoNuovo (pagine dell'usato:
+   {n} = macchine del catalogo, {t} = tipologie, calcolati dal sito), senzaApprofondimenti: true (toglie la sezione),
+   linguetteGruppi, agganci.
+   ritocchi: [ [tag, testo di partenza, …] ] e agganci sono legati al testo ESATTO della pagina: usarli solo se non c'è un testo con nome.
    Se un testo non trova più il suo posto nella pagina, la console del browser lo segnala. */
 window.SOCAF_TESTI_PAGINE = {
   "/altri-macchinari/": {
