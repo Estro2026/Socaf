@@ -10660,3 +10660,7 @@ body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column
   body .sedi:has(> .sede:nth-child(5):last-child){grid-template-columns:minmax(0,1fr) !important}
   body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column:auto !important}
 }
+
+/* 11/12/2026 · « Vedi la sede » sulla fascia rossa della Home: stesso colore del testo della scheda (bianco), non rosso su rosso */
+:is(#_sv1,body):is(#_sv2,body):is(#_sv3,body):is(#_sv4,body):is(#_sv5,body):is(#_sv6,body):is(#_sv7,body):is(#_sv8,body):is(#_sv9,body):is(#_sv10,body):is(#_sv11,body):is(#_sv12,body):is(#_sv13,body):is(#_sv14,body):is(#_sv15,body):is(#_sv16,body)[data-pagina="home"] .row-sedi .sede a.btn-link{color:#fff !important;-webkit-text-fill-color:#fff !important}
+:is(#_sv1,body):is(#_sv2,body):is(#_sv3,body):is(#_sv4,body):is(#_sv5,body):is(#_sv6,body):is(#_sv7,body):is(#_sv8,body):is(#_sv9,body):is(#_sv10,body):is(#_sv11,body):is(#_sv12,body):is(#_sv13,body):is(#_sv14,body):is(#_sv15,body):is(#_sv16,body)[data-pagina="home"] .row-sedi .sede a.btn-link::before{border-left-color:#fff !important}
