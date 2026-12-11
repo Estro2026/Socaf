@@ -2170,7 +2170,8 @@
         '<h2>Le tappe</h2>' +
         '<ol class="chi-tappe" data-modifica="12.3">' +
           '<li><b>1982</b><span>Nasce Socaf.</span></li>' +
-          '<li><b>1983 · 1992</b><span ' + 'title="DA SOCAF" style="' + GIALLO + '">Nascono Bottoni e Tecno Clean: anni e nomi da confermare con Socaf.</span></li>' +
+          '<li><b>1983</b><span>Nasce Bottoni.</span></li>' +
+          '<li><b>1992</b><span>Nasce Tecno Clean.</span></li>' +
           '<li><b>1° gennaio 2027</b><span>Socaf, Bottoni e Tecno Clean diventano un\'unica azienda.</span></li></ol>' +
         '</section></div>');
       var rc = document.querySelector('[data-p-if="corpo"]');
