@@ -4912,13 +4912,11 @@
           PASSI.map(function (x, i) {
             return '<div class="rd-ps-pane" role="tabpanel" id="rd-ps-p' + i + '" aria-labelledby="rd-ps-b' + i + '"' + (i ? ' hidden' : '') + '>' +
               '<div class="rd-ps-t"><p class="rd-etichetta">Passaggio ' + (i + 1) + ' di 4</p><h3>' + icoRd(x[0]) + x[1] + '</h3>' + (x[3] ? '<p>' + voce(x[3]) + '</p>' : '') +
-              (i < 3 ? '<button type="button" class="rd-ps-dopo" data-vai="' + (i + 1) + '">Passaggio successivo: ' + PASSI[i + 1][2] + ' →</button>' : '') + '</div>' +
+              '<div class="rd-ps-frecce"><button type="button" class="rd-ps-prev" aria-label="Passaggio precedente"' + (i ? '' : ' disabled') + '>‹</button>' +
+                '<span class="rd-ps-conta" aria-live="polite">' + (i + 1) + ' / 4</span>' +
+                '<button type="button" class="rd-ps-next" aria-label="Passaggio successivo"' + (i < 3 ? '' : ' disabled') + '>›</button></div></div>' +
               '<div class="rd-ps-img" aria-hidden="true"><span>Immagine segnaposto: ' + x[2].toLowerCase() + '</span></div></div>';
           }).join('') +
-          /* 11/12/2026 (Sara): su mobile le schede hanno le frecce avanti / indietro e il conteggio */
-          '<div class="rd-ps-frecce"><button type="button" class="rd-ps-prev" aria-label="Passaggio precedente" disabled>‹</button>' +
-            '<span class="rd-ps-conta" aria-live="polite">1 / 4</span>' +
-            '<button type="button" class="rd-ps-next" aria-label="Passaggio successivo">›</button></div>' +
         '</div>' +
         (pN[1] ? '<div class="rd-an-piano"><div class="rd-an-piano-t"><p class="rd-etichetta">Il piano di lavoro</p>' + html(pN[1]) + '</div>' +
           '<ul class="rd-an-voci">' + [['piano', 'Prodotti per ogni ambiente'], ['dosaggio', 'Dosaggi'], ['calendario', 'Frequenza di utilizzo'], ['dpi', 'DPI richiesti']].map(function (v) {
@@ -5056,9 +5054,6 @@
     i = (i + tabs.length) % tabs.length;
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
     panes.forEach(function (p, k) { p.hidden = k !== i; });
-    var c = box.querySelector('.rd-ps-conta'); if (c) c.textContent = (i + 1) + ' / ' + tabs.length;
-    var pv = box.querySelector('.rd-ps-prev'), nx = box.querySelector('.rd-ps-next');
-    if (pv) pv.disabled = i <= 0; if (nx) nx.disabled = i >= tabs.length - 1;
     /* preventScroll: prima il fuoco faceva risalire la pagina alle linguette a ogni passaggio */
     if (fuoco) tabs[i].focus({ preventScroll: true });
   }
@@ -5066,8 +5061,8 @@
     var box = e.target.closest && e.target.closest('[data-rd-passi]'); if (!box) return;
     var t = e.target.closest('[role=tab]'), d = e.target.closest('.rd-ps-dopo'), fr = e.target.closest('.rd-ps-prev, .rd-ps-next');
     if (fr) {
-      var tt = [].slice.call(box.querySelectorAll('[role=tab]')), cur = tt.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
-      var nuovo = Math.max(0, Math.min(tt.length - 1, cur + (fr.classList.contains('rd-ps-next') ? 1 : -1)));
+      var pp = [].slice.call(box.querySelectorAll('[role=tabpanel]')), cur = pp.indexOf(fr.closest('[role=tabpanel]'));
+      var nuovo = Math.max(0, Math.min(pp.length - 1, cur + (fr.classList.contains('rd-ps-next') ? 1 : -1)));
       passoRd(box, nuovo, false); return;
     }
     if (t) passoRd(box, [].indexOf.call(box.querySelectorAll('[role=tab]'), t));
@@ -5423,6 +5418,16 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(parti);
       var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(parti, 250); });
       setTimeout(parti, 400);
+    })();
+    /* rete di sicurezza: se su un telefono la pagina risulta più larga dello schermo (video dell'hero non ritagliato), il video torna nella larghezza dello schermo */
+    (function nienteLarghezzaExtra() {
+      function controlla() {
+        var de = document.documentElement, vv = window.visualViewport;
+        var largo = de.scrollWidth > window.innerWidth + 2 || (vv && vv.scale < 0.98 && vv.width > window.innerWidth + 2);
+        if (largo) de.classList.add('fit-video');
+      }
+      window.addEventListener('load', controlla);
+      setTimeout(controlla, 1500); setTimeout(controlla, 4000);
     })();
     /* strisce a icone: il titolo su più righe si stringe alla sua riga più lunga,
        così lo stacco dalle icone è sempre quello previsto (40px) e non resta un vuoto */
