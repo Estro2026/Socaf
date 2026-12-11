@@ -1726,7 +1726,7 @@
   var ISTANZE = {
     settore: { param: 's', base: '/settori/', def: 'industria', lista: {
       /* Settore nuovo (richiesta Socaf, novembre 2026). Selezione di macchine = PROPOSTA, da confermare con Socaf; testi da fornire. */
-      'assistenza-sociosanitaria': { nome: 'Assistenza sociosanitaria', h1: "Prodotti e macchine per la pulizia nell'assistenza sociosanitaria", per: "l'assistenza sociosanitaria", in: "I prodotti più usati nell'assistenza sociosanitaria",
+      'assistenza-sociosanitaria': { nome: 'Assistenza sociosanitaria', h1: "Prodotti e macchine per la pulizia nella sanità", per: "l'assistenza sociosanitaria", in: "I prodotti più usati nella sanità",
         approf: 'La pulizia nelle strutture sanitarie', fonte: null, nuovo: true,
         subs: ['lavatrici/fx', 'lavatrici/essiccatoi', 'lavapavimenti/lavapavimenti-uomo-terra', 'aspiratori/aspiratori-professionali', 'lavastoviglie/lavapiatti'], ref: [], ordine: 'prodotti' },
       'horeca': { nome: 'Ho.Re.Ca.', h1: 'Macchine per la pulizia nel settore Ho.Re.Ca.', per: "hotel, ristoranti e bar", in: "nell'Ho.Re.Ca.",

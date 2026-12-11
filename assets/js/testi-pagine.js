@@ -1780,13 +1780,13 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quali disinfettanti si usano nelle strutture sanitarie?", "Nelle strutture sanitarie si usano concentrati a base di cloro: la dosatrice KALIBRA li dosa con l'acqua e il modello KALIBRA 100 controlla con precisione i PPM di cloro durante la diluizione."],
       ["Che cosa sono i presidi medico-chirurgici?", "Sono disinfettanti registrati presso il Ministero della Salute: nel nome compare la sigla PMC, come in DEORNET CLOR PMC e RIFRAXSAN PMC, entrambi nel catalogo Socaf."],
       ["Come si organizza la pulizia di una casa di riposo?", "Con un piano di lavoro che indica prodotti, dosaggi, frequenze e DPI, e con la formazione del personale. DEORNET CLOR PMC disinfetta pavimenti, sanitari e servizi igienici delle case di riposo; i robot spazzatrici puliscono i pavimenti in autonomia."],
-      ["Le macchine per l'assistenza sociosanitaria sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe; nel lungo termine anche consegna e manutenzione."]
+      ["Le macchine per la sanità sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe; nel lungo termine anche consegna e manutenzione."]
     ],
     articoliElenco: "Pulizia negli ospedali: prevenire il rischio infezioni con le lavapavimenti · I-MOP di Socaf: regina in pulizia per il settore sanitario",
-    articoliTitolo: "Approfondimenti per l'assistenza sociosanitaria",
+    articoliTitolo: "Approfondimenti per la sanità",
     linguette: ["Detersione e disinfezione", "Pavimenti e aspirazione", "Lavanderia della struttura", "Attrezzature e metodi", "Igiene delle mani", "Piano di lavoro"],
-    macchine: "Le macchine per l'assistenza sociosanitaria",
-    prodotti: { giallo: "I prodotti più usati nell'assistenza sociosanitaria" },
+    macchine: "Le macchine per la sanità",
+    prodotti: { giallo: "I prodotti più usati nella sanità" },
   },
   "/settori/edilizia-cantieri/": {
     sezioni: [
