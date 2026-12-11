@@ -5344,6 +5344,48 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(applica);
       var tv; window.addEventListener('resize', function () { clearTimeout(tv); tv = setTimeout(applica, 150); });
     })();
+    /* REGOLA (Sara, 11/12/2026): nel sito nessuna parola va mai spezzata a metà a fine riga, né in italiano né in inglese
+       (es. « cam‑po », « personaliz‑zate »). Gli spazi non separabili messi da BREVI e da nienteVedove tengono unite le parole brevi
+       alla successiva: se il gruppo non ci sta nella riga il browser spezza una parola. Qui si controlla e, dove una parola è
+       spezzata, si sciolgono gli spazi non separabili di quel gruppo, così va a capo tra parole intere. */
+    (function nienteParoleSpezzate() {
+      var NB = '\u00a0';
+      function spezzata(n, ini, fine) {
+        var r = document.createRange(); r.setStart(n, ini); r.setEnd(n, fine);
+        var rs = [].filter.call(r.getClientRects(), function (q) { return q.width > 0.5; });
+        if (rs.length < 2) return false;
+        var tops = {}; rs.forEach(function (q) { tops[Math.round(q.top / 4)] = 1; });
+        return Object.keys(tops).length > 1;
+      }
+      function ripara() {
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, lista = [];
+        while ((n = w.nextNode())) {
+          if (n.nodeValue.indexOf(NB) < 0) continue;
+          var el = n.parentElement;
+          if (!el || el.closest('script, style, .devnote, .dn-drawer, #rev-bar, #rev-panel')) continue;
+          lista.push(n);
+        }
+        lista.forEach(function (nodo) {
+          for (var giro = 0; giro < 8; giro++) {
+            var v = nodo.nodeValue, re = /[^\s\u00a0]+/g, m, tocca = false;
+            while ((m = re.exec(v))) {
+              if (m[0].length < 4 || !spezzata(nodo, m.index, m.index + m[0].length)) continue;
+              var a = m.index, b = m.index + m[0].length;
+              while (a > 1 && v.charAt(a - 1) === NB) { a--; while (a > 0 && !/[\s\u00a0]/.test(v.charAt(a - 1))) a--; }
+              while (b < v.length - 1 && v.charAt(b) === NB) { b++; while (b < v.length && !/[\s\u00a0]/.test(v.charAt(b))) b++; }
+              nodo.nodeValue = v.slice(0, a) + v.slice(a, b).replace(/\u00a0/g, ' ') + v.slice(b);
+              tocca = true; break;
+            }
+            if (!tocca) break;
+          }
+        });
+      }
+      function parti() { ripara(); }
+      window.addEventListener('load', parti);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(parti);
+      var tr; window.addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(parti, 250); });
+      setTimeout(parti, 400);
+    })();
     /* strisce a icone: il titolo su più righe si stringe alla sua riga più lunga,
        così lo stacco dalle icone è sempre quello previsto (40px) e non resta un vuoto */
     (function titoliStrisce() {

@@ -10563,3 +10563,32 @@ body.pagina-interna .row-testata.testata-video > .testata-foto img{position:abso
 @media (max-width:1279px){html{scroll-behavior:auto}}
 /* con il menu aperto la barra di revisione (Modifiche · Commenta · Pennino) non deve coprire le ultime voci */
 body:has(.mobile-panel[data-open="true"]) #rev-bar{display:none !important}
+
+/* 11/12/2026 (Sara): su mobile « 1 azienda dal 1° gennaio 2027 » era attaccata ai bordi della bolla: bolla un poco più grande, testo con margine interno e centrato (16.2) */
+@media (max-width:760px){
+  :is(#_r1,body):is(#_r2,body):is(#_r3,body) .fusione-socaf.fusione-socaf .fc-core{width:31%;padding:0 4%;box-sizing:border-box;left:69%}
+  .fusione .fc-core small{font-size:clamp(8.5px,2.5vw,11px);line-height:1.2;text-align:center;margin-top:2px;white-space:nowrap}
+  .fusione .fc-core b{font-size:clamp(28px,8.5vw,44px)}
+}
+
+/* 11/12/2026 (Sara): nessuna parola spezzata (16.3). Su mobile le tabelle delle schede tecniche avevano due colonne da 110px con 22px di margine
+   interno: restavano ~66px per il testo e le parole si spezzavano. Etichetta sopra e valore sotto, a tutta larghezza. */
+@media (max-width:600px){
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte){display:block;table-layout:auto;border-spacing:0}
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte) thead{display:none}
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte) tbody{display:block}
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte) tbody tr{display:block;margin:0 0 10px}
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte) tbody tr > *{display:block;width:auto !important;padding:12px 18px !important;overflow-wrap:normal;word-break:normal;hyphens:manual}
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte) tbody tr > th{padding-bottom:2px !important;border-radius:18px 18px 0 0 !important;font-size:15px !important}
+  :is(#_sp1,body):is(#_sp2,body) table.specs:not(.specs-carte) tbody tr > td{padding-top:0 !important;border-radius:0 0 18px 18px !important;text-align:left !important}
+}
+/* titoli lunghi su schermi stretti: la parola più lunga deve starci intera */
+@media (max-width:480px){
+  :is(#_sp1,body):is(#_sp2,body) h1{font-size:clamp(26px,8.4vw,36px) !important;overflow-wrap:normal;word-break:normal;hyphens:manual}
+}
+/* schermi di 320px: schede a fisarmonica e titoli di terzo livello con parole lunghe */
+@media (max-width:340px){
+  :is(#_sp1,body):is(#_sp2,body) .t-tabs > .t-nav > [role=tab]{font-size:14.5px !important;padding:12px 38px 12px 12px !important;overflow-wrap:normal;hyphens:manual}
+  :is(#_sp1,body):is(#_sp2,body):is(#_sp3,body):is(#_sp4,body):is(#_sp5,body):is(#_sp6,body) :is(h3,h2.h3,.h3){font-size:clamp(16px,5.6vw,20px) !important;overflow-wrap:normal;hyphens:manual}
+  :is(#_sp1,body):is(#_sp2,body) h1{font-size:clamp(22px,8vw,36px) !important}
+}
