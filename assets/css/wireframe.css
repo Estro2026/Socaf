@@ -5124,7 +5124,7 @@ body:not([data-testata="blu"]) .intro-canvas{opacity:.3}
 /* prima era una fascia dietro la testata e lasciava vuoti in alto e ai lati:
    ora è fissa a tutto schermo, come il fondo della hero in home */
 .intro-scena{position:fixed;inset:0;top:0;left:0;width:100vw;height:100vh;
-  height:100dvh;z-index:-1;margin:0;
+  z-index:-1;margin:0;
   -webkit-mask:none !important;mask:none !important}
 .intro-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;
   opacity:.55;mix-blend-mode:soft-light}
@@ -9705,7 +9705,7 @@ body.pagina-interna .row-testata .tiles-icone.testata-icone{grid-template-column
 /* Pannello sotto la barra, non più dentro l'altezza dell'intestazione (prima ne gonfiava la misura e si tagliava). Forme tonde come la barra, nessun numero verde ripetuto. */
 @media (max-width:1279px){
   :is(#_m1,body):is(#_m2,body) .site-header .mobile-panel{position:absolute !important;left:12px;right:12px;top:calc(100% + 8px);margin:0 !important;padding:10px !important;border:0 !important;border-radius:30px !important;
-    max-height:calc(100vh - var(--devbar-h,0px) - 170px);max-height:calc(100dvh - var(--devbar-h,0px) - 170px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    max-height:calc(100vh - var(--devbar-h,0px) - 170px);max-height:calc(100svh - var(--devbar-h,0px) - 170px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
     background:linear-gradient(rgba(255,255,255,.98),rgba(243,249,252,.97)) !important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
     box-shadow:0 34px 60px -24px rgba(0,30,42,.5),0 0 0 1.5px rgba(255,255,255,.9) inset !important;display:none}
   :is(#_m1,body):is(#_m2,body) .site-header .mobile-panel[data-open="true"]{display:block;animation:mp-in .26s cubic-bezier(.2,.8,.2,1)}
@@ -10553,11 +10553,11 @@ body.pagina-interna .row-testata.testata-video > .testata-foto img{position:abso
    come rete di sicurezza per schermi molto bassi o con più voci aperte. */
 @media (max-width:1279px){
   :is(#_m1,body):is(#_m2,body) .site-header .mobile-panel{padding:8px !important;
-    max-height:calc(100vh - var(--devbar-h,0px) - 100px);max-height:calc(100dvh - var(--devbar-h,0px) - 100px)}
+    max-height:calc(100vh - var(--devbar-h,0px) - 100px);max-height:calc(100svh - var(--devbar-h,0px) - 100px)}
   .mobile-panel .acc + .acc{margin-top:0 !important}
-  .mobile-panel .acc > button,.mobile-panel .acc > a{min-height:clamp(38px,5.8dvh,50px);padding:0 16px !important;font-size:16px !important;line-height:1.25}
+  .mobile-panel .acc > button,.mobile-panel .acc > a{min-height:clamp(38px,5.8svh,50px);padding:0 16px !important;font-size:16px !important;line-height:1.25}
   .mobile-panel .mp-extra{margin:6px 4px 2px;padding-top:8px;gap:6px}
-  .mobile-panel .mp-extra a{min-height:clamp(36px,5.4dvh,44px)}
+  .mobile-panel .mp-extra a{min-height:clamp(36px,5.4svh,44px)}
 }
 /* sullo scorrimento: niente animazione automatica (al ritorno su una pagina il browser rimette la posizione e non deve scivolare) */
 @media (max-width:1279px){html{scroll-behavior:auto}}

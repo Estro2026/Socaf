@@ -1,3 +1,20 @@
+/* 11/12/2026 (Sara: « l'interfaccia su mobile si sposta da sola, il menu si stringe e si allarga »):
+   sul telefono, scorrendo, la barra degli indirizzi del browser si nasconde e ricompare e il browser lancia « resize » a ogni passaggio
+   (cambia solo l'altezza). Decine di calcoli del layout si rifacevano a ogni scorrimento e la pagina scivolava. Su schermi touch i resize
+   che non cambiano la larghezza vengono ignorati; rotazione e ridimensionamento reale passano come prima. */
+(function () {
+  var touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  if (!touch || window.__resizeSoloLarghezza) return;
+  window.__resizeSoloLarghezza = true;
+  var aggiungi = window.addEventListener;
+  window.addEventListener = function (tipo, fn, opz) {
+    if (tipo === 'resize' && typeof fn === 'function') {
+      var w = window.innerWidth, orig = fn;
+      fn = function (e) { if (window.innerWidth === w) return; w = window.innerWidth; return orig.call(this, e); };
+    }
+    return aggiungi.call(this, tipo, fn, opz);
+  };
+})();
 /* ==========================================================================
    Socaf — Wireframe · script unico
    Solo interazioni funzionali: menu, fisarmonica mobile, FAQ, galleria,
@@ -2950,7 +2967,8 @@
       if (bersaglio) { var rb = bersaglio.getBoundingClientRect(); cv.width = Math.round(rb.width * dpr); cv.height = Math.round(rb.height * dpr); }
       else { cv.width = Math.round(window.innerWidth * dpr); cv.height = Math.round(window.innerHeight * dpr); }
     }
-    misura(); window.addEventListener('resize', misura);
+    /* come per la hero: solo se cambia la larghezza, non a ogni comparsa/scomparsa della barra del browser */
+    var wCv = window.innerWidth; misura(); window.addEventListener('resize', function () { if (window.innerWidth !== wCv) { wCv = window.innerWidth; misura(); } });
     var mx = 0, my = 0, tx = 0, ty = 0, sc = 0, t0 = performance.now();
     window.addEventListener('pointermove', function (e) {
       tx = (e.clientX / window.innerWidth - 0.5) * 2; ty = -(e.clientY / window.innerHeight - 0.5) * 2;
@@ -3373,14 +3391,21 @@
     /* 4 · la hero occupa esattamente lo spazio che resta sotto le barre */
     var heroFull = document.querySelector('.hero-full');
     if (heroFull) {
-      var misuraHero = function () {
+      /* 11/12/2026: su telefono, scorrendo, la barra del browser si nasconde e si rimostra e « resize » scatta a ogni passaggio:
+         ricalcolare l'altezza della hero faceva scivolare tutta la pagina (« layer che si sposta »). Si rimisura solo se cambia
+         la larghezza (rotazione, finestra) e si tiene l'altezza stabile. */
+      var larghezzaHero = 0;
+      var misuraHero = function (forza) {
+        var w = document.documentElement.clientWidth;
+        if (forza !== true && w === larghezzaHero) return;
+        larghezzaHero = w;
         heroFull.style.minHeight = '';
         var top = heroFull.getBoundingClientRect().top + window.scrollY;
         heroFull.style.minHeight = Math.max(420, window.innerHeight - top) + 'px';
       };
-      misuraHero();
-      window.addEventListener('resize', misuraHero);
-      window.addEventListener('load', misuraHero);
+      misuraHero(true);
+      window.addEventListener('resize', function () { misuraHero(); });
+      window.addEventListener('load', function () { misuraHero(true); });
     }
 
     /* 5 · riflesso della hero che segue il puntatore */
