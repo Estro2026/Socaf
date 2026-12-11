@@ -33,6 +33,8 @@
 
   var here = (document.currentScript && document.currentScript.src) || '';
   var BASE = here.replace(/assets\/js\/wireframe\.js.*$/, '');
+  /* radice delle pagine: di solito coincide con BASE; la copia per il cliente (cartella cliente/) ha le pagine in /cliente/ e le immagini in comune */
+  var PB = window.SOCAF_PAGINE_BASE || BASE;
   var CAT = window.SOCAF_CAT || null;
 
   /* ======================================================================
@@ -88,28 +90,28 @@
   }
   function routeBase(path) {
     var p = path.replace(/^https?:\/\/[^/]+/, '');
-    if (p === '/') return BASE + 'wireframes/16-home.html';
-    if (p.indexOf('/?s=') === 0) return BASE + 'wireframes/17-risultati-ricerca.html';
-    if (/^\/noleggio\/$/.test(p)) return BASE + 'wireframes/04-noleggio.html';
-    if (/^\/noleggio\/[^/]+\/$/.test(p)) return BASE + 'wireframes/05-noleggio-famiglia.html?fam=' + p.split('/')[2];
-    if (/^\/usato\/$/.test(p)) return BASE + 'wireframes/06-usato.html';
-    if (/^\/usato\/[^/]+\/$/.test(p)) return BASE + 'wireframes/07-usato-famiglia.html?u=' + p.split('/')[2];
-    if (/^\/settori\/$/.test(p)) return BASE + 'wireframes/08-settori.html';
-    if (/^\/settori\/[^/]+\/$/.test(p)) return BASE + 'wireframes/09-settore.html?s=' + p.split('/')[2];
-    if (/^\/prodotti-per-la-pulizia\/$/.test(p)) return BASE + 'wireframes/10-prodotti-pulizia.html';
-    if (/^\/prodotti-per-la-pulizia\/bclean\/$/.test(p)) return BASE + 'wireframes/20-pagina.html?p=' + p;
-    if (/^\/prodotti-per-la-pulizia\/bclean\/[^/]+\/[^/]+\/$/.test(p)) return BASE + 'wireframes/01-scheda-macchina.html?m=' + encodeURIComponent(p);
-    if (/^\/prodotti-per-la-pulizia\/[^/]+\/$/.test(p)) return BASE + 'wireframes/11-categoria-prodotto.html?c=' + p.split('/')[2];
-    if (/^\/news\/$/.test(p)) return BASE + 'wireframes/13-approfondimenti.html';
-    if (/^\/news\/[^/]+\/$/.test(p)) return BASE + 'wireframes/12-articolo.html';
-    if (/^\/sedi\/[^/]+\/$/.test(p)) return BASE + 'wireframes/14-sede.html?sede=' + p.split('/')[2];
-    if (/^\/contatti\/$/.test(p)) return BASE + 'wireframes/15-contatti.html';
-    if (/^\/(servizi|azienda)\//.test(p)) return BASE + 'wireframes/20-pagina.html?p=' + p;
+    if (p === '/') return PB + 'wireframes/16-home.html';
+    if (p.indexOf('/?s=') === 0) return PB + 'wireframes/17-risultati-ricerca.html';
+    if (/^\/noleggio\/$/.test(p)) return PB + 'wireframes/04-noleggio.html';
+    if (/^\/noleggio\/[^/]+\/$/.test(p)) return PB + 'wireframes/05-noleggio-famiglia.html?fam=' + p.split('/')[2];
+    if (/^\/usato\/$/.test(p)) return PB + 'wireframes/06-usato.html';
+    if (/^\/usato\/[^/]+\/$/.test(p)) return PB + 'wireframes/07-usato-famiglia.html?u=' + p.split('/')[2];
+    if (/^\/settori\/$/.test(p)) return PB + 'wireframes/08-settori.html';
+    if (/^\/settori\/[^/]+\/$/.test(p)) return PB + 'wireframes/09-settore.html?s=' + p.split('/')[2];
+    if (/^\/prodotti-per-la-pulizia\/$/.test(p)) return PB + 'wireframes/10-prodotti-pulizia.html';
+    if (/^\/prodotti-per-la-pulizia\/bclean\/$/.test(p)) return PB + 'wireframes/20-pagina.html?p=' + p;
+    if (/^\/prodotti-per-la-pulizia\/bclean\/[^/]+\/[^/]+\/$/.test(p)) return PB + 'wireframes/01-scheda-macchina.html?m=' + encodeURIComponent(p);
+    if (/^\/prodotti-per-la-pulizia\/[^/]+\/$/.test(p)) return PB + 'wireframes/11-categoria-prodotto.html?c=' + p.split('/')[2];
+    if (/^\/news\/$/.test(p)) return PB + 'wireframes/13-approfondimenti.html';
+    if (/^\/news\/[^/]+\/$/.test(p)) return PB + 'wireframes/12-articolo.html';
+    if (/^\/sedi\/[^/]+\/$/.test(p)) return PB + 'wireframes/14-sede.html?sede=' + p.split('/')[2];
+    if (/^\/contatti\/$/.test(p)) return PB + 'wireframes/15-contatti.html';
+    if (/^\/(servizi|azienda)\//.test(p)) return PB + 'wireframes/20-pagina.html?p=' + p;
     var seg = p.split('/').filter(Boolean);
-    if (seg.length === 3) return BASE + 'wireframes/01-scheda-macchina.html?m=' + encodeURIComponent(p);
-    if (seg.length === 2) return BASE + 'wireframes/02-sottocategoria.html?sub=' + seg[0] + '/' + seg[1];
-    if (seg.length === 1) return BASE + 'wireframes/03-famiglia.html?fam=' + seg[0];
-    return BASE + 'index.html';
+    if (seg.length === 3) return PB + 'wireframes/01-scheda-macchina.html?m=' + encodeURIComponent(p);
+    if (seg.length === 2) return PB + 'wireframes/02-sottocategoria.html?sub=' + seg[0] + '/' + seg[1];
+    if (seg.length === 1) return PB + 'wireframes/03-famiglia.html?fam=' + seg[0];
+    return PB + 'index.html';
   }
 
   function a(path, label, cls) {
