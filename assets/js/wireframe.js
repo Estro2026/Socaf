@@ -4915,6 +4915,10 @@
               (i < 3 ? '<button type="button" class="rd-ps-dopo" data-vai="' + (i + 1) + '">Passaggio successivo: ' + PASSI[i + 1][2] + ' →</button>' : '') + '</div>' +
               '<div class="rd-ps-img" aria-hidden="true"><span>Immagine segnaposto: ' + x[2].toLowerCase() + '</span></div></div>';
           }).join('') +
+          /* 11/12/2026 (Sara): su mobile le schede hanno le frecce avanti / indietro e il conteggio */
+          '<div class="rd-ps-frecce"><button type="button" class="rd-ps-prev" aria-label="Passaggio precedente" disabled>‹</button>' +
+            '<span class="rd-ps-conta" aria-live="polite">1 / 4</span>' +
+            '<button type="button" class="rd-ps-next" aria-label="Passaggio successivo">›</button></div>' +
         '</div>' +
         (pN[1] ? '<div class="rd-an-piano"><div class="rd-an-piano-t"><p class="rd-etichetta">Il piano di lavoro</p>' + html(pN[1]) + '</div>' +
           '<ul class="rd-an-voci">' + [['piano', 'Prodotti per ogni ambiente'], ['dosaggio', 'Dosaggi'], ['calendario', 'Frequenza di utilizzo'], ['dpi', 'DPI richiesti']].map(function (v) {
@@ -5052,11 +5056,20 @@
     i = (i + tabs.length) % tabs.length;
     tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
     panes.forEach(function (p, k) { p.hidden = k !== i; });
-    if (fuoco) tabs[i].focus();
+    var c = box.querySelector('.rd-ps-conta'); if (c) c.textContent = (i + 1) + ' / ' + tabs.length;
+    var pv = box.querySelector('.rd-ps-prev'), nx = box.querySelector('.rd-ps-next');
+    if (pv) pv.disabled = i <= 0; if (nx) nx.disabled = i >= tabs.length - 1;
+    /* preventScroll: prima il fuoco faceva risalire la pagina alle linguette a ogni passaggio */
+    if (fuoco) tabs[i].focus({ preventScroll: true });
   }
   document.addEventListener('click', function (e) {
     var box = e.target.closest && e.target.closest('[data-rd-passi]'); if (!box) return;
-    var t = e.target.closest('[role=tab]'), d = e.target.closest('.rd-ps-dopo');
+    var t = e.target.closest('[role=tab]'), d = e.target.closest('.rd-ps-dopo'), fr = e.target.closest('.rd-ps-prev, .rd-ps-next');
+    if (fr) {
+      var tt = [].slice.call(box.querySelectorAll('[role=tab]')), cur = tt.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+      var nuovo = Math.max(0, Math.min(tt.length - 1, cur + (fr.classList.contains('rd-ps-next') ? 1 : -1)));
+      passoRd(box, nuovo, false); return;
+    }
     if (t) passoRd(box, [].indexOf.call(box.querySelectorAll('[role=tab]'), t));
     if (d) passoRd(box, +d.getAttribute('data-vai'), true);
   });
