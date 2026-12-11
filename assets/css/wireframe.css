@@ -10608,3 +10608,14 @@ body:has(.mobile-panel[data-open="true"]) #rev-bar{display:none !important}
   .rd-ps-frecce button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
   .rd-ps-conta{font-size:15px;font-weight:700;letter-spacing:.06em;white-space:nowrap}
 }
+
+/* 11/12/2026 (Sara: « su mobile sembra il desktop, una schermata sopra l'altra, si sposta a destra e a sinistra e fa zoom dentro e fuori »).
+   Il video dell'hero è un iframe più largo dello schermo (circa 1180 px su un telefono) ritagliato da un contenitore con maschera:
+   Safari su iPhone non rispetta in modo affidabile overflow:hidden in questo caso e allarga la pagina, che poi si rimpicciolisce e si sposta.
+   Ritaglio forzato con clip-path e contain, e nessun elemento può allargare la pagina oltre lo schermo. */
+.hero-vimeo{clip-path:inset(0);contain:paint;max-width:100%}
+.hero-full{clip-path:inset(0 0 -2000px 0);max-width:100vw}
+html,body{max-width:100%;overflow-x:clip}
+@media (max-width:900px){
+  .hero-vimeo iframe{max-width:none}
+}
