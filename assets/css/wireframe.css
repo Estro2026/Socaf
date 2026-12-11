@@ -10636,3 +10636,27 @@ body[data-pagina="home"] .row-formule .settori-nel-blocco > .block.settori-inclu
 
 /* 11/12/2026: Consulenza tecnica, elenco delle famiglie di macchine sotto la striscia */
 .rd-macchine .rd-fam-elenco{margin:24px auto 0;padding-left:1.2em;display:grid;gap:10px;max-width:78ch;text-align:left}
+
+/* 11/12/2026 · Regola condivisa per le schede delle sedi: con cinque schede nessuna resta sola sull'ultima riga.
+   ≥1360 px: cinque in fila · 761–1359 px: 3 + 2, la seconda riga centrata · ≤760 px: 2 + 2 e la quinta a tutta larghezza · ≤480 px: una per riga.
+   Vale per ogni contenitore .sedi (Home, Noleggio, Contatti, Chi siamo, pagina della sede). */
+body .sedi:has(> .sede:nth-child(5):last-child){display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr)) !important}
+body .sedi:has(> .sede:nth-child(5):last-child) > .sede{grid-column:span 2 !important;min-width:0}
+body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(4){grid-column:2 / span 2 !important}
+body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column:4 / span 2 !important}
+@media (min-width:1360px){
+  body .sedi:has(> .sede:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr)) !important}
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede,
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(4),
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column:auto !important}
+}
+@media (max-width:760px){
+  body .sedi:has(> .sede:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede,
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(4){grid-column:auto !important}
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column:1 / -1 !important}
+}
+@media (max-width:480px){
+  body .sedi:has(> .sede:nth-child(5):last-child){grid-template-columns:minmax(0,1fr) !important}
+  body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column:auto !important}
+}
