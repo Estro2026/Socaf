@@ -2529,7 +2529,7 @@
     "D11 igiene-mani": {"info":[0,0,null]},
     "D11 panni-stracci-microfibra": {"info":[0,null]},
     "D11 sacchi": {"info":[0,null]},
-    "D2 altri-macchinari/battitappeti": {"approfondimenti":null,"faq":[0,0,null,null,0]},
+    "D2 aspiratori/battitappeti": {"approfondimenti":null,"faq":[0,0,null,null,0]},
     "D2 altri-macchinari/generatori-di-vapore": {"approfondimenti":null},
     "D2 altri-macchinari/lavatappezzeria": {"faq":[0,0,0,null,0]},
     "D2 altri-macchinari/monospazzole": {"approfondimenti":[0,0,null],"faq":[0,0,0,null,0]},
