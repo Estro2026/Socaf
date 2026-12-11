@@ -5501,9 +5501,10 @@
     '/settori/officine-metalmeccanica/': '/settori/industria/',
     '/settori/edilizia-cantieri/': '/settori/',
     '/prodotti-per-la-pulizia/detergenti-enzimatici/': '/prodotti-per-la-pulizia/',
-    '/azienda/referenze/': '/azienda/chi-siamo/'
+    '/azienda/referenze/': '/azienda/chi-siamo/',
+    '/referenze/': '/azienda/chi-siamo/'
   };
-  ['amica-chips-s-p-a', 'cisalfa', 'il-gigante', 'lupo-srl', 'progect-srl', 'xpo-logistics'].forEach(function (k) { REDIRECT['/azienda/referenze/' + k + '/'] = '/azienda/chi-siamo/'; });
+  ['amica-chips-s-p-a', 'cisalfa', 'il-gigante', 'lupo-srl', 'progect-srl', 'xpo-logistics'].forEach(function (k) { REDIRECT['/azienda/referenze/' + k + '/'] = REDIRECT['/referenze/' + k + '/'] = '/azienda/chi-siamo/'; });
   /* indirizzo del sito nuovo della pagina aperta, dal modello e dal parametro */
   function percorsoPagina() {
     var f = (location.pathname.match(/(\d\d)-[^/]*\.html$/) || [])[1], v;

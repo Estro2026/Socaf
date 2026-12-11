@@ -10618,9 +10618,9 @@ body:has(.mobile-panel[data-open="true"]) #rev-bar{display:none !important}
 html,body{max-width:100%;overflow-x:clip}
 html.fit-video .hero-vimeo iframe{left:0;top:0;transform:none;width:100%;height:100%;min-width:0;min-height:0}
 
-/* ================= HOME · Settori sempre bianca =================
+/* ================= HOME · tessere bianche sempre bianche (Settori compresa) =================
    La tessera entrava a dissolvenza (opacity 0): nel frattempo il fondale fisso
    rosso si vedeva al suo posto, poi tornava bianca. Ora la tessera c'è subito;
    si anima solo il contenuto. */
-body[data-pagina="home"].ha-ingressi .wrap > .row.row-settori:not(.in-vista) > .block{
+body[data-pagina="home"].ha-ingressi .wrap > .row.t-bianca.t-piena:not(.in-vista) > .block{
   opacity:1 !important;filter:none !important;transform:none !important}

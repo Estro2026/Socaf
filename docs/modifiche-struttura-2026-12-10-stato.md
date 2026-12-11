@@ -87,7 +87,7 @@ Nel wireframe il vecchio indirizzo porta alla pagina nuova, che mostra la nota D
 | `/settori/officine-metalmeccanica/` | `/settori/industria/` | PROPOSTA |
 | `/settori/edilizia-cantieri/` | `/settori/` | PROPOSTA |
 | `/prodotti-per-la-pulizia/detergenti-enzimatici/` | `/prodotti-per-la-pulizia/` | PROPOSTA |
-| `/azienda/referenze/` e le 6 schede | `/azienda/chi-siamo/` | CLIENTE (12.1) |
+| `/referenze/` (indirizzo attuale), `/azienda/referenze/` (previsto) e le 6 schede di ciascuno | `/azienda/chi-siamo/` | CLIENTE (12.1) |
 
 ## Da fare / dubbi (WAITING_FOR_APPROVAL)
 1. **Destinazioni dei redirect segnate PROPOSTA** (tabella sopra): da confermare.
