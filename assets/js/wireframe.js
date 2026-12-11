@@ -2015,7 +2015,7 @@
           var fam0 = sk === 'lavastoviglie/lavapiatti';
           /* descrizioni dai testi del copywriter (meta e intro delle pagine di categoria) */
           var DESC_NUOVI = { 'lavastoviglie/lavapiatti': 'Lavapiatti, lavabicchieri, lavaoggetti, a traino e trattamento acqua. Installazione e assistenza Socaf.',
-            'lavastoviglie/lavabicchieri': 'Per bar, caffetterie e gelaterie, anche in acciaio inox a doppia parete. Installazione e assistenza Socaf.',
+            'lavastoviglie/lavabicchieri': 'Per bar, ristoranti e hotel. Installazione e assistenza Socaf.',
             'altri-macchinari/macchine-del-ghiaccio': 'Fabbricatori di ghiaccio a cubetti, pieni o vuoti, e a scaglie granulari, in vendita e a noleggio.' };
           mm = [{ url: fam0 ? '/lavastoviglie/' : '/' + sk + '/', nome: fam0 ? 'Lavastoviglie' : CAT.SOTTO[sk].nome, desc: DESC_NUOVI[sk], sub: sk }];
         }
@@ -4761,8 +4761,8 @@
         ['Lavastoviglie', '/lavastoviglie/'], ['Lavabicchieri', '/lavastoviglie/lavabicchieri/'], ['Lavapentole', '/lavastoviglie/lavaoggetti/'], ['Lavatrici industriali', '/lavatrici/'], ['Altri macchinari', '/altri-macchinari/']];
       out += strisciaMac('Su quali macchine interveniamo', html(pA[2]), MAC);
       out += riga('rd-manutenzione', '11.1', '<h2>Manutenzione programmata</h2><div class="rd-testo rd-colonne">' + html(pM[0]) + html(pM[1]) + '</div>' +
-        tappe([['calendario', 'Si fissano gli interventi', vM[0] ? voce(vM[0]) : ''], ['chiave', 'Il tecnico verifica la macchina', vM[1] ? voce(vM[1]) : ''],
-          ['formazione', 'L\'operatore impara la manutenzione', vM[2] ? voce(vM[2]) : ''], ['rapporto', 'Ricevi il rendiconto', vM[3] ? voce(vM[3]) : '']]) +
+        tappe([['calendario', 'Interventi concordati', vM[0] ? voce(vM[0]) : ''], ['chiave', 'Verifica della macchina', vM[1] ? voce(vM[1]) : ''],
+          ['formazione', 'Formazione dell\'operatore', vM[2] ? voce(vM[2]) : ''], ['rapporto', 'Rendiconto delle verifiche', vM[3] ? voce(vM[3]) : '']]) +
         (pM[2] ? '<p class="rd-nota">' + icoRd('fulmine') + '<span>' + pM[2].innerHTML + '</span></p>' : ''));
     }
 
@@ -4831,7 +4831,6 @@
       var nb = document.querySelector('.row-chi-numeri'), numeri = nb ? nb.querySelector('.chi-numeri') : null;
       if (numeri) numeri.insertAdjacentHTML('beforeend', '<li><b>+130</b><span>collaboratori</span></li>');
       var storie = '<h2>Tre storie, un\'unica azienda</h2>' +
-        '<p class="rd-giallo" title="DA SOCAF" style="' + GIALLO + '">Anni di fondazione di Bottoni e Tecno Clean da confermare con Socaf.</p>' +
         '<ol class="rd-storia">' +
           '<li><span class="rd-anno">1982</span><div class="rd-storia-c"><h3>Socaf</h3><p class="rd-sedi">' + icoRd('luogo') + 'Bergamo · Brescia · Milano</p>' + breve(pSo) + '</div></li>' +
           '<li><span class="rd-anno">1983</span><div class="rd-storia-c"><h3>Bottoni</h3><p class="rd-sedi">' + icoRd('luogo') + 'Verona</p>' + breve(pBo) + '</div></li>' +

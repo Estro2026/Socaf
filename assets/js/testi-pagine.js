@@ -848,7 +848,7 @@ window.SOCAF_TESTI_PAGINE = {
     faq: [
       ["Quanto dura la batteria?", "Con una carica la I-MOP lavora almeno un'ora senza fermarsi. Due modelli della gamma montano due batterie, che allungano il tempo di lavoro prima della ricarica. Per scegliere, confronta l'autonomia con la durata del turno di pulizia."],
       ["Che superficie riesce a pulire in un'ora?", "Da 700 a 1.800 m² in un'ora, secondo il modello: sono i valori di produttività pratica ed effettiva delle schede. Per scegliere il modello, confronta questo valore con i metri quadri da pulire in ogni turno."],
-      ["Serve un'abilitazione per usarla?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["Quanto è più rapida la I-MOP rispetto al mocio?", "Pulisce il 70% più rapidamente del mocio convenzionale e fino al 30% più rapidamente delle lavasciuga automatiche tradizionali. Raggiunge tutti i bordi e pulisce sotto gli ostacoli."],
       ["Ogni quanto vanno sostituiti i materiali di consumo?", "Le spazzole e i dischi abrasivi si sostituiscono prima che siano troppo consumati: l'usura eccessiva danneggia macchina e pavimento. Le lame del tergipavimento si controllano periodicamente; il filtro accanto all'elettrovalvola, se presente, ogni mese."],
       ["Conviene usata o nuova?", "Dipende dal budget. L'usato garantito Socaf è per chi cerca macchine più economiche senza rinunciare alla qualità: le lavapavimenti usate sono ricondizionate in tutte le loro parti, lavano come al primo utilizzo e sono garantite da 3 a 12 mesi."]
     ],
@@ -920,7 +920,7 @@ window.SOCAF_TESTI_PAGINE = {
     faq: [
       ["Quanto dura la batteria?", "Dipende dal modello. Tra le lavapavimenti piccole a batteria, una lavora fino a un'ora con una carica e ha la batteria al litio sostituibile rapidamente; altre, con batteria agli ioni di litio, si ricaricano velocemente e si usano più volte nella stessa giornata."],
       ["Che superficie riesce a pulire in un'ora?", "Dipende dal modello: la capacità massima delle lavapavimenti piccole va da 680 a 1.380 m²/h."],
-      ["Serve un'abilitazione per usarla?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["Dove si usano?", "Nella pulizia quotidiana di aree ristrette, come uffici, hotel e ospedali, su tutti i tipi di pavimento."],
       ["Ogni quanto vanno sostituiti i materiali di consumo?", "Le spazzole e i dischi abrasivi si sostituiscono prima che siano troppo consumati: l'usura eccessiva danneggia macchina e pavimento. Le lame del tergipavimento si controllano periodicamente; il filtro accanto all'elettrovalvola, se presente, ogni mese."],
       ["Conviene usata o nuova?", "Dipende dal budget. L'usato garantito Socaf è per chi cerca macchine più economiche senza rinunciare alla qualità: le lavapavimenti usate sono ricondizionate in tutte le loro parti, lavano come al primo utilizzo e sono garantite da 3 a 12 mesi."]
     ],
@@ -1377,7 +1377,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quanto dura la batteria?", null],
       ["Che superficie riesce a pulire in un'ora?", null],
       ["Serve un'abilitazione per usarla?", null],
-      ["Ogni quanto vanno sostituiti i materiali di consumo?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["C'è un piano di manutenzione programmata?", "Sì: per le lavatrici industriali e gli altri macchinari dell'Ho.Re.Ca. ci sono piani di manutenzione programmata, per prevenire i guasti, migliorare le prestazioni e ridurre i consumi energetici."],
       ["Conviene comprarlo o noleggiarlo?", "Dipende da quanto usi la macchina. Socaf vende e noleggia lavatrici ed essiccatoi: a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi."]
     ],
   },
@@ -1409,7 +1409,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
     faq: [
       ["Come si sceglie la dimensione giusta?", "Dipende da quanto ghiaccio serve ogni giorno e da quanto ne va tenuto di scorta per i picchi. Ci sono modelli compatti da 20 kg di ghiaccio al giorno, con 6 kg di stoccaggio, e modelli da 100 kg in 24 ore, con 15 kg di stoccaggio."],
-      ["Si installano anche all'esterno?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["Che tipo di ghiaccio producono?", "Ghiaccio pieno o vuoto, oppure ghiaccio granulare. Il ghiaccio in granuli è indicato per granite e cocktail e per esporre cibi come pesce e frutta. Il raffreddamento è ad aria o ad acqua."],
       ["Quanto costa una macchina professionale?", null],
       ["Conviene comprarla o noleggiarla?", "Le macchine del ghiaccio si acquistano o si noleggiano: a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe le formule; consegna e manutenzione nel lungo termine."],
       ["Che assistenza è compresa?", "Il pronto intervento Socaf arriva entro 48 ore dalla chiamata, con officine mobili e ricambi originali. L'assistenza tecnica è inclusa in entrambe le formule di noleggio."]
@@ -1532,6 +1532,16 @@ window.SOCAF_TESTI_PAGINE = {
     catalogoPdf: "Catalogo Attrezzature 2023",
     comprende: "La categoria comprende: carrelli in plastica, cromati e in acciaio inox; carrelli chiusi, anche per l'housekeeping; secchi con strizzatore, singoli e doppi; carrelli e secchi per l'applicazione della cera; strizzatori e presse; vasche; portamanici e ganci; cestini e coperchi per sacchi; dispenser per minigarze; segnali di pavimento bagnato; tubi per il riempimento dei secchi.",
     panoramica: "I carrelli in plastica sono leggeri e resistenti; quelli in acciaio inox garantiscono resistenza, igiene e durabilità negli ambienti esigenti. I carrelli chiusi tengono il materiale al sicuro dagli agenti esterni.",
+  },
+  "/prodotti-per-la-pulizia/horeca/": {
+    faq: [
+      ["Come si dosa il detergente per lavastoviglie?", "Con dosatori automatici installati da personale tecnico qualificato. La dose cambia con la durezza dell'acqua: dolce, media o dura."],
+      ["Avete detergenti per la cucina conformi all'HACCP?", "Sì: uno sgrassante per forni, fornelli, cappe, lavelli, piani di lavoro e attrezzature, da usare nel rispetto delle procedure HACCP, e un detergente disinfettante conforme all'HACCP."],
+      ["Quali contenitori vanno nel microonde?", "Le scatole in carta kraft e PE, adatte anche ad alimenti caldi a 70 °C per 2 ore; i prodotti in polpa di cellulosa, da -10 a +120 °C; piatti e ciotole in foglia di palma, che vanno anche in freezer."],
+      ["Le stoviglie in melamina vanno in lavastoviglie?", "Sì: la melamina è leggera e resistente, si lava in lavastoviglie, regge fino a 70 °C, va in frigorifero e in freezer e non assorbe gli odori."]
+    ],
+    comprende: "La categoria comprende: detergenti per lavastoviglie e per i piani di lavoro della cucina; accessori per la ristorazione; tovaglie, tovagliette, tovaglioli e sottopiatti; porta menu e accessori per la tavola; contenitori usa e getta, vaschette e contenitori in alluminio per alimenti; sacchetti in kraft, vassoi in cartone e shopper; carta paglia e buste porta posate; la linea cortesia per l'hotellerie; carrelli di servizio.",
+    panoramica: "Gli articoli per la tavola e l'asporto sono anche in materiali naturali: bamboo; legno da foreste gestite in modo responsabile; PLA, CPLA, foglia di palma e polpa di cellulosa, compostabili. I detergenti per lavastoviglie hanno dosaggi diversi secondo la durezza dell'acqua e si usano con dosatori automatici installati da personale tecnico qualificato.",
   },
   "/prodotti-per-la-pulizia/carta-e-dispenser/": {
     faq: [
@@ -1811,7 +1821,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Le macchine sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine, comprese lavastoviglie e lavatrici, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza sono incluse in entrambe; nel lungo termine anche consegna e manutenzione."],
       ["Come si sceglie la macchina giusta?", "La consulenza tecnica Socaf analizza le dimensioni dell'area da lavare, il tipo di sporco e il tempo di utilizzo, poi indica la macchina e il processo adatti. La soluzione si prova direttamente nel locale del cliente."]
     ],
-    articoliElenco: "La pulizia accoglie i clienti nel tuo hotel · Pulizia? Che fame da Lupo",
+    articoliElenco: "La pulizia accoglie i clienti nel tuo hotel",
     linguette: ["Prodotti e macchine", "Pulizia di fondo", "Aree di passaggio", "Opzioni di noleggio", null, "Assistenza tecnica"],
     prodotti: { giallo: "I prodotti più usati nell'Ho.Re.Ca." },
   },
@@ -1906,7 +1916,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Le macchine sono disponibili a noleggio?", "Sì: si noleggiano tutte le macchine Socaf, a breve termine, da 1 giorno a 6 mesi, o a lungo termine, da 24 a 60 mesi. Formazione all'uso e assistenza tecnica sono incluse in entrambe le formule."],
       ["Come si sceglie la macchina giusta?", "Con la consulenza tecnica Socaf: si parte da superficie, tipo di sporco e tempo di utilizzo, e la soluzione si prova direttamente nel punto vendita."]
     ],
-    articoliElenco: "Pulizia centri commerciali: il segreto sta in 1, 2, 3 macchine Socaf · Unica la pulizia, Unes il supermercato · Motoscopa industriale: guida completa",
+    articoliElenco: "Pulizia centri commerciali: il segreto sta in 1, 2, 3 macchine Socaf · Motoscopa industriale: guida completa",
     linguette: ["Aree di vendita", "Macchine e assistenza", "Prodotti e servizi", null, null, "Consulenza tecnica"],
     prodotti: { giallo: "I prodotti più usati nel retail" },
   },
@@ -1932,8 +1942,8 @@ window.SOCAF_TESTI_PAGINE = {
     approfondimento: "Spazzatrici stradali: caratteristiche",
     faq: [
       ["Quanto dura la batteria?", "Dipende dall'alimentazione. I modelli elettrici lavorano da 8 a 10 ore con una carica; i modelli diesel funzionano senza batteria. Per scegliere, il dato da confrontare è quante ore al giorno deve lavorare la macchina."],
-      ["Che superficie riesce a pulire in un'ora?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
-      ["Serve un'abilitazione per usarla?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["Quanto è grande il contenitore dei rifiuti?", "Dipende dal modello: le motoscope M10, MACRO M40 e MACRO M60 hanno contenitori fino a 1.000, 4.000 e 6.000 kg; la spazzatrice aspirante MC 250 ha un contenitore da 2,5 m³."],
+      ["Si usano in ogni stagione?", "Sì: sono macchine multiuso da esterno, che si usano in qualsiasi stagione."],
       ["Ogni quanto vanno sostituiti i materiali di consumo?", "Le spazzole si sostituiscono quando sono usurate e il filtro d'aspirazione quando è sporco o intasato, seguendo il piano di manutenzione del produttore."],
       ["Conviene usata o nuova?", "Dipende da quanto usi la macchina. La spazzatrice usata conviene per usi regolari ma non intensivi, quando vuoi contenere l'investimento iniziale. Le spazzatrici usate Socaf sono controllate e ricondizionate e sono garantite da 3 a 12 mesi."]
     ],
@@ -1986,7 +1996,7 @@ window.SOCAF_TESTI_PAGINE = {
     faq: [
       ["Quanto dura la batteria?", "Dipende dall'alimentazione. Sui modelli a batteria le schede indicano da 4 a 5 ore di lavoro continuato con una carica; ci sono anche modelli diesel. Per scegliere, il dato da confrontare è quante ore al giorno deve lavorare la macchina."],
       ["Che superficie riesce a pulire in un'ora?", "Dipende dal modello: si va da 5.500 a 28.000 m²/h. I valori più alti sono dei modelli diesel; per scegliere, il dato da confrontare è la superficie da spazzare ogni giorno."],
-      ["Serve un'abilitazione per usarla?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["Dove si usano?", "In aree interne ed esterne di dimensioni medio-grandi, come zone di carico e scarico, banchine delle stazioni, magazzini e parcheggi. Alcuni modelli passano in 80 cm di larghezza e anche in ascensore."],
       ["Ogni quanto vanno sostituiti i materiali di consumo?", "Le spazzole si sostituiscono quando sono usurate e il filtro d'aspirazione quando è sporco o intasato, seguendo il piano di manutenzione del produttore. Sui modelli con carico anteriore gli intervalli di sostituzione della spazzola centrale sono più lunghi."],
       ["Conviene usata o nuova?", "Dipende da quanto usi la macchina. La spazzatrice usata conviene per usi regolari ma non intensivi, quando vuoi contenere l'investimento iniziale. Le spazzatrici usate Socaf sono controllate e ricondizionate e sono garantite da 3 a 12 mesi."]
     ],
@@ -2056,7 +2066,7 @@ window.SOCAF_TESTI_PAGINE = {
     faq: [
       ["Quanto dura la batteria?", "Dipende dal modello: la spazzatrice manuale lavora senza batteria, mentre i modelli elettrici funzionano a batteria."],
       ["Che superficie riesce a pulire in un'ora?", "Dipende dal modello: si va da 2.345 a 3.150 m²/h. I valori più alti sono dei modelli elettrici, pensati per gli ambienti medi e medio-grandi; per scegliere, il dato da confrontare è la superficie da spazzare ogni giorno."],
-      ["Serve un'abilitazione per usarla?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["Si usano anche all'esterno?", "Sì: sono pensate per la pulizia giornaliera di superfici medio-piccole, interne ed esterne. Sono maneggevoli, silenziose e chiedono poco sforzo all'operatore."],
       ["Ogni quanto vanno sostituiti i materiali di consumo?", "Le spazzole si sostituiscono quando sono usurate e il filtro d'aspirazione quando è sporco o intasato, seguendo il piano di manutenzione del produttore."],
       ["Conviene usata o nuova?", "Dipende da quanto usi la macchina. La spazzatrice usata conviene per usi regolari ma non intensivi, quando vuoi contenere l'investimento iniziale. Le spazzatrici usate Socaf sono controllate e ricondizionate e sono garantite da 3 a 12 mesi."]
     ],
@@ -2092,7 +2102,7 @@ window.SOCAF_TESTI_PAGINE = {
       ["Quanto dura la garanzia su una macchina usata?", "La garanzia delle macchine usate Socaf va da 3 a 12 mesi, a seconda della macchina."],
       ["Cosa comprende il ricondizionamento?", "Ogni macchina è ricondizionata: la meccanica è controllata e, se necessario, revisionata; i materiali di consumo, come spazzole e lamine, sono verificati e sostituiti all'occorrenza; serbatoi e parti in acciaio sono riverniciati al bisogno."],
       ["Posso verificare se il modello che mi serve è disponibile?", "Sì: contatta Socaf e un consulente ti aiuta a trovare nel parco usato la macchina più adatta alle tue esigenze. L'usato Socaf comprende ogni tipo di macchina."],
-      ["Posso vedere la macchina prima di comprarla?", { giallo: "Risposta non presente su socaf.it: da scrivere con Socaf." }],
+      ["A chi si rivolge l'usato garantito?", "Alle aziende che cercano macchine per la pulizia più economiche senza rinunciare alla qualità."],
       ["Quanto vale la mia macchina usata in permuta?", "Dipende dalla macchina: la valutano di persona i tecnici Socaf. Con la supervalutazione dell'usato, all'acquisto di una macchina nuova Socaf ritira la vecchia, ne riconosce il valore di mercato e, se serve, si occupa della rottamazione."]
     ],
   },
