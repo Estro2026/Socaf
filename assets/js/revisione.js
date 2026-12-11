@@ -83,6 +83,9 @@
   };
   window.SOCAF_MODIFICHE = MOD;
 
+  /* versione per il cliente (assets/js/config-cliente.js): solo « Commenta », archivio a parte */
+  var CLIENTE = !!window.SOCAF_CLIENTE;
+  if (CLIENTE && !window.REV_PROGETTO) window.REV_PROGETTO = 'socaf-cliente';
   var PROG = String(window.REV_PROGETTO || 'socaf').toLowerCase().replace(/[^a-z0-9-]/g, '-').slice(0, 60);
   /* la copia locale è separata per progetto (Socaf mantiene i nomi di sempre: socaf-rev-…) */
   var K_STATO = PROG + '-rev-stato', K_COMM = PROG + '-rev-commenti', K_TESTI = PROG + '-rev-testi', K_UI = PROG + '-rev-ui', K_NOME = 'socaf-rev-nome';
@@ -146,6 +149,7 @@
   /* ---------------------------------------------------------- 1 · modifiche --- */
   function statoDi(p) { return (leggi(K_STATO, {})[p] || {}).s || 'da'; }
   function segnaModifiche() {
+    if (CLIENTE) return;
     var stati = leggi(K_STATO, {});
     document.querySelectorAll('[data-modifica]').forEach(function (el) {
       if (el.querySelector(':scope > .rev-tag')) return;
@@ -168,6 +172,7 @@
   /* --------------------------------------------------------------- pannello --- */
   var panel = null;
   function apriPannello(forza) {
+    if (CLIENTE) return;
     if (panel && !forza) { panel.remove(); panel = null; premi('rev-b-mod', false); return; }
     if (panel) panel.remove();
     panel = document.createElement('div'); panel.id = 'rev-panel';
@@ -325,6 +330,7 @@
     for (var i = nodi.indexOf(da[0]) + 1; i < nodi.indexOf(a[0]); i++) nodi[i].nodeValue = '';
   }
   function applicaTesti() {
+    if (CLIENTE) return;
     var t = leggi(K_TESTI, {})[pagina()] || {};
     Object.keys(t).forEach(function (k) {
       var el = trova(k); if (!el || el.closest('.burger') || testoPulito(el) !== t[k].prima) return;
@@ -451,9 +457,9 @@
   function premi(id, on) { var b = document.getElementById(id); if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   function barra() {
     var bar = document.createElement('div'); bar.id = 'rev-bar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Revisione del mockup');
-    bar.innerHTML = '<button id="rev-b-mod" aria-pressed="false" title="Modifiche da approvare di questa pagina">Modifiche · ' + puntiPagina().length + '</button>' +
+    bar.innerHTML = (CLIENTE ? '' : '<button id="rev-b-mod" aria-pressed="false" title="Modifiche da approvare di questa pagina">Modifiche · ' + puntiPagina().length + '</button>') +
       '<button id="rev-b-comm" aria-pressed="false" title="Clicca un punto della pagina per commentarlo">Commenta</button>' +
-      '<button id="rev-b-penna" aria-pressed="false" title="Modifica i testi sulla pagina">✎ Pennino</button>';
+      (CLIENTE ? '' : '<button id="rev-b-penna" aria-pressed="false" title="Modifica i testi sulla pagina">✎ Pennino</button>');
     document.body.appendChild(bar);
     bar.addEventListener('click', function (e) {
       var id = e.target.id;
@@ -492,7 +498,7 @@
     /* lo spazio dentro un pulsante non lo preme */
     document.addEventListener('keyup', function (e) { if (e.key === ' ' && e.target.closest && e.target.closest('.rev-editabile') && e.target.closest('button,summary,[role=tab],[role=button]')) e.preventDefault(); }, true);
     window.addEventListener('resize', function () { clearTimeout(avvia.t); avvia.t = setTimeout(disegnaPin, 150); });
-    if (leggi(K_UI, {}).penna) modoPenna(true);
+    if (!CLIENTE && leggi(K_UI, {}).penna) modoPenna(true);
   }
   /* parte dopo wireframe.js, che monta la pagina (classe wf-pronto sul body) */
   /* prima si legge l'archivio online (al massimo 2,5 secondi di attesa), poi si disegna; ogni 15 secondi e al ritorno sulla scheda si riprendono le novità */

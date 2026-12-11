@@ -10700,3 +10700,6 @@ body .sedi:has(> .sede:nth-child(5):last-child) > .sede:nth-child(5){grid-column
 :is(#_fc1,body):is(#_fc2,body) :is(.rd-fam-card .rd-mac,.ct-altro .ct-link,.rd-fam-altre a):is(:hover,:focus-visible),
 :is(#_fc1,body):is(#_fc2,body) :is(.rd-fam-card .rd-mac,.ct-altro .ct-link,.rd-fam-altre a):is(:hover,:focus-visible) *{text-decoration:none !important}
 :is(#_fc1,body):is(#_fc2,body) :is(.rd-fam-card .rd-mac,.ct-altro .ct-link){text-decoration:none !important}
+
+/* versione per il cliente: nessuna nota di sviluppo, nessun segno di revisione */
+body.modo-cliente :is(.devbar,.devnote,.dn-drawer,.dn-pin,.rev-tag,#rev-panel){display:none !important}

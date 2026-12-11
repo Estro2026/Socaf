@@ -4965,6 +4965,8 @@
     var body = document.body;
 
     var bar = document.querySelector('[data-devbar]');
+    /* versione per il cliente (assets/js/config-cliente.js): niente barra DEV, note e rimando ai template */
+    if (window.SOCAF_CLIENTE) { body.classList.add('modo-cliente'); if (bar) bar.remove(); bar = null; }
     if (bar) {
       bar.className = 'devbar';
       bar.innerHTML = '<div class="dv-title">' + (bar.dataset.code || '') + ' · ' + (bar.dataset.name || '') +
