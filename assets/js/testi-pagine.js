@@ -16,6 +16,10 @@
    Se un testo non trova più il suo posto nella pagina, la console del browser lo segnala. */
 window.SOCAF_TESTI_PAGINE = {
   "/altri-macchinari/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["SPAN","Retail",0,["Industria"],0]
+    ],
     piuRichieste: { giallo: "Gli altri macchinari più richiesti" },
     usatoTitolo: "Anche usati",
     usatoTesto: "Prima di entrare nel parco usato, ogni macchina viene ricondizionata in tutte le sue parti.",
@@ -87,26 +91,31 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-eco-air-plus/": {
+    correlateTitolo: "Altri generatori di vapore",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-gv-8t-plus/": {
+    correlateTitolo: "Altri generatori di vapore",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-vapor-3000-plus/": {
+    correlateTitolo: "Altri generatori di vapore",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/generatori-di-vapore/generatore-di-vapore-vapor-9000/": {
+    correlateTitolo: "Altri generatori di vapore",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/generatori-di-vapore/generatori-di-vapore-serie-gv-vesuvio/": {
+    correlateTitolo: "Altri generatori di vapore",
     sezioni: [
       null
     ],
@@ -136,26 +145,31 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/lavatappezzeria/aspirolava-socaf-car/": {
+    correlateTitolo: "Altri modelli di lavatappezzeria",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/lavatappezzeria/lavatessuti-aspirolava-grace/": {
+    correlateTitolo: "Altri modelli di lavatappezzeria",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/lavatappezzeria/lavatessuti-aspirolava-lava/": {
+    correlateTitolo: "Altri modelli di lavatappezzeria",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/lavatappezzeria/sabrina/": {
+    correlateTitolo: "Altri modelli di lavatappezzeria",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/lavatappezzeria/sw-15/": {
+    correlateTitolo: "Altri modelli di lavatappezzeria",
     sezioni: [
       null
     ],
@@ -180,11 +194,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/monospazzole/monospazzola-monofase-hg-17-kr-grinder/": {
+    correlateTitolo: "Altre monospazzole",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/monospazzole/monospazzola-sb-143-l/": {
+    correlateTitolo: "Altre monospazzole",
     sezioni: [
       null
     ],
@@ -233,6 +249,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/pulizia-pannelli-solari/lava-pannelli-serie-solar/": {
+    crumbSottocategoria: "Pulizia dei pannelli solari",
     sezioni: [
       null
     ],
@@ -259,51 +276,61 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/hp-compact/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/top-cleaner-140-bio-power/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/top-tinwash/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-manuale-eco-110-high-pressure/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-manuale-eco-high-pressure/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-top-cleaner-1200-top-cleaner-1200-power/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-top-cleaner-90-power/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-washer-1150-e-power/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-washer-60/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
   },
   "/altri-macchinari/vasche-lavapezzi/vasca-lavapezzi-washer-750-e/": {
+    correlateTitolo: "Altre vasche lavapezzi",
     sezioni: [
       null
     ],
@@ -544,11 +571,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/aspiratori/elettroventilatori/aspiratore-zefiro-ev-420/": {
+    correlateTitolo: "Altri elettroventilatori",
     sezioni: [
       null
     ],
   },
   "/aspiratori/elettroventilatori/aspiratore-zefiro-ev-ap-560/": {
+    correlateTitolo: "Altri elettroventilatori",
     sezioni: [
       null
     ],
@@ -557,6 +586,12 @@ window.SOCAF_TESTI_PAGINE = {
     lede: "Un ufficio studi interno cerca nel panorama mondiale del cleaning le soluzioni tecnologiche da portare nella gamma Socaf: ogni macchina entra solo se soddisfa sei criteri di selezione.",
   },
   "/azienda/lavora-con-noi/": {
+    linguetteGruppi: [["Crescita condivisa","Academy","Formazione continua","Onboarding","Feedback strutturati","Idea Box","Smart Working","Sede accogliente","Attenzione al territorio","Welfare aziendale","Attività extra","Entra nel team","Tecnico riparatore","Venditore tecnico commerciale","Socaf Academy Tech","Candidati",""]],
+    agganci: {"data-p-lede":[[0,[[0,"In Socaf lavorano oltre 130 persone in 5 sedi tra Lombardia, Veneto e Friuli. Ognuna porta competenze, passioni e storie che arricchiscono il lavoro di ogni giorno."]]]]},
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Info: durata di due settimane, con lezioni in presenza dal lunedì al venerdì, mattina e pomeriggio.",0,["Info: durata di due settimane, con lezioni in presenza dal lunedì al venerdì, mattina e pomeriggio. [DA SOCAF: date della prossima edizione]"],1]
+    ],
     lede: "In Socaf lavorano oltre 130 persone in 5 sedi tra Lombardia, Veneto e Friuli. Ognuna porta competenze, passioni e storie che arricchiscono il lavoro di ogni giorno.",
     paginaModulo: "Acconsento a che i miei dati personali vengano utilizzati in accordo con la privacy e cookie policy. *",
   },
@@ -600,6 +635,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-ad-acqua-calda/idropulitrice-pw-e100-12kw-24-kw/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -610,11 +646,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-ad-acqua-calda/idropulitrice-tl-150-ts-plus/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/idropulitrici/idropulitrici-ad-acqua-calda/idropulitrici-spl-180-tsi-spl-200-tsi-spl-201-tsi/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -656,6 +694,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-ad-acqua-fredda/idropulitrice-af-inox-200-15-200-21-250-15/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -689,11 +728,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-alte-prestazioni/idropulitrice-af-ind-200-30-ind-250-21-ind-350-18/": {
+    correlateTitolo: "Altre idropulitrici alte prestazioni",
     sezioni: [
       null
     ],
   },
   "/idropulitrici/idropulitrici-alte-prestazioni/idropulitrice-autonoma-a-benzina-blitz-cwp/": {
+    correlateTitolo: "Altre idropulitrici alte prestazioni",
     sezioni: [
       null
     ],
@@ -722,11 +763,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-autonome/idropulitrice-ad-acqua-fredda-hc-pro-10-d/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/idropulitrici/idropulitrici-autonome/idropulitrice-hc-pro-13-l-h/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -765,6 +808,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/idropulitrici/idropulitrici-impianti-fissi/idropulitrici-serie-hot-modus-2015-tst-2021-tst/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -805,21 +849,30 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-36/": {
+    crumbSottocategoria: "Verticali",
+    correlateTitolo: "Altre lavapavimenti verticali",
     sezioni: [
       null
     ],
   },
   "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xl/": {
+    crumbSottocategoria: "Verticali",
+    correlateTitolo: "Altre lavapavimenti verticali",
     sezioni: [
       null
     ],
   },
   "/lavapavimenti/lavapavimenti-verticali/lavapavimenti-i-mop-xxl/": {
+    crumbSottocategoria: "Verticali",
+    pillolaUsata: "",
+    correlateTitolo: "Altre lavapavimenti verticali",
     sezioni: [
       null
     ],
   },
   "/lavapavimenti/lavapavimenti-verticali/socaf-i-mop/": {
+    crumbSottocategoria: "Verticali",
+    correlateTitolo: "Altre lavapavimenti verticali",
     sezioni: [
       null
     ],
@@ -846,6 +899,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-combinate/lavapavimenti-socaf-la-700-110-r/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -877,11 +931,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-piccole/lavapavimenti-socaf-mini/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/lavapavimenti/lavapavimenti-piccole/lavapavimenti-socaf-viva/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -908,6 +964,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-uomo-bordo/lavapavimenti-mg-pro-e-mg-pro-cylindrical/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -918,6 +975,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-uomo-bordo/lavapavimenti-socaf-1020-110-b/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -933,6 +991,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-uomo-bordo/lavapavimenti-uomo-a-bordo-mmg-base-e-mmg-cylindrical/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -966,6 +1025,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavapavimenti/lavapavimenti-uomo-terra/lavapavimenti-industriale-uomo-a-terra-la-430-30-la-500-30/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -981,6 +1041,11 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["SPAN","Retail",0,["Ho.Re.Ca."],0],
+      ["P","A cappottina. Scheda in arrivo: contenuti da Socaf.",0,["A cappottina."],1]
+    ],
     piuRichieste: { giallo: "Le lavastoviglie più richieste" },
     sezioni: [
       { h: "Cosa sono", b: ["Le lavastoviglie professionali lavano stoviglie, bicchieri e vetreria in hotel, ristoranti, bar e catering. La gamma comprende lavabicchieri, lavapiatti anche a cappottina, lavaoggetti, lavastoviglie a traino e i sistemi che trattano l'acqua in ingresso, come addolcitori e impianti a osmosi."] },
@@ -1013,11 +1078,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/lavabicchieri/aristarco-as40-30-epi-prs-sd/": {
+    correlateTitolo: "Altri modelli di lavabicchieri",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavabicchieri/meiko-m-iclean-us/": {
+    correlateTitolo: "Altri modelli di lavabicchieri",
     sezioni: [
       null
     ],
@@ -1037,21 +1104,29 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/lavaoggetti/dihr-lp1-800/": {
+    correlateTitolo: "Altri modelli di lavaoggetti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavaoggetti/dihr-lp1-s5-plus/": {
+    correlateTitolo: "Altri modelli di lavaoggetti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavaoggetti/meiko-premium-class-m-iclean-pf-s/": {
+    correlateTitolo: "Altri modelli di lavaoggetti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavapiatti/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","A cappottina. Scheda in arrivo: contenuti da Socaf.",0,["A cappottina."],1],
+      ["P","A cappottina doppia. Scheda in arrivo: contenuti da Socaf.",0,["A cappottina doppia."],1]
+    ],
     sezioni: [
       { h: "Cosa sono", b: ["Le lavapiatti professionali lavano piatti e stoviglie nelle cucine di hotel, ristoranti e catering. Socaf propone modelli a cappottina e a cappottina doppia."] },
       { h: "Acqua e detergenti", b: ["Il risultato del lavaggio dipende anche dall'acqua: con acqua dura la lavapiatti si abbina a un addolcitore o a un impianto a osmosi."] },
@@ -1066,31 +1141,37 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/lavapiatti/aristarco-as50-35-epi-prs-sd-s-tf/": {
+    correlateTitolo: "Altri modelli di lavapiatti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavapiatti/dihr-ht12-electron-plus/": {
+    correlateTitolo: "Altri modelli di lavapiatti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavapiatti/meiko-m-iclean-hxl/": {
+    correlateTitolo: "Altri modelli di lavapiatti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavapiatti/meiko-m-iclean-um/": {
+    correlateTitolo: "Altri modelli di lavapiatti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavapiatti/meiko-upster-h500/": {
+    correlateTitolo: "Altri modelli di lavapiatti",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/lavapiatti/meiko-upster-u-500/": {
+    correlateTitolo: "Altri modelli di lavapiatti",
     sezioni: [
       null
     ],
@@ -1130,31 +1211,41 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavastoviglie/trattamento-acqua/brita-purity-clean-extra/": {
+    correlateTitolo: "Altri modelli per il trattamento dell'acqua",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/trattamento-acqua/brita-purity-clean/": {
+    correlateTitolo: "Altri modelli per il trattamento dell'acqua",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/trattamento-acqua/walo-addolcitore-b8020066-av5c/": {
+    correlateTitolo: "Altri modelli per il trattamento dell'acqua",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/trattamento-acqua/walo-colibri-150-p/": {
+    correlateTitolo: "Altri modelli per il trattamento dell'acqua",
     sezioni: [
       null
     ],
   },
   "/lavastoviglie/trattamento-acqua/walo-colibri-c-150-a-compact/": {
+    correlateTitolo: "Altri modelli per il trattamento dell'acqua",
     sezioni: [
       null
     ],
   },
   "/lavatrici/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["SPAN","Essiccatoi Small Pro",0,0,1],
+      ["SPAN","Retail",0,["Ho.Re.Ca."],0]
+    ],
     intro: "Socaf è partner tecnico delle lavanderie industriali: fornisce lavatrici, lavacentrifughe ed essiccatoi professionali, in vendita e a noleggio, con attrezzature e prodotti, installa gli impianti e fa assistenza sulle macchine presso i clienti.",
     piuRichieste: { giallo: "Le lavatrici più richieste" },
     sezioni: [
@@ -1190,21 +1281,25 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavatrici/essiccatoi/gd450/": {
+    correlateTitolo: "Altri modelli di essiccatoi",
     sezioni: [
       null
     ],
   },
   "/lavatrici/essiccatoi/gdz-275/": {
+    correlateTitolo: "Altri modelli di essiccatoi",
     sezioni: [
       null
     ],
   },
   "/lavatrici/essiccatoi/gdz-350/": {
+    correlateTitolo: "Altri modelli di essiccatoi",
     sezioni: [
       null
     ],
   },
   "/lavatrici/essiccatoi/gdz-600/": {
+    correlateTitolo: "Altri modelli di essiccatoi",
     sezioni: [
       null
     ],
@@ -1226,16 +1321,19 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavatrici/fx/fx-105/": {
+    correlateTitolo: "Altri modelli FX",
     sezioni: [
       null
     ],
   },
   "/lavatrici/fx/fx-135/": {
+    correlateTitolo: "Altri modelli FX",
     sezioni: [
       null
     ],
   },
   "/lavatrici/fx/fx-180/": {
+    correlateTitolo: "Altri modelli FX",
     sezioni: [
       null
     ],
@@ -1279,11 +1377,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/lavatrici/small-pro/gdc201/": {
+    correlateTitolo: "Altri modelli Small Pro",
     sezioni: [
       null
     ],
   },
   "/lavatrici/small-pro/gh10/": {
+    correlateTitolo: "Altri modelli Small Pro",
     sezioni: [
       null
     ],
@@ -1321,6 +1421,11 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/noleggio/idropulitrici/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",1,["[DA DEFINIRE CON SOCAF: accessori, detergenti e carburante per le macchine autonome compresi nel noleggio]"],1],
+      ["SPAN","[DA DEFINIRE CON SOCAF: accessori, detergenti e carburante per le macchine autonome compresi nel noleggio]",0,[""],0]
+    ],
     usatoTesto: "Le idropulitrici usate sono controllate, ricondizionate e garantite da 3 a 12 mesi.",
     faq: [
       ["Posso provare un'idropulitrice prima di comprarla?", "Sì: con il noleggio provi l'idropulitrice e le sue funzioni prima di impegnarti in un acquisto. È utile quando non conosci ancora il modello o la tecnologia adatta al tuo lavoro."],
@@ -1332,6 +1437,11 @@ window.SOCAF_TESTI_PAGINE = {
     catalogo: "Il catalogo comprende 17 idropulitrici, divise in 5 tipologie.",
   },
   "/noleggio/lavamoquette/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,["[DA DEFINIRE CON SOCAF: periodicità del canone, detergente e accessori compresi nel noleggio della lavamoquette]"],1],
+      ["SPAN","[DA DEFINIRE CON SOCAF: periodicità del canone, detergente e accessori compresi nel noleggio della lavamoquette]",0,[""],0]
+    ],
     usatoTesto: "Le macchine usate Socaf sono ricondizionate e garantite da 3 a 12 mesi.",
     faq: [
       ["Cosa si pulisce con una lavamoquette?", "Moquette, tappeti, mobili imbottiti e ogni rivestimento in tessuto. La funzione igienizzante della lavamoquette allontana polveri e agenti dannosi per la salute."],
@@ -1343,6 +1453,11 @@ window.SOCAF_TESTI_PAGINE = {
     catalogo: "Le lavamoquette sono tra gli altri macchinari del catalogo.",
   },
   "/noleggio/lavapavimenti/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,["[DA DEFINIRE CON SOCAF: batterie, caricabatterie e detergente compresi nel noleggio delle lavapavimenti]"],1],
+      ["SPAN","[DA DEFINIRE CON SOCAF: batterie, caricabatterie e detergente compresi nel noleggio delle lavapavimenti]",0,[""],0]
+    ],
     usatoTesto: "Le lavapavimenti usate sono ricondizionate e garantite da 3 a 12 mesi.",
     faq: [
       ["Posso provare una lavapavimenti prima di comprarla?", "Sì: la lavapavimenti si prova gratis nel tuo ambiente di lavoro, senza obbligo d'acquisto, e il trasferimento della macchina è a carico di Socaf."],
@@ -1353,6 +1468,11 @@ window.SOCAF_TESTI_PAGINE = {
     catalogo: "Il catalogo comprende 23 lavapavimenti, divise in 5 tipologie.",
   },
   "/noleggio/spazzatrici/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,["[DA DEFINIRE CON SOCAF: batterie e caricabatterie, carburante per le macchine a benzina o diesel e accessori compresi nel noleggio]"],1],
+      ["SPAN","[DA DEFINIRE CON SOCAF: batterie e caricabatterie, carburante per le macchine a benzina o diesel e accessori compresi nel noleggio]",0,[""],0]
+    ],
     usatoTesto: "Le spazzatrici usate sono controllate, ricondizionate e garantite da 3 a 12 mesi.",
     faq: [
       ["Posso provare una spazzatrice prima di comprarla?", "Sì: la spazzatrice si prova gratis nel tuo ambiente di lavoro, senza obbligo di acquisto, e il trasferimento è a carico di Socaf. Con il noleggio a breve termine provi anche modelli diversi, in base alla superficie da pulire e al tipo di residui."],
@@ -1391,6 +1511,10 @@ window.SOCAF_TESTI_PAGINE = {
     comprende: "La categoria comprende: attrezzi e telai per lo spolvero di superfici e pavimenti; scope, scovoli e palette; attrezzi e raschietti per vetri; sistemi a osmosi per il lavaggio dei vetri; mop, frange e panni per il lavaggio dei pavimenti; spingiacqua e tamponi abrasivi; manici e aste telescopiche; secchi e segnali di pavimento bagnato; pattumiere e bidoni carrellati; scale in alluminio.",
   },
   "/prodotti-per-la-pulizia/bclean/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Detergenti professionali e prodotti in carta: 45 detergenti in 8 linee e 5 articoli in carta.",0,["La gamma Bclean comprende 9 linee: 8 di detergenti, con 45 prodotti, e la linea Carta, con 5 articoli."],0]
+    ],
     h1: "Bclean",
   },
   "/prodotti-per-la-pulizia/carrelli-per-pulizie/": {
@@ -1415,6 +1539,11 @@ window.SOCAF_TESTI_PAGINE = {
     comprende: "La categoria comprende: asciugamani piegati e in rotolo; bobine asciugatutto; carta igienica in rotoli, intercalata, Mini Jumbo e Maxi Jumbo; lenzuolini medici; carta copriwater e sacchetti igienici; tovaglioli, tovagliette e veline levatrucco; TNT; cavalletti e supporti per bobine; dispenser per asciugamani e carta igienica; dispenser per il sapone; diffusori per deodoranti spray; accessori per il bagno.",
   },
   "/prodotti-per-la-pulizia/detergenti-disinfettanti/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Socaf mette inoltre a disposizione detergenti per il bucato a mano o in lavatrice, saponi lavamani e detergenti disincrostanti per gli utensili da cucina",0,["I disinfettanti Socaf servono al settore alimentare e alla ristorazione, a ospedali, case di cura e ambulatori, a scuole, impianti sportivi e comunità."],0],
+      ["P","Perché i detergenti possano essere efficaci e funzionare perfettamente è giusto informare sulla loro composizione, ma soprattutto sul loro utilizzo. Per esempio ci sono detergenti pensati per pavimenti e superfici: si tratta di prodotti professionali che oltre a pulire aiutano nella manutenzione e sanificazione, alzando notevolmente il livello di igiene.",0,["Ci sono disinfettanti pronti all'uso senza risciacquo e disinfettanti idroalcolici a rapida azione ed evaporazione. Per i tessuti ci sono disinfettanti adatti a materassi, cuscini, tende, divani, tappeti e moquette."],0]
+    ],
     faq: [
       ["Contro quali microrganismi agiscono?", "Contro batteri, funghi e virus. Alcuni prodotti hanno anche azione tubercolicida e sporicida."],
       ["Vanno bene nelle aree alimentari?", "Sì: diversi disinfettanti sono indicati per i piani di autocontrollo HACCP. Le compresse al cloro disinfettano anche attrezzi da cucina e stoviglie, che dopo l'uso si risciacquano abbondantemente con acqua potabile."],
@@ -1424,10 +1553,21 @@ window.SOCAF_TESTI_PAGINE = {
     comprende: "La categoria comprende: disinfettanti idroalcolici pronti all'uso; disinfettanti a base di alcol etilico; compresse effervescenti al cloro; disinfettanti sgrassanti; disinfettanti autoasciuganti; disinfettanti per superfici e tessuti; sanitizzanti ai sali quaternari di ammonio; sanitizzanti al cloro in gel; disinfettanti ad acido peracetico per l'industria alimentare; disinfettanti per impianti dell'acqua; salviette igienizzanti per superfici; la linea Biocidi Bclean.",
   },
   "/prodotti-per-la-pulizia/detergenti-enzimatici/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,0,1],
+      ["P","Socaf mette inoltre a disposizione detergenti per il bucato a mano o in lavatrice, saponi lavamani e detergenti disincrostanti per gli utensili da cucina",0,["Le vasche lavapezzi HP COMPACT e TOP CLEANER 140 BIO POWER lavano i pezzi anche con soluzioni enzimatiche o biologiche, fino a 45 °C."],0],
+      ["P","Perché i detergenti possano essere efficaci e funzionare perfettamente è giusto informare sulla loro composizione, ma soprattutto sul loro utilizzo. Per esempio ci sono detergenti pensati per pavimenti e superfici: si tratta di prodotti professionali che oltre a pulire aiutano nella manutenzione e sanificazione, alzando notevolmente il livello di igiene.",0,["Per l'efficacia di un detergente contano la composizione e soprattutto l'utilizzo: Socaf offre consulenza sull'utilizzo adatto ed efficace dei prodotti per la pulizia."],0]
+    ],
     comprende: { giallo: "Elenco delle tipologie di questa categoria: da fornire (Socaf)." },
     domandeRiquadro: { giallo: "[DA DEFINIRE CON SOCAF: domande frequenti sulla categoria]" },
   },
   "/prodotti-per-la-pulizia/detergenti-multiuso-sgrassanti/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Socaf mette inoltre a disposizione detergenti per il bucato a mano o in lavatrice, saponi lavamani e detergenti disincrostanti per gli utensili da cucina",0,["I detergenti multiuso e sgrassanti servono a uffici, cucine e ristorazione, industrie ed esercizi alimentari, ospedali, scuole, case di riposo e comunità."],0],
+      ["P","Perché i detergenti possano essere efficaci e funzionare perfettamente è giusto informare sulla loro composizione, ma soprattutto sul loro utilizzo. Per esempio ci sono detergenti pensati per pavimenti e superfici: si tratta di prodotti professionali che oltre a pulire aiutano nella manutenzione e sanificazione, alzando notevolmente il livello di igiene.",0,["Rimuovono unto, grassi, oli, residui organici, colle e inchiostri da piani di lavoro, cappe, filtri, attrezzature e macchinari. Per il grasso cotto o carbonizzato ci sono detersolventi super concentrati; per le superfici riflettenti, detergenti a base alcolica a effetto antistatico. Diversi prodotti sono idonei ai piani HACCP; uno sgrassante è conforme ai CAM per gli acquisti pubblici."],0]
+    ],
     faq: [
       ["Serve il risciacquo?", "Per i detergenti multiuso pronti all'uso no: sgrassano e asciugano rapidamente senza aloni. Sulle superfici a contatto con alimenti, gli sgrassanti per la cucina si risciacquano abbondantemente con acqua corrente."],
       ["Su quali materiali non si usano?", "Lo sgrassante universale senza risciacquo non è adatto ad ABS e policarbonato; lo sgrassante multiuso per pavimenti non va usato sull'alluminio. Per l'alluminio ci sono sgrassanti a bassa alcalinità."],
@@ -1437,6 +1577,11 @@ window.SOCAF_TESTI_PAGINE = {
     comprende: "La categoria comprende: detergenti multiuso pronti all'uso; sgrassanti universali; detergenti per vetri e superfici riflettenti; detergenti antistatici; sgrassanti per grasso cotto e carbonizzato; detergenti per forni, piastre e friggitrici; detergenti per piani di lavoro, fornelli e piastrelle; detergenti schiumogeni per impianti di schiumatura; disincrostanti per macchinari e impianti; detergenti per acciaio e metalli; monodosi concentrate da diluire; alcol etilico denaturato e ammoniaca.",
   },
   "/prodotti-per-la-pulizia/detergenti-pavimenti-parquet/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Socaf mette inoltre a disposizione detergenti per il bucato a mano o in lavatrice, saponi lavamani e detergenti disincrostanti per gli utensili da cucina",0,["I detergenti per pavimenti Socaf coprono la manutenzione ordinaria, la manutenzione straordinaria e i trattamenti speciali, come cere, sigillanti e cristallizzanti."],0],
+      ["P","Perché i detergenti possano essere efficaci e funzionare perfettamente è giusto informare sulla loro composizione, ma soprattutto sul loro utilizzo. Per esempio ci sono detergenti pensati per pavimenti e superfici: si tratta di prodotti professionali che oltre a pulire aiutano nella manutenzione e sanificazione, alzando notevolmente il livello di igiene.",0,["I detergenti per la manutenzione ordinaria vanno dai prodotti acidi per il gres porcellanato lucido ai neutri a schiuma controllata, fino agli alcalini sgrassanti; diversi non richiedono risciacquo. Per la manutenzione straordinaria ci sono sgrassanti per le tracce di muletti e pneumatici e disincrostanti per ruggine, calce e residui di cemento. Diversi prodotti sono idonei ai piani di autocontrollo HACCP."],0]
+    ],
     faq: [
       ["Che detergente si usa sul gres porcellanato?", "Per la manutenzione quotidiana del gres porcellanato lucido c'è un detergente concentrato senza risciacquo, che impedisce aloni e macchie di calcare e si usa a mano o a macchina. Se il gres è ingrigito per lo sporco nelle microporosità, si usa uno sgrassante alcalino specifico."],
       ["Un detergente normale va bene nella lavasciuga?", "No: nella lavasciuga si usano detergenti sviluppati per queste macchine, che non fanno schiuma o sono a schiuma frenata e proteggono la superficie trattata."],
@@ -1666,6 +1811,10 @@ window.SOCAF_TESTI_PAGINE = {
     prodotti: { giallo: "I prodotti più usati nell'Ho.Re.Ca." },
   },
   "/settori/imprese-di-pulizia/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La consulenza personalizzata ti porta alla soluzione più adatta alle esigenze di ogni commessa.",0,[""],0]
+    ],
     faq: [
       ["Quale macchina serve per un appalto di pulizia?", "Servono macchine facili da usare per gli operatori e adatte a una gestione flessibile: lavapavimenti uomo a terra per superfici medie molto frequentate, lavapavimenti piccole per le aree ristrette. Con Socaf non scegli mai da solo: un consulente valuta con te la macchina giusta per la tua attività e per le tue esigenze."],
       ["Quanto dura il noleggio a lungo termine?", "Da 24 a 60 mesi, calibrati sull'effettiva durata degli appalti. Il lungo termine comprende consegna, formazione all'uso, assistenza tecnica e manutenzione; per esigenze più brevi c'è il noleggio a breve termine, da 1 giorno a 6 mesi."],
@@ -1677,6 +1826,14 @@ window.SOCAF_TESTI_PAGINE = {
     prodotti: { giallo: "I prodotti più usati tra le imprese di pulizia" },
   },
   "/settori/industria/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Nell'industria alimentare non basta curare la produzione: contano anche le richieste del cliente finale, in un quadro di normative rigide. Socaf offre una consulenza tecnica a 360°, sulle macchine per la pulizia e sui prodotti di detergenza, per rispettare le regole e ottimizzare il lavoro degli operatori in modo efficace.",0,[""],0],
+      ["P","",0,["Nell'industria alimentare pulizia, sanificazione e disinfezione richiedono interventi accurati, anche più volte al giorno: germi e batteri proliferano in fretta e le normative sono molto rigide. Socaf offre una consulenza tecnica a 360°, su macchine e detergenti, per rispettare le regole e ottimizzare il lavoro degli operatori."],0],
+      ["SPAN","[DA DEFINIRE CON SOCAF: testo su igiene e sanificazione nell'industria alimentare]",0,[""],0],
+      ["P","",1,["La consulenza tecnica Socaf analizza le dimensioni dell'area da lavare, il tipo di sporco e il tempo di utilizzo, poi identifica la macchina più adatta e il processo da adottare. La soluzione si prova nell'ambiente del cliente."],0],
+      ["SPAN","[DA DEFINIRE CON SOCAF: testo su come si dimensiona il parco macchine in un'azienda industriale]",0,[""],0]
+    ],
     approfondimento: "Pulizie industriali con Socaf",
     faq: [
       ["Che macchina serve per un capannone di 5.000 m²?", "Una lavapavimenti uomo a bordo: nella gamma Socaf ci sono modelli che lavano fino a 4.675 m² all'ora, con serbatoi che hanno un'autonomia fino a 15.000 m². Con Socaf non scegli mai da solo: un consulente valuta con te la lavapavimenti giusta per la tua attività e per le tue esigenze."],
@@ -1688,6 +1845,11 @@ window.SOCAF_TESTI_PAGINE = {
     prodotti: { giallo: "I prodotti più usati nell'industria" },
   },
   "/settori/logistica/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,["La consulenza tecnica Socaf analizza le dimensioni dell'area da lavare, il tipo di sporco e il tempo di utilizzo, poi identifica la macchina più adatta e il processo da adottare. La soluzione si prova nell'ambiente del cliente."],0],
+      ["SPAN","[DA DEFINIRE CON SOCAF: testo su come si dimensiona il parco macchine in un'azienda logistica]",0,[""],0]
+    ],
     faq: [
       ["Che macchina serve per un capannone di 5.000 m²?", "Una lavapavimenti uomo a bordo: alcuni modelli lavano fino a 4.675 m² all'ora e hanno serbatoi con un'autonomia fino a 15.000 m². Con Socaf non scegli mai da solo: un consulente valuta con te la lavapavimenti giusta per la tua attività e per le tue esigenze."],
       ["Il magazzino si pulisce senza fermare il lavoro?", "Sì: i robot lavapavimenti puliscono in autonomia, senza interrompere l'attività, e le macchine uomo a bordo coprono in fretta le grandi superfici."],
@@ -1699,6 +1861,10 @@ window.SOCAF_TESTI_PAGINE = {
     prodotti: { giallo: "I prodotti più usati nella logistica" },
   },
   "/settori/officine-metalmeccanica/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,0,1]
+    ],
     faq: [
       ["Quale aspiratore serve per oli, emulsioni e trucioli?", "Servono gli aspiratori TECNOIL, a uso continuo: aspirano oli, refrigeranti, emulsioni e trucioli, anche misti a fango, e rimettono i liquidi filtrati nella macchina utensile. Tra i modelli ci sono TECNOIL DM40 OIL e TC 100 IF – TC 100 MPI."],
       ["Come funziona una vasca lavapezzi?", "Ha un cestello rotante e ugelli che spruzzano l'acqua ad alta pressione sui pezzi; lava con acqua e detergenti riscaldati e consuma meno acqua del lavaggio con acqua corrente. Nei modelli manuali, come TOP CLEANER 1200, si usa un pennello a setole rigide."],
@@ -1788,11 +1954,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/spazzatrici/spazzatrici-stradali/spazzatrice-stradale-electra-2-0/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/spazzatrici/spazzatrici-stradali/spazzatrice-stradale-elettrica-electra-1-0/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -1824,6 +1992,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/spazzatrici/spazzatrici-uomo-bordo/spazzatrice-pb-115e/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -1844,11 +2013,13 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/spazzatrici/spazzatrici-uomo-bordo/spazzatrice-socaf-sp-1300/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/spazzatrici/spazzatrici-uomo-bordo/spazzatrice-socaf-sp-1500-e-sp-1500-sa/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -1864,6 +2035,7 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/spazzatrici/spazzatrici-uomo-bordo/spazzatrici-pb-160e-pb-160dk/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
@@ -1895,16 +2067,22 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/spazzatrici/spazzatrici-uomo-terra/spazzatrice-socaf-tk-506/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/spazzatrici/spazzatrici-uomo-terra/spazzatrice-socaf-tk-706/": {
+    pillolaUsata: "",
     sezioni: [
       null
     ],
   },
   "/usato/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La stessa delle macchine nuove.",0,0,1]
+    ],
     faq: [
       ["Quanto dura la garanzia su una macchina usata?", "La garanzia delle macchine usate Socaf va da 3 a 12 mesi, a seconda della macchina."],
       ["Cosa comprende il ricondizionamento?", "Ogni macchina è ricondizionata: la meccanica è controllata e, se necessario, revisionata; i materiali di consumo, come spazzole e lamine, sono verificati e sostituiti all'occorrenza; serbatoi e parti in acciaio sono riverniciati al bisogno."],
@@ -1914,6 +2092,11 @@ window.SOCAF_TESTI_PAGINE = {
     ],
   },
   "/usato/altri-macchinari-usati/": {
+    catalogoNuovo: "Il catalogo ha {n} altri macchinari nuovi, in {t} tipologie.",
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La stessa delle macchine nuove.",0,0,1],
+    ],
     sezioni: [
       { h: "Le tipologie dell'usato", b: ["Oltre a lavapavimenti, spazzatrici, idropulitrici e aspiratori, l'usato Socaf comprende generatori di vapore, lavatappezzeria e macchine per la pulizia di pannelli solari e vetrate.", "Sono disponibili anche monospazzole usate: compila la richiesta e un consulente ti dà tutte le informazioni."] },
       { h: "Cosa verificare in un macchinario usato", b: ["[DA DEFINIRE CON SOCAF: controlli da fare prima di acquistare un macchinario usato, tipologia per tipologia]"] },
@@ -1928,6 +2111,11 @@ window.SOCAF_TESTI_PAGINE = {
     domandaUsato: "Come trovo il macchinario usato adatto alla mia attività?",
   },
   "/usato/aspiratori-usati/": {
+    catalogoNuovo: "Il catalogo ha {n} aspiratori nuovi, in {t} tipologie.",
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La stessa delle macchine nuove.",0,0,1],
+    ],
     sezioni: [
       { h: "Tipologie", b: ["L'usato Socaf comprende aspiratori professionali, industriali, TECNOIL e ATEX, oltre ai battitappeti.", "Gli aspiratori professionali sono compatti, silenziosi e mobili. Gli industriali aspirano polveri, solidi e liquidi. I TECNOIL, a uso continuo, aspirano oli, refrigeranti, emulsioni e trucioli e rimettono i liquidi filtrati nella macchina utensile.", "Gli aspiratori ATEX sono certificati per le aree a rischio di esplosione."] },
       { h: "Come sceglierlo", b: ["Prima dell'acquisto valuta queste caratteristiche.", ["Uso continuo: per quante ore la macchina lavora senza interruzioni.", "Alimentazione: quale tipo serve nel tuo ambiente di lavoro.", "Sporco da aspirare: polveri, solidi o liquidi orientano la scelta della tipologia.", "Portata d'aria, potenza del motore e depressione: dalla loro giusta combinazione dipende la resa della macchina.", "Materiale: il polipropilene resiste agli agenti chimici, l'acciaio inox a graffi e urti.", "Fusto: quello fisso è più adatto ai liquidi, quello basculante è più comodo per scaricare polveri e solidi."], ""] },
@@ -1942,6 +2130,11 @@ window.SOCAF_TESTI_PAGINE = {
     domandaUsato: "Come trovo l'aspiratore usato adatto alla mia attività?",
   },
   "/usato/idropulitrici-usate/": {
+    catalogoNuovo: "Il catalogo ha {n} idropulitrici nuove, in {t} tipologie.",
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La stessa delle macchine nuove.",0,0,1]
+    ],
     faq: [
       ["Come trovo l'idropulitrice usata adatta alla mia attività?", "Con Socaf non scegli mai da solo: un consulente valuta con te l'idropulitrice usata giusta per la tua attività e per le tue esigenze."],
       ["Socaf ritira la mia vecchia idropulitrice?", "Sì, quando acquisti una macchina nuova: con la supervalutazione dell'usato i tecnici Socaf valutano la tua idropulitrice, la ritirano e, se serve, si occupano della rottamazione."],
@@ -1951,6 +2144,11 @@ window.SOCAF_TESTI_PAGINE = {
     domandaUsato: "Come trovo l'idropulitrice usata adatta alla mia attività?",
   },
   "/usato/lavapavimenti-usate/": {
+    catalogoNuovo: "Il catalogo ha {n} lavapavimenti nuove, in {t} tipologie.",
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La stessa delle macchine nuove.",0,0,1],
+    ],
     sezioni: [
       { h: "Prestazioni", b: ["Con controllo e manutenzione, le lavapavimenti usate Socaf mantengono le prestazioni nel tempo e lavano con la stessa efficacia di una macchina al primo utilizzo.", "Sono la scelta adatta a chi vuole alte prestazioni senza superare il budget.", ""] },
       { h: "Come sceglierla", b: ["Per scegliere la lavapavimenti usata adatta, valuta queste caratteristiche.", "", ["Dimensioni e serbatoi: adatti alle aree da pulire e al volume di lavoro, per non fermarsi spesso a riempire e svuotare.", "Larghezza di lavoro: determina l'area pulita in un solo passaggio.", "Alimentazione: a batteria, a cavo o a gasolio, in base all'ambiente di lavoro e all'energia disponibile.", "Aspirazione: lascia il pavimento asciutto e riduce il rischio di scivolamenti.", "", "", ""]] },
@@ -1965,6 +2163,11 @@ window.SOCAF_TESTI_PAGINE = {
     domandaUsato: "Come trovo la lavapavimenti usata adatta alla mia attività?",
   },
   "/usato/spazzatrici-usate/": {
+    catalogoNuovo: "Il catalogo ha {n} spazzatrici nuove, in {t} tipologie.",
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","La stessa delle macchine nuove.",0,0,1],
+    ],
     sezioni: [
       { h: "Quando conviene", b: ["La spazzatrice usata conviene quando lo spazio da pulire è ampio, nel parco macchine manca il modello giusto e vuoi contenere l'investimento iniziale.", "È adatta a un impiego regolare e non intensivo."] },
       { h: "Come sceglierla", b: ["Tipologia: uomo a terra per la pulizia giornaliera di superfici medio-piccole, uomo a bordo per aree interne ed esterne, stradali per strade e spazi pubblici.", ["Pavimento e area: la spazzatrice deve essere adatta al tipo di pavimento (cemento, piastrelle, asfalto o altro). Le dimensioni dell'area da pulire influenzano la larghezza di lavoro.", "Raccolta: su aree molto grandi o molto sporche, una capacità di raccolta maggiore riduce la frequenza di svuotamento.", "Alimentazione: nei modelli a batteria l'autonomia deve coprire l'intera area senza ricariche frequenti. Esistono anche modelli elettrici, a benzina o diesel.", "Spazzole e filtri: le spazzole devono essere adatte al tipo di pavimento; i filtri trattengono le particelle di polvere.", "Guida: la spazzatrice deve essere facile da guidare, con regolazioni di altezza, sterzata agevole e comandi intuitivi.", ""], ""] },
@@ -1977,5 +2180,118 @@ window.SOCAF_TESTI_PAGINE = {
       ["Posso provare una spazzatrice prima di comprarla?", "Sì: con il noleggio a breve termine, da 1 giorno a 6 mesi, provi il modello prima di impegnarti nell'acquisto."]
     ],
     domandaUsato: "Come trovo la spazzatrice usata adatta alla mia attività?",
+  },
+  "/lavapavimenti/lavapavimenti-uomo-terra/lavapavimenti-socaf-la-511-40-bt/": {
+    pillolaUsata: "Disponibile a noleggio",
+  },
+  "/prodotti-per-la-pulizia/bclean/ecolabel/green-clean-pavimenti-agrumi/": {
+    crumbFamiglia: "Bclean",
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,0,1],
+      ["SPAN","[DESCRIZIONE DA FORNIRE dal cliente: impieghi e modalità d'uso]",0,["[DA SOCAF: a cosa serve il prodotto e dove si usa]"],0],
+      ["SECTION","",2,0,1],
+      ["SPAN","Scheda tecnica e scheda di sicurezza",0,[""],0],
+      ["SPAN","PDF",0,["PDF Scheda tecnica e scheda di sicurezza [DA SOCAF: file PDF]"],0],
+      ["SPAN","[DA FORNIRE]",0,[""],0],
+      ["P","Verrai contattato da un nostro consulente.",0,["Verrai contattato da un nostro consulente entro 48 ore."],0]
+    ],
+  },
+  "/prodotti-per-la-pulizia/bclean/linea-lavanderia/b-clean-cloractive/": {
+    senzaApprofondimenti: true,
+  },
+  "/news/noleggio-lavapavimenti/": {
+    agganci: {"data-demo-form":[[0,[[18,": Noleggio lavapavimenti: con Socaf conviene"]]]]},
+  },
+  "/settori/": {
+    agganci: {"data-demo-form":[[0,[[18,": Prodotti e macchine per la pulizia per settore"]]]]},
+  },
+  "/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["EM","tra Lombardia, Veneto e Friuli",0,[""],0]
+    ],
+  },
+  "/sedi/brescia/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["TD","[DA CONFERMARE]",0,0,1],
+      ["TD","[DA CONFERMARE]",1,0,1],
+      ["TD","[DA CONFERMARE]",2,0,1],
+      ["TD","Chiuso",0,0,1],
+      ["P","[NOME REFERENTE]",0,0,1]
+    ],
+  },
+  "/sedi/milano/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["TD","[DA CONFERMARE]",0,0,1],
+      ["TD","[DA CONFERMARE]",1,0,1],
+      ["TD","[DA CONFERMARE]",2,0,1],
+      ["TD","Chiuso",0,0,1],
+      ["P","[NOME REFERENTE]",0,0,1]
+    ],
+  },
+  "/sedi/osio-sotto/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["TD","[DA CONFERMARE]",0,0,1],
+      ["TD","[DA CONFERMARE]",1,0,1],
+      ["TD","[DA CONFERMARE]",2,0,1],
+      ["TD","Chiuso",0,0,1],
+      ["P","[NOME REFERENTE]",0,0,1]
+    ],
+  },
+  "/sedi/pordenone/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["TD","[DA CONFERMARE]",0,0,1],
+      ["TD","[DA CONFERMARE]",1,0,1],
+      ["TD","[DA CONFERMARE]",2,0,1],
+      ["P","[NOME REFERENTE]",0,0,1],
+      ["TD","[DA CONFERMARE]",0,["8.00–13.00 e 14.00–19.00"],1],
+      ["TD","[DA CONFERMARE]",1,["8.00–13.00 e 14.00–19.00"],1]
+    ],
+  },
+  "/sedi/verona/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["TD","[DA CONFERMARE]",0,0,1],
+      ["TD","[DA CONFERMARE]",1,0,1],
+      ["TD","[DA CONFERMARE]",2,0,1],
+      ["P","[NOME REFERENTE]",0,0,1],
+      ["TD","[DA CONFERMARE]",0,["8.30–12.30 e 14.00–18.00"],1],
+      ["TD","[DA CONFERMARE]",1,["8.30–12.30 e 14.00–18.00"],1]
+    ],
+  },
+  "/azienda/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","Prima ancora che essere specialisti di pulizia professionale e di qualità degli ambienti di lavoro, siamo una famiglia. E nella nostra famiglia la massima priorità è…",0,["Siamo una famiglia di specialisti della pulizia professionale e mettiamo al primo posto chi lavora in Socaf e chi si affida a noi."],0],
+      ["P","Porsi oggi sul mercato della pulizia e dell’igienizzazione professionale significa in primo luogo essere in grado di ascoltare con attenzione ogni richiesta della…",0,["Un ufficio studi interno cerca nel panorama mondiale del cleaning le soluzioni da portare nella gamma Socaf, come i robot per la pulizia."],0],
+      ["P","L’impegno, in Socaf, è fatto di tante cose: tutela e condivisione del territorio, promozione dello sport e dei suoi valori, sostegno alle iniziative educative rivolte…",0,["L'impegno di Socaf comprende la tutela del territorio, la promozione dello sport, il sostegno alle iniziative educative per i più giovani e la cura dell'ambiente."],0],
+      ["P","In Socaf crediamo che la nostra vera forza siano le persone: ognuna porta con sé competenze, passioni e storie che arricchiscono il nostro quotidiano e rendono unico…",0,["Le persone sono la nostra forza: ognuna porta in Socaf competenze, passioni e storie che arricchiscono il lavoro di ogni giorno."],0]
+    ],
+  },
+  "/azienda/certificazioni/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["DD","[DA SOCAF: sedi di Verona e Pordenone]",0,0,1],
+      ["SPAN","18/09/2024 → 17/09/2027 · ancora circa 9 mesi",0,["18/09/2024 → 17/09/2027"],0],
+      ["P","L'Ecolabel UE è il marchio europeo di qualità ecologica che identifica prodotti e servizi a ridotto impatto ambientale durante l'intero ciclo di vita. Questa certificazione garantisce il rispetto di rigorosi criteri ambientali, favorendo un utilizzo responsabile delle risorse naturali e standard elevati di sostenibilità.",0,["L'Ecolabel UE è il marchio europeo di qualità ecologica: identifica i prodotti a ridotto impatto ambientale lungo l'intero ciclo di vita. Lo hanno i dieci detergenti GREEN CLEAN, la linea Ecolabel di Bclean."],0]
+    ],
+  },
+  "/azienda/chi-siamo/": {
+    /* toppe del copywriter: cercano questo testo esatto nella pagina; se non lo trovano la console avvisa */
+    ritocchi: [
+      ["P","",0,["Il percorso di fusione è stato annunciato il 21 maggio 2025."],0],
+      ["SPAN","Il percorso di fusione è stato annunciato il 21 maggio 2025.",0,[""],0],
+      ["FIGCAPTION","",0,0,1],
+      ["FIGCAPTION","",1,0,1],
+      ["FIGCAPTION","",2,0,1],
+      ["FIGCAPTION","",3,0,1],
+      ["FIGCAPTION","",4,0,1],
+      ["FIGCAPTION","",5,0,1]
+    ],
   },
 };
